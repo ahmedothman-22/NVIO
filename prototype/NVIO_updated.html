@@ -1,0 +1,2310 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NVIO — Flutter App Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1226;
+  --card:#121b38;
+  --c2:#1a2550;
+  --line:#34447f;
+  --tx:#f4f6ff;
+  --mu:#b9c3e6;
+  --ac:#9b86ff;
+  --v:#5b3fe0;
+  --ok:#3ddc97;
+  --am:#ffb454;
+  --bad:#ff8aa3;
+  --r:20px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:100dvh;
+  background:radial-gradient(circle at 50% 0,#1b2656,#070b18 70%);
+  color:var(--tx);
+  font:16px/1.7 "IBM Plex Sans Arabic",Cairo,"Segoe UI",Tahoma,sans-serif;
+}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #8fd8ff;outline-offset:2px}
+
+/* Mobile Phone Shell */
+.phone{
+  position:relative;
+  width:min(100%,412px);
+  height:100dvh;
+  overflow:hidden;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+}
+.phone .w{
+  max-width:none;
+  margin:0;
+  padding:0;
+  flex:1;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  position:relative;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line) transparent;
+}
+.phone .w::-webkit-scrollbar{width:5px}
+.phone .w::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.cap{display:none}
+@media(min-width:600px){
+  .phone{
+    height:min(860px,calc(100dvh - 64px));
+    border:10px solid #04070f;
+    border-radius:46px;
+    box-shadow:0 30px 80px rgba(0,0,0,.55);
+  }
+  .phone::before{
+    content:"";
+    position:absolute;
+    top:8px;
+    left:50%;
+    width:92px;
+    height:24px;
+    border-radius:14px;
+    background:#04070f;
+    transform:translateX(-50%);
+    z-index:30;
+  }
+  .bar{padding-top:40px!important}
+  .cap{display:block;color:var(--mu);font-size:13px;margin:12px 0 0}
+}
+
+/* Header & Navigation */
+.bar{
+  position:sticky;
+  top:0;
+  z-index:6;
+  background:rgba(11,18,38,.94);
+  backdrop-filter:blur(8px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+  font-size:20px;
+  letter-spacing:1px;
+  direction:ltr;
+}
+.brand b{color:var(--ac)}
+.av{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:#e8e3ff;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+.av img{
+  width:34px;
+  height:34px;
+  object-fit:cover;
+  object-position:50% 30%;
+  transform:scale(1.25);
+}
+.bar-acts{display:flex;align-items:center;gap:4px}
+.ib2{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:0;
+  background:none;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  color:var(--mu);
+  transition:background .15s,color .15s;
+}
+.ib2:hover{background:var(--c2);color:var(--tx)}
+
+.pg{padding:4px 16px 28px;animation:pgin .28s cubic-bezier(.2,0,0,1)}
+@keyframes pgin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+
+.nb{
+  position:sticky;
+  bottom:0;
+  z-index:6;
+  display:flex;
+  justify-content:space-around;
+  background:#18214a;
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));
+  border-top:1px solid var(--line);
+}
+.nbi{
+  flex:1;
+  background:none;
+  border:0;
+  color:var(--mu);
+  font-size:12px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  min-height:54px;
+  padding:2px 0;
+}
+.pill2{
+  width:58px;
+  height:30px;
+  border-radius:16px;
+  display:grid;
+  place-items:center;
+  transition:background .2s;
+}
+.nbi:hover .pill2{background:rgba(155,134,255,.15)}
+.nbi.on{color:var(--tx);font-weight:700}
+.nbi.on .pill2{background:#4a3fa8}
+
+/* Typography & Layout Primitives */
+h1{font-size:clamp(24px,4.5vw,30px);margin:12px 0 2px;line-height:1.3}
+h2{font-size:18.5px;margin:0 0 4px;line-height:1.4}
+.sub{color:var(--mu);margin:0}
+.hs{color:var(--mu);font-size:14px;margin:0 0 14px}
+.mu{color:var(--mu)}
+.sm{font-size:13.5px}
+.cn{text-align:center}
+.nm{direction:ltr;display:inline-block;unicode-bidi:isolate}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:20px;
+}
+.hc{
+  background:radial-gradient(circle at 12% 0,rgba(143,120,255,.28),transparent 55%),linear-gradient(145deg,#1c2760,#121b38 70%);
+  border-color:#4a5bb0;
+}
+.soon{border-style:dashed;background:transparent}
+.grid{display:grid;gap:14px}
+.g2,.eq{grid-template-columns:1fr}
+.g4{grid-template-columns:1fr 1fr}
+.narrow{max-width:540px;margin:0 auto}
+
+/* Buttons, Inputs, Chips, Segments */
+.btn{
+  min-height:44px;
+  padding:8px 18px;
+  border-radius:22px;
+  border:1px solid var(--line);
+  background:var(--c2);
+  cursor:pointer;
+  transition:border-color .15s,filter .15s;
+}
+.btn:hover{border-color:var(--ac)}
+.btn:active,.o:active{filter:brightness(1.18)}
+.btn.p{background:var(--v);border-color:var(--ac);color:#fff;font-weight:700}
+.btn.t{background:none;border:0;color:var(--mu);min-height:38px;padding:6px 12px}
+.btn.t:hover{color:var(--tx)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.d{color:var(--bad);border-color:var(--bad)}
+.act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+
+.chip{
+  display:inline-block;
+  font-size:12.5px;
+  padding:1px 10px;
+  border-radius:99px;
+  border:1px solid;
+  white-space:nowrap;
+  line-height:1.7;
+}
+.chip.ok{color:var(--ok);border-color:var(--ok);background:rgba(61,220,151,.1)}
+.chip.wn{color:var(--am);border-color:var(--am);background:rgba(255,180,84,.1)}
+.chip.bad{color:var(--bad);border-color:var(--bad);background:rgba(255,138,163,.1)}
+.chip.n{color:var(--mu);border-color:var(--line)}
+.chip.x{color:#d6ccff;border-color:#8f78ff;direction:ltr}
+.sub .chip.x{
+  white-space:normal;
+  direction:rtl;
+  text-align:right;
+  display:inline-block;
+  border-radius:12px;
+  margin-top:6px;
+  line-height:1.5;
+  padding:2px 11px;
+}
+
+.lb{display:block;font-weight:600;margin-bottom:8px}
+.f{margin-bottom:18px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.o{
+  flex:1;
+  min-width:72px;
+  min-height:44px;
+  border:1px solid var(--line);
+  background:var(--c2);
+  border-radius:10px;
+  padding:6px 10px;
+  cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.o:hover{border-color:var(--ac)}
+.o[aria-pressed=true]{background:var(--v);border-color:var(--ac);color:#fff;font-weight:700}
+.seg>.o:first-child:nth-last-child(5),.seg>.o:first-child:nth-last-child(5)~.o{min-width:0;flex:1 1 0;padding:6px 4px}
+.o.em{display:flex;flex-direction:column;align-items:center;line-height:1.4;min-width:0}
+.o.em span{font-size:22px}
+
+.sl{display:flex;align-items:center;gap:12px}
+.sl input{flex:1;accent-color:var(--ac)}
+.val{min-width:92px;text-align:center;font-weight:700;background:var(--c2);border-radius:10px;padding:3px 10px}
+.in{
+  width:100%;
+  min-height:46px;
+  background:#0c1330;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:8px 14px;
+}
+textarea.in{min-height:84px;resize:vertical}
+.in[aria-invalid=true]{border-color:var(--bad)}
+.err{color:var(--bad);font-size:13.5px;margin:4px 0 0;min-height:20px}
+.al{
+  background:rgba(255,138,163,.12);
+  border:1px solid var(--bad);
+  color:var(--bad);
+  border-radius:10px;
+  padding:8px 12px;
+  margin:12px 0;
+  font-size:14px;
+}
+
+/* Icons, Rings, Mascot, Stats */
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ring{position:relative;width:min(176px,56vw);flex:none}
+.ring svg{width:100%;transform:rotate(-90deg);filter:drop-shadow(0 0 9px rgba(143,120,255,.35))}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .num{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-content:center;
+  text-align:center;
+  direction:ltr;
+  font-size:44px;
+  font-weight:700;
+  line-height:1.1;
+}
+.ring .num small{font-size:13px;color:var(--mu);font-weight:400}
+.ring.sm{width:116px}
+.ring.sm .num{font-size:28px}
+.ring.big{width:min(280px,74vw);margin:18px auto}
+.ring.big .num{font-size:52px}
+
+.hero{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.hero .tx{flex:1;width:100%}
+.cat{font-size:24px;font-weight:700;margin:4px 0}
+.ins{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+.hero .ins{justify-content:center}
+
+.stat{display:flex;gap:12px;align-items:center;padding:16px}
+.stat .big{font-size:24px;font-weight:700;line-height:1.3}
+.stat p{margin:0}
+.ib{
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  flex:none;
+  background:rgba(143,120,255,.18);
+  color:#d6ccff;
+}
+.ib.g{background:rgba(61,220,151,.15);color:var(--ok)}
+.ib.a{background:rgba(255,180,84,.15);color:var(--am)}
+.ib.r{background:rgba(255,138,163,.15);color:var(--bad)}
+
+.pill{
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  background:rgba(143,120,255,.16);
+  border:1px solid #4a5bb0;
+  color:#d6ccff;
+  border-radius:99px;
+  padding:3px 14px;
+  font-size:13.5px;
+}
+.pill .ic{width:16px;height:16px;color:var(--am)}
+
+.wk{
+  display:flex;
+  gap:8px;
+  align-items:flex-end;
+  height:130px;
+  margin-top:8px;
+  padding:0 4px;
+  background:repeating-linear-gradient(to top,transparent 0,transparent 25px,rgba(52,68,127,.4) 25px,rgba(52,68,127,.4) 26px);
+}
+.wk div{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  height:100%;
+  gap:5px;
+  font-size:11.5px;
+  color:var(--mu);
+}
+.wk i{
+  display:block;
+  width:100%;
+  max-width:40px;
+  border-radius:8px 8px 3px 3px;
+  background:var(--c2);
+  min-height:4px;
+}
+.wk .on i{background:linear-gradient(to top,#5b3fe0,#9b86ff)}
+.wk .t{color:var(--tx);font-weight:600}
+.wk .t i{box-shadow:0 0 14px rgba(155,134,255,.6)}
+
+.rw{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px;
+  align-items:center;
+  border:0;
+  border-inline-start:4px solid var(--line);
+  background:rgba(26,37,80,.55);
+  border-radius:12px;
+  padding:12px 14px;
+  margin-top:10px;
+}
+.rw .tt{font-weight:600}
+.rw.yes{border-inline-start-color:var(--ok)}
+.rw.partial{border-inline-start-color:var(--am)}
+.rw.no{border-inline-start-color:var(--bad)}
+
+.mas{display:flex;align-items:center;gap:12px}
+.robot{width:clamp(96px,26vw,130px);height:auto;flex:none;object-fit:contain;aspect-ratio:392/408}
+.bub{
+  background:#e8e3ff;
+  color:#1b1540;
+  border-radius:14px;
+  padding:9px 14px;
+  max-width:225px;
+  font-size:14.5px;
+  margin:0;
+  transition:opacity .15s;
+}
+.dsh{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin:12px 0 0;
+  padding:0;
+  list-style:none;
+}
+.dsh li{background:var(--c2);border-radius:10px;padding:4px 10px;font-size:13.5px}
+.dsh b{direction:ltr;display:inline-block}
+
+.pbar{height:8px;border-radius:9px;background:#24305f;overflow:hidden;margin-top:8px}
+.pbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#5b3fe0,#9b86ff)}
+.dots{display:inline-flex;gap:5px}
+.dots i{width:11px;height:11px;border-radius:50%;background:#24305f}
+.dots i.on{background:#9b86ff}
+.cond{display:flex;align-items:center;gap:12px;background:var(--c2);border-radius:12px;padding:10px 14px}
+.cond .ic{color:#c9bcff;flex:none}
+.cond p{margin:0;line-height:1.4}
+.banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+
+.odots{display:flex;gap:6px;justify-content:center;margin-top:20px}
+.odots i{width:8px;height:8px;border-radius:9px;background:var(--line);transition:width .2s}
+.odots i.on{background:var(--ac);width:22px}
+.lgn{width:clamp(140px,40vw,195px)!important;margin:0 auto 6px;display:block}
+.story p{margin:0 0 12px}
+.story p:last-child{color:var(--mu)}
+.steps{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.steps li{background:var(--c2);border-radius:12px;padding:10px 14px}
+.steps ul.dsh{margin-top:8px;justify-content:flex-start}
+
+/* Modal Sheet & Snackbar */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:40;animation:fd .2s}
+.sheet{
+  position:absolute;
+  inset:auto 0 0 0;
+  z-index:41;
+  background:#1a2550;
+  border-radius:28px 28px 0 0;
+  padding:14px 20px calc(24px + env(safe-area-inset-bottom,0px));
+  animation:up .25s cubic-bezier(.2,0,0,1);
+}
+.sheet::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes fd{from{opacity:0}}
+.snack{
+  position:absolute;
+  left:16px;
+  right:16px;
+  bottom:86px;
+  z-index:50;
+  background:#e8e3ff;
+  color:#1b1540;
+  border-radius:12px;
+  padding:11px 16px;
+  opacity:0;
+  transform:translateY(12px);
+  pointer-events:none;
+  transition:.25s;
+  text-align:center;
+  font-weight:600;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.snack.on{opacity:1;transform:none}
+.tst{
+  position:fixed;
+  bottom:86px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#e8e3ff;
+  color:#1b1540;
+  font-weight:600;
+  padding:10px 16px;
+  border-radius:12px;
+  z-index:99;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+
+/* Personal Analysis Styles */
+.an-ins{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:12px 14px;
+  border-radius:14px;
+  background:rgba(143,120,255,.12);
+  border:1px solid #4a5bb0;
+  border-inline-start:4px solid var(--ac);
+  margin-top:10px;
+}
+.an-ins .ic{flex:none;color:#d6ccff;margin-top:3px}
+.an-ins p{margin:0;line-height:1.65}
+.an-ins small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px}
+.an-ins.pos{border-inline-start-color:var(--ok)}
+.an-ins.pos .ic{color:var(--ok)}
+.an-ins.neg{border-inline-start-color:var(--am)}
+.an-ins.neg .ic{color:var(--am)}
+.an-ins.none,.an-ins.wait{background:transparent;border-style:dashed;border-color:var(--line)}
+.an-ins.none .ic,.an-ins.wait .ic{color:var(--mu)}
+.an-ins.none p,.an-ins.wait p{color:var(--mu)}
+.an-r{padding:10px 12px;border-radius:12px;background:rgba(26,37,80,.55);margin-top:8px}
+.an-r.low{opacity:.65;border:1px dashed var(--line);background:transparent}
+.an-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;flex-wrap:wrap}
+.an-b{height:10px;border-radius:9px;background:#24305f;overflow:hidden;margin-top:6px}
+.an-b i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#5b3fe0,#9b86ff)}
+.an-b.g i{background:linear-gradient(90deg,#1fa874,#3ddc97)}
+.an-b.s{height:6px}
+.an-v{
+  display:flex;
+  gap:10px;
+  align-items:stretch;
+  height:170px;
+  margin-top:10px;
+  padding:0 4px;
+  background:repeating-linear-gradient(to top,transparent 0,transparent 24px,rgba(52,68,127,.4) 24px,rgba(52,68,127,.4) 25px);
+}
+.an-v>div{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  font-size:12px;
+  color:var(--mu);
+  text-align:center;
+  line-height:1.35;
+  min-width:0;
+}
+.an-v .pr{flex:1;display:flex;gap:4px;align-items:flex-end;width:100%;justify-content:center;min-height:0}
+.an-v .pr i{
+  display:block;
+  width:40%;
+  max-width:26px;
+  border-radius:7px 7px 3px 3px;
+  background:linear-gradient(to top,#5b3fe0,#9b86ff);
+  min-height:3px;
+}
+.an-v .pr i.g{background:linear-gradient(to top,#1fa874,#3ddc97)}
+.an-v .low{opacity:.6}
+.an-v .low .pr i{background:none!important;border:1px dashed var(--line)}
+.an-lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mu);margin-top:10px}
+.an-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;background:#9b86ff}
+.an-lg i.g{background:var(--ok)}
+.an-lg i.a{background:var(--am)}
+.an-cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;direction:rtl}
+.an-cmp>div{background:rgba(26,37,80,.55);border-radius:12px;padding:10px 8px;text-align:center;font-size:13px;line-height:1.5}
+.an-cmp b{font-size:15px}
+.an-cmp .mu{display:block}
+.an-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.an-two>div{background:rgba(26,37,80,.55);border-radius:12px;padding:8px;text-align:center;font-size:13px;line-height:1.5}
+.an-two>div.low{opacity:.6;border:1px dashed var(--line);background:transparent}
+.an-two b{font-size:20px;display:block}
+.an-lock{display:flex;gap:12px;align-items:center;background:var(--c2);border-radius:12px;padding:10px 14px;margin-top:10px}
+.an-lock .ic{color:var(--mu);flex:none}
+.an-lock p{margin:0;line-height:1.5}
+.an-who .o{min-width:0;flex:1 1 auto;padding:6px 12px}
+
+/* Recommendations & Companion Styles */
+.rc{
+  background:rgba(26,37,80,.55);
+  border-radius:16px;
+  padding:14px;
+  margin-top:12px;
+  border-inline-start:4px solid var(--ac);
+}
+.rc.rc-a{border-inline-start-color:var(--am)}
+.rc.rc-e{border-inline-start-color:var(--ok)}
+.rc-sh{display:flex;gap:12px;align-items:center;margin-bottom:2px}
+.rc-h{display:flex;gap:12px;align-items:flex-start}
+.rc-t{flex:1;min-width:0}
+.rc-h h3{margin:0;font-size:16.5px;line-height:1.5}
+.rc-why{
+  margin-top:10px;
+  padding:10px 12px;
+  border-radius:12px;
+  background:rgba(143,120,255,.1);
+  border:1px dashed #4a5bb0;
+}
+.rc-why ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.rc-why li{font-size:13.5px;line-height:1.7}
+.rc-why .chip{font-size:11.5px;padding:0 8px;margin-inline-end:6px}
+.rc-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.rc-acts .btn{min-height:40px;padding:4px 14px;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.rc-acts .btn .ic{width:16px;height:16px}
+.rc-mini{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  width:100%;
+  background:none;
+  border:0;
+  border-top:1px solid var(--line);
+  padding:12px 0;
+  text-align:start;
+  cursor:pointer;
+  color:inherit;
+}
+.rc-mini:first-of-type{border-top:0}
+.rc-mini:hover b{color:var(--ac)}
+.rc-mini .ib{width:40px;height:40px;border-radius:12px}
+.rc-row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 0;
+  border-top:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.rc-row:first-of-type{border-top:0}
+.rc-rr{display:flex;gap:6px;align-items:center}
+.rc-tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.rc-tbl th,.rc-tbl td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:start}
+.rc-tbl th{color:var(--mu);font-weight:600}
+.cbu{
+  background:var(--c2);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px 14px;
+  margin:12px 0 0;
+  max-width:85%;
+  margin-inline-start:auto;
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  .pg,.sheet,.scrim{animation:none}
+}
+
+.nvm{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0}.nvav{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 30%;flex:none;background:#e8e3ff}.nvt{flex:1;min-width:0}
+.nvbub{display:inline-block;max-width:92%;background:#e8e3ff;color:#1b1540;border-radius:14px;border-start-start-radius:4px;padding:9px 14px;line-height:1.75}
+.nvc .cbu{background:#2b3a7a;max-width:80%;border-radius:14px;border-start-end-radius:4px}
+.nvbar{position:sticky;bottom:78px;z-index:5;display:flex;gap:8px;align-items:center;background:var(--bg);padding:10px 0;margin-top:10px}.nvbar .in{flex:1}.nvmode summary{list-style:none;cursor:pointer}.nvmode summary::-webkit-details-marker{display:none}
+.nltm{display:flex;gap:8px}.nltm .in{flex:1;min-width:0;padding-inline:6px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="w" id="app"></div>
+  <div id="ov"></div>
+  <div class="snack" id="snack" role="status" aria-live="polite"></div>
+</div>
+<p class="cap">محاكاة لواجهة تطبيق Flutter — عرض تفاعلي</p>
+
+<script>
+const ROBOT0="data:image/webp;base64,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";
+const ROBOT=ROBOT0;
+
+const $=s=>document.querySelector(s),
+  wait=ms=>new Promise(r=>setTimeout(r,ms)),
+  esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+  LC='ar-EG-u-nu-latn',
+  STORAGE_KEY='nvio_demo_state_v1';
+
+const dk=d=>{d=new Date(d);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const parseLocalDate=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const OUT={yes:['خلصت هدفي','ok'],partial:['خلصت جزء منه','wn'],no:['ماخلصتوش','bad']};
+// level_cuts: مقاطع العرض (منخفضة <40، متوسطة <70، عالية ≥70) — في النسخة الحقيقية بتتخزن مع إعدادات الموديل
+const LV=s=>s>=70?['عالية','ok','#3ddc97']:s>=40?['متوسطة','wn','#ffb454']:['منخفضة','bad','#ff8aa3'];
+// تقدير تجريبي بقاعدة بسيطة من 4 مدخلات بس (مكان موديل الـ Regression): ساعات المذاكرة المخططة، النوم، التوتر 1–5، الموبايل أمس
+function est(c){
+  let s=50;
+  s+=c.sl>=7&&c.sl<=9?14:c.sl>=6?6:c.sl>=5?-4:-14;
+  s+=c.sh<=1?-8:c.sh<=5?8:c.sh<=8?2:-8;
+  s+=c.ph<=2?10:c.ph<=4?2:c.ph<=6?-8:-16;
+  s+=(3-c.st)*5;
+  return Math.max(5,Math.min(98,Math.round(s)));
+}
+
+const ago=(d,h)=>{const x=new Date();x.setDate(x.getDate()-d);x.setHours(h,0,0,0);return x.toISOString()};
+const mk=(id,d,h,goal,task,pl,min,st,en,ph,focus,out,br,di)=>({
+  id,goal,task,start:ago(d,h),planned:pl,actualSec:min*60,
+  stress:st,energy:en,phone:ph,caf:'لا',hun:'شبعان',
+  breaks:br,dist:di,outcome:out,focus,est:null,mock:1
+});
+
+function createDefaultUsers(){
+  const list=[{
+    name:'أحمد',email:'ahmed',pw:'demo1234',ci:{},
+    sessions:[
+      mk('m1',0,9,'حل مسائل التكامل','حل مسائل',45,45,2,4,'بعيد',4,'yes','٠','١–٢'),
+      mk('m2',1,19,'مراجعة جدولة العمليات','مراجعة',45,30,4,3,'جنبي',3,'partial','١','٣–٥'),
+      mk('m3',2,10,'تلخيص الفصلين 4 و5','تلخيص',60,60,2,4,'بعيد',5,'yes','١','٠'),
+      mk('m4',4,16,'حل واجب الإحصاء','حل مسائل',90,70,3,3,'جنبي',3,'partial','٢','٣–٥'),
+      mk('m5',5,11,'مراجعة الكيمياء','مراجعة',25,25,2,5,'بعيد',4,'yes','٠','٠')
+    ]
+  }];
+  const EST={m1:78,m2:52,m3:81,m4:74,m5:58};
+  list[0].sessions.forEach(s=>s.est=EST[s.id]);
+  return list;
+}
+
+let users=createDefaultUsers();
+let T={user:null,view:'onb',step:0,mode:'login',A:null,SID:null,PD:null},F={},timer=null;
+
+const fmtDur=s=>{const m=Math.floor(s/60),x=Math.round(s%60);return m===0?x+' ثانية':m+' دقيقة'+(x?' و'+x+' ثانية':'')},
+  fmtClock=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const fmtDate=(i,l)=>{
+  const d=new Date(i);
+  return d.toLocaleDateString(LC,l?{year:'numeric',month:'long',day:'numeric'}:{weekday:'long',month:'long',day:'numeric'})+(l?' الساعة '+d.toLocaleTimeString(LC,{hour:'numeric',minute:'2-digit'}):'');
+};
+const sorted=()=>[...(T.user?.sessions||[])].sort((a,b)=>new Date(b.start)-new Date(a.start)),
+  today=()=>T.user?.ci?.[dk(Date.now())];
+
+const mas=(t,x='')=>`<div class="mas"${x}><img class="robot" alt="نيفو" src="${ROBOT}"><p class="bub">${t}</p></div>`;
+const chipO=o=>OUT[o]?`<span class="chip ${OUT[o][1]}">${OUT[o][0]}</span>`:'<span class="chip n">من غير هدف</span>';
+const ring=(s,c)=>`<div class="ring ${c||''}" role="img" aria-label="التقدير ${s} من 100"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#2c3a74"/><circle cx="60" cy="60" r="52" stroke="${LV(s)[2]}" stroke-dasharray="326.7" stroke-dashoffset="${326.7*(1-s/100)}"/></svg><div class="num"><span>${s}</span><small>/ 100</small></div></div>`;
+const seg=(k,opts,cur,cls='',lbl='')=>`<div class="seg" role="group"${lbl?` aria-label="${lbl}"`:''}>${opts.map(([v,l])=>`<button type="button" class="o ${cls}" data-a="pick" data-k="${k}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`;
+const sld=(k,l,u,min,max)=>`<div class="f"><label class="lb" for="r_${k}">${l}</label><div class="sl"><input type="range" id="r_${k}" data-s="${k}" min="${min}" max="${max}" step="0.5" value="${F[k]}"><span class="val" id="o_${k}">${F[k]} ${u}</span></div></div>`;
+const num5=[1,2,3,4,5].map(x=>[x,x]),
+  row=s=>`<div class="rw ${s.abandoned?'n':s.outcome||'n'}"><div><div class="tt">${esc(s.goal||s.task)}</div><div class="mu sm">${fmtDate(s.start)}</div></div><div class="mu sm">${s.abandoned?'':'الفعلي: '+fmtDur(s.actualSec)}</div><div>${s.abandoned?'<span class="chip n">جلسة متوقفة</span>':chipO(s.outcome)+' <span class="chip n">تركيز '+s.focus+'/5</span>'}${s.mock?' <span class="chip x">Mock</span>':''}</div><button class="btn" data-a="open" data-id="${s.id}">التفاصيل</button></div>`;
+const fld=(id,l,t,ac)=>`<div class="f"><label class="lb" for="${id}">${l}</label><input class="in" id="${id}" type="${t}" autocomplete="${ac}"><p class="err" id="e_${id}"></p></div>`;
+
+const VW_NAV=['dashboard','checkin','setup','history','summary','analysis','recs','nevo','growth','library','planner'];
+const ic=p=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,
+  IC={
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    tgt:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
+    chk:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+    bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    pause:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+    eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    ph:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+    cup:'<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 4h-2"/>',
+    fo:'<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M17 3c-2 2-2 6 0 8v10"/>',
+    fire:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',
+    star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'
+  };
+
+const bar=()=>`<div class="bar"><div class="brand"><span class="av"><img alt="" src="${ROBOT}"></span><span>NVI<b>O</b></span></div><div class="bar-acts">${!T.user?'':(['focus','post'].includes(T.view)?'<span class="mu sm">جلسة قيد التنفيذ</span>':`<button class="ib2" data-a="resetdemo" title="إعادة ضبط بيانات العرض" aria-label="إعادة ضبط بيانات العرض">${ic(IC.reset)}</button><button class="ib2" data-a="logout" title="تسجيل الخروج" aria-label="تسجيل الخروج">${ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10"/>')}</button>`)}</div></div>`;
+
+const bnav=()=>{
+  if(!T.user||!VW_NAV.includes(T.view))return'';
+  const act={dashboard:0,checkin:0,nevo:1,growth:2,recs:2,analysis:2,planner:3,setup:3,history:3,summary:3,library:4}[T.view],
+    it=[
+      ['go','dashboard','الرئيسية','<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],
+      ['go','nevo','نيفو','<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'],
+      ['go','growth','رحلتي','<path d="M12 21V9M12 9c0-3 2-5 6-5 0 4-2 6-6 5zM12 13c0-2-1.5-4-5-4 0 3 1.5 5 5 4z"/>'],
+      ['go','planner','المخطط','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+      ['go','library','مكتبتي','<path d="M5 4h5v16H5zM14 4h5v16h-5z"/>']
+    ];
+  return`<nav class="nb" aria-label="التنقل الرئيسي">${it.map((x,i)=>`<button class="nbi${i===act?' on':''}" data-a="${x[0]}" data-v="${x[1]}"${i===act?' aria-current="page"':''}><span class="pill2">${ic(x[3])}</span>${x[2]}</button>`).join('')}</nav>`;
+};
+
+const dots=n=>`<span class="dots" aria-label="${n} من 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`,
+  tile=(i,c,l,v,sub)=>`<section class="card stat"><span class="ib ${c}">${ic(IC[i])}</span><div><p class="hs" style="margin:0">${l}</p><p class="big" style="margin:0">${v}</p>${sub||''}</div></section>`,
+  ringF=(v,m,c)=>`<div class="ring sm" role="img" aria-label="${v} من ${m}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#2c3a74"/><circle cx="60" cy="60" r="52" stroke="${c}" stroke-dasharray="326.7" stroke-dashoffset="${326.7*(1-v/m)}"/></svg><div class="num"><span>${v}</span><small>/ ${m}</small></div></div>`,
+  pctOf=(a,pl)=>Math.min(100,Math.round(a/(pl*60)*100)),
+  EM=['😫','😕','😐','🙂','🔥'];
+
+const NH={
+  sl:'نمت كام ساعة؟ من غير تجميل 😄',
+  sh:'هتذاكر كام ساعة النهارده؟ قول رقم واقعي.',
+  ph:'الموبايل امبارح؟ أنا مش هحكم عليك.',
+  st:'التوتر عامل إزاي دلوقتي؟',
+  goal:'عايز تخلّص إيه في الجلسة دي؟',
+  task:'هتشتغل على إيه؟',
+  dur:'نحط وقت قد إيه؟ الأهم إنه يكون واقعي.',
+  en:'طاقتك كام من خمسة؟',
+  phone:'الموبايل فين؟',
+  caf:'قهوة النهارده؟',
+  hun:'جعان ولا شبعان؟ المعدة بتأثر برضه.'
+};
+function nv(k,v){
+  const b=document.querySelector('#app .mas .bub');
+  if(!b||!NH[k])return;
+  let t=NH[k];
+  if(k==='st'&&v>=4)t='واضح إن الدنيا زحمة. خلينا نمشي خطوة خطوة.';
+  if(k==='st'&&v<=2)t='حلو، دماغك رايقة.';
+  if(k==='sl'&&v<5)t='نوم قليل... ماشي، هاخده في حسابي.';
+  if(k==='phone'&&v==='بعيد')t='شاطر، ده بيريّح الدماغ.';
+  b.textContent=t;
+}
+const TIER=x=>x>=70?2:x>=40?1:0;
+function nivoCmp(s){
+  if(s.est==null)return'مفيش توقع للجلسة دي، بس سجّلتها عندي.';
+  const e=TIER(s.est),
+    a=s.outcome?{yes:2,partial:1,no:0}[s.outcome]:(s.focus>=4?2:s.focus===3?1:0),
+    d=a-e;
+  return d>0?'اتفاجئت! طلعت أحسن من اللي توقعته. يبقى الأرقام لوحدها مش كفاية، وأنا لسه بتعلم.':d===0?'توقعي كان قريب المرة دي. بس ده مش معناه إني صح كل مرة.':'الجلسة دي طلعت أصعب من توقعي. ده عادي، وفي حاجات أنا مش شايفها.';
+}
+function dashLine(){
+  const ss=sorted().filter(s=>!s.abandoned),n=T.user.name.split(' ')[0];
+  if(!ss.length)return'أهلاً يا '+n+'. لسه مفيش جلسات، وأول واحدة هتبقى بداية حلوة.';
+  if(!today())return'أهلاً يا '+n+'. تحب نعمل check-in سريع الأول؟';
+  return'تقدير النهارده جاهز. قولّي لما تكون مستعد ونبدأ.';
+}
+
+/* ===== Personal Analysis: mock data + simple frontend calculations ===== */
+Object.assign(IC,{
+  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+  chart:'<path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/>',
+  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'
+});
+const AN_MIN=20,AN_GROUP=5,AN_GOOD=40;
+const gR=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},
+  gN=R=>Math.sqrt(-2*Math.log(1-R()))*Math.cos(2*Math.PI*R()),
+  gC=(x,a,b)=>Math.max(a,Math.min(b,x)),
+  gP=(R,l)=>{const L=Math.exp(-l);let k=0,p=1;do{k++;p*=R()}while(p>L);return k-1};
+const GOALS={
+  'حل مسائل':['حل 10 مسائل','حل واجب أسبوعي','حل نماذج امتحان'],
+  'مراجعة':['مراجعة الفصل اللي فات','مراجعة الملاحظات','مراجعة قبل الكويز'],
+  'تلخيص':['تلخيص فصل','تلخيص المحاضرة','عمل كروت مراجعة'],
+  'قراءة':['قراءة ورقة بحثية','قراءة جزء من الكتاب','قراءة المحاضرة']
+};
+function genProfile(P){
+  const R=gR(P.seed),tasks=Object.keys(GOALS),ci={},out=[],used={},days=[];
+  for(let i=0;i<P.n;i++)days.push(P.d0+Math.floor(R()*(P.d1-P.d0+1)));
+  days.sort((a,b)=>b-a);
+  days.forEach((d,i)=>{
+    const dt=new Date();dt.setDate(dt.getDate()-d);const key=dk(dt);
+    let r=R()*P.hrs.reduce((a,x)=>a+x[2],0),sl=P.hrs[0];
+    for(const x of P.hrs){if(r<x[2]){sl=x;break}r-=x[2]}
+    let h=Math.round(gC(sl[0]+gN(R)*sl[1],6,23));
+    used[d]=used[d]||[];
+    for(let q=0;q<6&&used[d].includes(h);q++)h=gC(h+(q%2?-3:3)*(q+1),6,23);
+    used[d].push(h);
+    dt.setHours(h,Math.floor(R()*4)*15,0,0);
+    const per=h>=5&&h<12?0:h>=12&&h<17?1:h>=17&&h<21?2:3;
+    if(!ci[key]){
+      const c={
+        sl:gC(Math.round(gN(R)*1.0*2+P.sl*2)/2,4,10),
+        sh:gC(Math.round((3.5+gN(R))*2)/2,1,8),
+        ph:gC(Math.round((4+gN(R)*1.3)*2)/2,.5,9),
+        st:gC(Math.round(P.stress+gN(R)*.9),1,5)
+      };
+      c.score=est(c);
+      if(P.ci)ci[key]=c;else ci[key]={_:c};
+    }
+    const c=ci[key]._||ci[key],near=R()<P.phoneP?1:0,cf=R()<P.cafP*(per===0?1.4:.8)?1:0,hu=R()<P.hunP?1:0;
+    const st=gC(Math.round(c.st+gN(R)*.8),1,5),
+      en=gC(Math.round(3.1+.3*(c.sl-7)+(P.tEff[per]>0?.3:-.2)+gN(R)*.85),1,5);
+    let pr=R()*P.plans.reduce((a,x)=>a+x[1],0),pl=P.plans[0][0];
+    for(const x of P.plans){if(pr<x[1]){pl=x[0];break}pr-=x[1]}
+    const mn=Math.max(10,Math.round(pl*gC(P.adh+gN(R)*P.adhSd,.4,1.3))),
+      br=Math.min(gP(R,P.brR*mn/60),6);
+    const lam=P.dB*Math.pow(mn/60,.7)*(1+P.phD*near)*(1+.12*(st-3))*(1-.1*(en-3))*(.5+R()),
+      dc=Math.min(gP(R,Math.max(lam,.05)),12);
+    const wk=(P.d1-d)/7;
+    const f=P.base+P.trend*wk+P.tEff[per]+P.eS*(en-3)+P.sS*(st-3)+P.slS*(c.sl-7)+P.cfE*cf+P.huE*hu-P.dS*Math.min(dc,6)-P.fat*Math.max(0,mn-P.opt)/30+P.brE*Math.min(br,3)+gN(R)*.6;
+    const focus=gC(Math.round(f),1,5),task=tasks[Math.floor(R()*4)],hasG=R()<.92;
+    let outc='',goal='';
+    if(hasG){
+      goal=GOALS[task][Math.floor(R()*3)];
+      const p=1/(1+Math.exp(-(P.gB+.35*(focus-3)+2*(mn/pl-.9)+P.gD*(pl-45)+.4*gN(R))));
+      outc=R()<p?'yes':R()<.55?'partial':'no';
+    }
+    out.push({
+      id:'g'+P.seed+'_'+i,goal,task,start:dt.toISOString(),planned:pl,actualSec:mn*60,
+      stress:st,energy:en,phone:near?'جنبي':'بعيد',caf:cf?'نعم':'لا',hun:hu?'جعان':'شبعان',
+      breaks:['٠','١','٢','٣+'][Math.min(br,3)],
+      dist:dc===0?'٠':dc<=2?'١–٢':dc<=5?'٣–٥':'٦+',
+      outcome:outc,focus,diff:gC(Math.round(3+gN(R)*.9),1,5),
+      est:P.ci?ci[key].score:null,mock:1
+    });
+  });
+  Object.keys(ci).forEach(k=>{if(ci[k]._)ci[k]=null});
+  return{sessions:out,ci:Object.fromEntries(Object.entries(ci).filter(e=>e[1]))};
+}
+
+const GP={
+  a:{seed:14,n:30,d0:7,d1:58,hrs:[[9.5,1.3,.45],[15,1.2,.3],[20,1,.25]],base:3.55,trend:0,tEff:[.5,0,-.5,-.7],eS:.3,sS:-.12,slS:.12,cfE:.05,huE:-.1,dS:.22,fat:.3,opt:50,brE:.05,brR:1,dB:1.1,phD:1,phoneP:.55,cafP:.3,hunP:.2,plans:[[25,.25],[45,.35],[60,.25],[90,.15]],adh:.92,adhSd:.12,gB:.5,gD:-.012,sl:6.8,stress:3,ci:1}
+};
+function seedDefaultUser(u){
+  const g=genProfile(GP.a);
+  u.sessions.push(...g.sessions);
+  Object.assign(u.ci,g.ci);
+}
+seedDefaultUser(users[0]);
+
+/* --- analysis helpers --- */
+const av=a=>a.reduce((x,y)=>x+y,0)/a.length,
+  vr=a=>{const m=av(a);return a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1)},
+  se2=(a,b)=>Math.sqrt(vr(a)/a.length+vr(b)/b.length),
+  cor=(x,y)=>{const mx=av(x),my=av(y);let sxy=0,sxx=0,syy=0;x.forEach((v,i)=>{sxy+=(v-mx)*(y[i]-my);sxx+=(v-mx)**2;syy+=(y[i]-my)**2});return sxx&&syy?sxy/Math.sqrt(sxx*syy):null},
+  clr=(a,b,md)=>{const d=av(a)-av(b);return Math.abs(d)>=md&&Math.abs(d)>2*se2(a,b)},
+  nu=x=>'<b class="nm">'+x+'</b>',
+  f1=x=>x.toFixed(1),
+  pc=x=>Math.round(x*100)+'%';
+const PN=['الصبح','بعد الضهر','المسا','بالليل'],
+  PR=['٥ص – ١٢ظ','١٢ظ – ٥م','٥م – ٩م','٩م – ٥ص'],
+  DG=['أقل من 30','30–59','60–89','90+'],
+  DCNT=[0,1.5,4,6.5],
+  dlab=l=>/^\d/.test(l)?nu(l):'أقل من '+nu('30');
+const lvl=s=>{
+  const str=String(s||'');
+  if(/[٦6]/.test(str))return 3;
+  if(/[٣3]/.test(str))return 2;
+  if(/[١1]/.test(str))return 1;
+  return 0;
+};
+
+function anCalc(ss,ci){
+  const F=x=>x.f,
+    R=ss.filter(s=>!s.abandoned&&s.focus).map(s=>{
+      const d=new Date(s.start),c=ci[dk(s.start)];
+      return{
+        t:+d,
+        dStr:d.toLocaleDateString(LC,{day:'numeric',month:'short'}),
+        p:d.getHours()>=5&&d.getHours()<12?0:d.getHours()>=12&&d.getHours()<17?1:d.getHours()>=17&&d.getHours()<21?2:3,
+        f:s.focus,m:s.actualSec/60,pl:s.planned,
+        g:s.outcome?(s.outcome==='yes'?1:0):null,
+        st:s.stress,en:s.energy,sl:c?c.sl:null,
+        ph:s.phone==='جنبي'?1:0,cf:s.caf==='نعم'?1:0,hu:s.hun==='جعان'?1:0,
+        di:lvl(s.dist),br:lvl(s.breaks)
+      };
+    }).sort((a,b)=>a.t-b.t),
+    n=R.length,
+    o={n,R,mock:ss.some(s=>s.mock)};
+  if(n<AN_MIN){o.ok=false;return o}
+  o.ok=true;
+  const ins=[],add=(a,k,t,sm)=>ins.push({a,k,t,sm});
+  /* A. trends */
+  const rc=R.slice(-10),er=R.slice(0,-10),tf={e:av(er.map(F)),r:av(rc.map(F))};
+  tf.d=tf.r-tf.e;
+  tf.clear=clr(rc.map(F),er.map(F),.3);
+  tf.st=tf.clear?(tf.d>0?'up':'down'):Math.abs(tf.d)<.3?'flat':'unsure';
+  const gr=rc.filter(x=>x.g!==null),ge=er.filter(x=>x.g!==null),
+    tg=gr.length>=AN_GROUP&&ge.length>=AN_GROUP?{r:av(gr.map(x=>x.g)),e:av(ge.map(x=>x.g))}:null;
+  if(tg){tg.d=tg.r-tg.e;tg.clear=clr(gr.map(x=>x.g),ge.map(x=>x.g),.15)}
+  const td={e:av(er.map(x=>x.m)),r:av(rc.map(x=>x.m))},
+    end=new Date();end.setHours(0,0,0,0);
+  const e0=+end+864e5,wks=[...Array(8)].map((_,i)=>({i:7-i,n:0,t0:e0-(8-i)*6048e5}));
+  R.forEach(x=>{const w=Math.floor((e0-x.t)/6048e5);if(w>=0&&w<8)wks[7-w].n++});
+  o.trend={tf,tg,td,wks};
+  if(tf.st==='up')add('trend','pos',`بناءً على جلساتك المسجلة، تركيزك في آخر 10 جلسات كان أعلى (${nu(f1(tf.r))}) من جلساتك اللي قبلها (${nu(f1(tf.e))}).`,'آخر 10 جلسات مقابل '+er.length+' قبلها');
+  else if(tf.st==='down')add('trend','neg',`بناءً على جلساتك المسجلة، تركيزك في آخر 10 جلسات كان أقل (${nu(f1(tf.r))}) من جلساتك اللي قبلها (${nu(f1(tf.e))}).`,'آخر 10 جلسات مقابل '+er.length+' قبلها');
+  else if(tf.st==='flat')add('trend','found',`تركيزك ثابت نسبيًا: متوسطه ${nu(f1(tf.r))} في آخر 10 جلسات و${nu(f1(tf.e))} قبلها.`,'مفيش تغيّر واضح');
+  else add('trend','none','فيه فرق بسيط في تركيزك بين آخر 10 جلسات وقبلها، بس لسه مش كفاية نعتبره تغيّر حقيقي.');
+  if(tg){
+    if(tg.clear)add('trend',tg.d>0?'pos':'neg',`بياناتك بتقول إن أهدافك اتحققت ${tg.d>0?'أكتر':'أقل'} مؤخرًا (${nu(pc(tg.r))} في آخر جلساتك مقابل ${nu(pc(tg.e))} قبلها).`,'الجلسات اللي ليها هدف بس');
+    else add('trend','none','مفيش تغيّر واضح في نسبة تحقيق أهدافك بين آخر جلساتك وقبلها.');
+  }else add('trend','wait','الجلسات اللي ليها هدف مسجّل لسه قليلة، فمش هنقارن الأهداف.');
+  /* B. time of day */
+  o.time=PN.map((nm,i)=>{const g=R.filter(x=>x.p===i),gg=g.filter(x=>x.g!==null);return{i,n:g.length,f:g.length?av(g.map(F)):null,ok:g.length>=AN_GROUP,fa:g.map(F),gn:gg.length,gr:gg.length?av(gg.map(x=>x.g)):null,gok:gg.length>=AN_GROUP,ga:gg.map(x=>x.g)}});
+  const tk=o.time.filter(x=>x.ok);o.timeBest=null;
+  if(tk.length>=2){
+    const b=tk.reduce((a,x)=>x.f>a.f?x:a),w=tk.reduce((a,x)=>x.f<a.f?x:a);
+    if(b!==w&&clr(b.fa,w.fa,.3)){o.timeBest=b.i;add('time','found',`الملاحظ إن تركيزك كان أعلى في جلسات ${PN[b.i]} (${nu(f1(b.f)+'/5')} · ${b.n} جلسة) من جلسات ${PN[w.i]} (${nu(f1(w.f)+'/5')} · ${w.n} جلسة).`,'مقارنة بين فترات فيها 5 جلسات أو أكتر')}
+    else add('time','none','مفيش فرق واضح في تركيزك بين فترات اليوم اللي عندك فيها جلسات كفاية.');
+  }else add('time','wait','جلساتك لسه متركزة في فترة واحدة تقريبًا. محتاج 5 جلسات على الأقل في فترتين عشان نقارن.');
+  const tgk=o.time.filter(x=>x.gok);
+  if(tgk.length>=2){
+    const b=tgk.reduce((a,x)=>x.gr>a.gr?x:a),w=tgk.reduce((a,x)=>x.gr<a.gr?x:a);
+    if(b!==w&&clr(b.ga,w.ga,.15))add('time','found',`أهدافك اتحققت أكتر في جلسات ${PN[b.i]} (${nu(pc(b.gr))}) من جلسات ${PN[w.i]} (${nu(pc(w.gr))}).`,'الجلسات اللي ليها هدف بس');
+    else add('time','none','مفيش فرق واضح في تحقيق أهدافك بين فترات اليوم.');
+  }
+  /* C. duration */
+  o.dg=DG.map((l,i)=>{const g=R.filter(x=>(x.m<30?0:x.m<60?1:x.m<90?2:3)===i),gg=g.filter(x=>x.g!==null);return{i,l,n:g.length,f:g.length?av(g.map(F)):null,ok:g.length>=AN_GROUP,fa:g.map(F),gn:gg.length,gr:gg.length?av(gg.map(x=>x.g)):null,gok:gg.length>=AN_GROUP,ga:gg.map(x=>x.g)}});
+  o.pv=[...new Set(R.map(x=>x.pl))].sort((a,b)=>a-b).map(p=>{const g=R.filter(x=>x.pl===p);return{p,n:g.length,m:av(g.map(x=>x.m)),ok:g.length>=AN_GROUP}});
+  o.comp=R.reduce((a,x)=>a+x.m,0)/R.reduce((a,x)=>a+x.pl,0);
+  o.early=R.filter(x=>x.m<x.pl-1).length/n;
+  add('dur','info',`في المتوسط ذاكرت ${nu(Math.round(o.comp*100)+'%')} من المدة اللي خططتلها، وخلّصت أقل من المخطط في ${nu(pc(o.early))} من جلساتك.`,'تخطيط مقابل فعلي');
+  const rd=cor(R.map(x=>x.m),R.map(F));o.rdur=rd;
+  if(rd!==null&&Math.abs(rd)>=.3)add('dur','found',`الملاحظ في جلساتك إن الجلسات الأطول ارتبطت بتركيز ${rd>0?'أعلى':'أقل'} (${nu('r = '+rd.toFixed(2))}).`,'ارتباط مش سبب');
+  else add('dur','none','مفيش ارتباط واضح بين طول الجلسة ودرجة تركيزك.');
+  const dk2=o.dg.filter(x=>x.gok);
+  if(dk2.length>=2){
+    const b=dk2.reduce((a,x)=>x.gr>a.gr?x:a),w=dk2.reduce((a,x)=>x.gr<a.gr?x:a);
+    if(b!==w&&clr(b.ga,w.ga,.15))add('dur','found',`أهدافك اتحققت أكتر في جلسات ${dlab(b.l)} دقيقة (${nu(pc(b.gr))}) من جلسات ${dlab(w.l)} دقيقة (${nu(pc(w.gr))}).`,'الجلسات اللي ليها هدف بس');
+    else add('dur','none','مفيش فرق واضح في تحقيق أهدافك بين الجلسات القصيرة والطويلة.');
+  }
+  /* D. focus & distraction */
+  o.fac=[
+    ['en','الطاقة قبل الجلسة','الجلسات اللي بدأتها بطاقة أعلى'],
+    ['st','التوتر قبل الجلسة','الجلسات اللي بدأتها بتوتر أعلى'],
+    ['sl','ساعات النوم','الأيام اللي نمت فيها ساعات أكتر'],
+    ['di','مرات التشتت','الجلسات اللي اتشتتّ فيها أكتر'],
+    ['br','الاستراحات','الجلسات اللي خدت فيها استراحات أكتر']
+  ].map(([k,l,ph])=>{const g=R.filter(x=>x[k]!==null),r=g.length>=AN_MIN?cor(g.map(x=>x[k]),g.map(F)):null;return{k,l,ph,n:g.length,r,clear:r!==null&&Math.abs(r)>=.3}});
+  const cl=o.fac.filter(x=>x.clear).sort((a,b)=>Math.abs(b.r)-Math.abs(a.r));
+  cl.forEach(x=>add('fac','found',`${x.ph} ارتبطت بتركيز ${x.r>0?'أعلى':'أقل'} (${nu('r = '+x.r.toFixed(2))}).`,'من '+x.n+' جلسة · ارتباط مش سبب'));
+  const sf=o.fac.find(x=>x.k==='sl');
+  if(sf.n<AN_MIN)add('fac','wait',`بيانات النوم مش كفاية (${sf.n} جلسة بس ليها check-in). سجّل check-in يومي عشان نقدر نقارن.`);
+  if(!cl.length)add('fac','none','مفيش عامل من (الطاقة، التوتر، النوم، التشتت، الاستراحات) ظهر بنمط واضح مع تركيزك لحد دلوقتي.');
+  const cond=k=>{const a=R.filter(x=>x[k]===1),b=R.filter(x=>x[k]===0);return{a,b,ok:a.length>=AN_GROUP&&b.length>=AN_GROUP}};
+  const cp=cond('ph');o.cp=cp;
+  if(cp.ok){
+    const da=cp.a.map(x=>DCNT[x.di]),db=cp.b.map(x=>DCNT[x.di]);
+    cp.da=av(da);cp.db=av(db);cp.fa=av(cp.a.map(F));cp.fb=av(cp.b.map(F));cp.clear=clr(da,db,.5);
+    if(cp.clear)add('fac','found',`الجلسات اللي الموبايل كان جنبك فيها كان فيها تشتت ${cp.da>cp.db?'أكتر':'أقل'} (حوالي ${nu(f1(cp.da))} مرة مقابل ${nu(f1(cp.db))} لما كان بعيد).`,'جنبك '+cp.a.length+' جلسة · بعيد '+cp.b.length);
+    else add('fac','none','مفيش فرق واضح في التشتت بين جلسات الموبايل فيها جنبك وبعيد.');
+  }else add('fac','wait','لسه مفيش جلسات كفاية بالموبايل جنبك وبعيد (محتاج 5 على الأقل من كل نوع).');
+  o.cc=cond('cf');o.ch=cond('hu');
+  [[o.cc,'شربت فيها قهوة','القهوة'],[o.ch,'كنت فيها جعان','الجوع']].forEach(([c,l])=>{
+    if(c.ok){
+      c.fa=av(c.a.map(F));c.fb=av(c.b.map(F));c.clear=clr(c.a.map(F),c.b.map(F),.3);
+      if(c.clear)add('fac','found',`تركيزك كان ${c.fa>c.fb?'أعلى':'أقل'} في الجلسات اللي ${l} (${nu(f1(c.fa))} مقابل ${nu(f1(c.fb))}).`,c.a.length+' جلسة مقابل '+c.b.length);
+    }
+  });
+  if(o.cc.ok&&o.ch.ok&&!o.cc.clear&&!o.ch.clear)add('fac','none','مفيش فرق واضح في تركيزك مع القهوة أو الجوع.');
+  else if(!o.cc.ok||!o.ch.ok)add('fac','wait','جلسات القهوة أو الجوع لسه قليلة في أحد الاتجاهين، فمش هنحكم عليها.');
+  o.ins=ins;
+  const top=[];
+  ['trend','time','dur','fac'].forEach(a=>{const x=ins.find(i=>i.a===a&&['pos','neg','found'].includes(i.k));if(x)top.push(x)});
+  ins.filter(i=>['pos','neg','found'].includes(i.k)&&!top.includes(i)).forEach(i=>{if(top.length<4)top.push(i)});
+  o.top=top.slice(0,4);
+  return o;
+}
+
+/* --- Personal Analysis Screens --- */
+const anProf=()=>({id:'me',name:T.user.name.split(' ')[0],s:T.user.sessions,ci:T.user.ci});
+const anI=x=>`<div class="an-ins ${x.k}">${ic(IC[x.k==='none'||x.k==='wait'||x.k==='info'?'info':'bulb'])}<p>${x.t}${x.sm?`<small>${x.sm}</small>`:''}</p></div>`;
+const anWho=()=>'';
+const anLocked=(P,A)=>`<section class="card hc" style="margin-top:16px"><div class="ins" style="margin:0 0 8px"><h2 style="margin:0">لسه بدري على الأنماط</h2><span class="chip n">بيانات غير كافية</span></div>${mas(A.n?'محتاج جلسات أكتر عشان أقولك حاجة تتصدّق. الأرقام الصغيرة بتضلل.':'لسه مفيش جلسات. أول جلسة هتبقى بداية التحليل.')}<p style="margin:14px 0 4px"><b class="nm">${A.n}</b> من <b class="nm">${AN_MIN}</b> جلسة مسجّلة</p><div class="pbar"><i style="width:${Math.min(100,A.n/AN_MIN*100)}%"></i></div><p class="hs" style="margin:10px 0 0">بنبدأ نعرض الأنماط لما يبقى عندك ${AN_MIN} جلسة على الأقل، وكل نمط محتاج ${AN_GROUP} جلسات على الأقل في كل مقارنة. وكل ما سجّلت أكتر، التحليل بيبقى أدق.</p><div class="act"><button class="btn p" data-a="new">ابدأ جلسة جديدة</button></div></section>
+<section class="card" style="margin-top:16px"><h2>اللي هتحصل عليه</h2>${[['الاتجاه','تركيزك وأهدافك بتتحسن ولا ثابتة؟'],['الوقت','أنهي فترة من اليوم تركيزك فيها أعلى؟'],['المدة','طول الجلسة المناسب ليك'],['التركيز والتشتت','إيه الظروف المرتبطة بتركيزك وتشتتك؟']].map(([a,b])=>`<div class="an-lock">${ic(IC.lock)}<p><b>${a}</b><br><span class="mu sm">${b}</span></p></div>`).join('')}</section>`;
+const anNote=()=>`<section class="card soon" style="margin-top:16px"><h2>إزاي بنحسب؟</h2><p class="hs" style="margin:6px 0 0">بنقارن جلساتك ببعض بس، مش بمتوسطات الناس. بنعرض نمط لما تكون الجلسات كفاية والفرق أكبر من التذبذب العشوائي، والنتيجة دايمًا ارتباط محتمل مش سبب مؤكد. ده تحليل تجريبي بحسابات بسيطة جوه الواجهة، مش مربوط بموديل تقدير الإنتاجية.</p></section>`;
+const anTabs=[['trend','الاتجاه'],['time','الوقت'],['dur','المدة'],['fac','التركيز']];
+
+function anLine(R){
+  const W=340,H=150,l=22,r=8,t=10,b=12,w=W-l-r,h=H-t-b,n=R.length,
+    X=i=>l+(n>1?(i/(n-1)):.5)*w,
+    Y=v=>t+(1-(v-1)/4)*h;
+  const ma=R.map((x,i)=>i>=4?av(R.slice(i-4,i+1).map(y=>y.f)):null),
+    pts=ma.map((v,i)=>v==null?'':X(i).toFixed(1)+','+Y(v).toFixed(1)).filter(Boolean).join(' ');
+  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="تركيزك جلسة بجلسة مع متوسط متحرك" style="width:100%;direction:ltr;display:block">${[1,2,3,4,5].map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#34447f" stroke-opacity=".5"/><text x="4" y="${Y(v)+4}" fill="#b9c3e6" font-size="11">${v}</text>`).join('')}${R.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${(Y(x.f)+((i%3)-1)*1.6).toFixed(1)}" r="3.4" fill="#9b86ff" fill-opacity=".65"><title>${x.dStr}: تركيز ${x.f}/5</title></circle>`).join('')}<polyline points="${pts}" fill="none" stroke="#ffb454" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+const anHead=(t,s)=>`<h2 style="margin-bottom:2px">${t}</h2><p class="hs" style="margin:0 0 6px">${s}</p>`;
+function anTrend(A){
+  const T0=A.trend,tf=T0.tf,mx=Math.max(3,...T0.wks.map(w=>w.n)),
+    chipT={up:['ok','تركيز أعلى مؤخرًا'],down:['wn','تركيز أقل مؤخرًا'],flat:['n','ثابت نسبيًا'],unsure:['n','تغيّر بسيط']}[tf.st];
+  return`<section class="card">${anHead('اتجاه تركيزك وأهدافك','كل نقطة جلسة، والخط البرتقالي متوسط آخر 5 جلسات.')}<div class="ins" style="margin:0 0 6px"><span class="chip ${chipT[0]}">${chipT[1]}</span></div>${anLine(A.R)}<div class="an-t mu" style="font-size:12px;margin-top:2px"><span>الأقدم</span><span>الأحدث</span></div><div class="an-lg"><span><i></i>تركيز كل جلسة</span><span><i class="a"></i>متوسط متحرك</span></div>${A.ins.filter(i=>i.a==='trend').map(anI).join('')}</section>
+<section class="card" style="margin-top:16px">${anHead('آخر 10 جلسات مقابل اللي قبلها','مقارنة جلساتك الأخيرة بجلساتك الأقدم.')}<div class="an-cmp"><div><span class="mu">التركيز</span><b>${nu(f1(tf.e))}</b> ← <b>${nu(f1(tf.r))}</b></div><div><span class="mu">الأهداف</span>${T0.tg?`<b>${nu(pc(T0.tg.e))}</b> ← <b>${nu(pc(T0.tg.r))}</b>`:'<b>–</b>'}</div><div><span class="mu">مدة الجلسة</span><b>${nu(Math.round(T0.td.e))}</b> ← <b>${nu(Math.round(T0.td.r))}</b> <span class="mu" style="display:inline">دقيقة</span></div></div><p class="hs" style="margin:8px 0 0">القيمة الأولى: الجلسات الأقدم · التانية: آخر 10 جلسات.</p></section>
+<section class="card" style="margin-top:16px">${anHead('عدد جلساتك في الأسبوع','آخر 8 أسابيع.')}<div class="wk">${T0.wks.map((w,i)=>`<div class="${w.n?'on':''} ${i===7?'t':''}" title="${w.n} جلسة"><span>${w.n||''}</span><i style="height:${Math.max(3,w.n/mx*85)}%"></i>${new Date(w.t0).toLocaleDateString(LC,{day:'numeric',month:'numeric'})}</div>`).join('')}</div><p class="hs" style="margin:8px 0 0">تاريخ بداية كل أسبوع.</p></section>`;
+}
+function anTime(A){
+  const best=A.timeBest;
+  return`<section class="card">${anHead('تركيزك وأهدافك حسب وقت اليوم','الفترات اللي فيها أقل من 5 جلسات معروضة باهتة ومش بنحكم عليها.')}${A.time.map(x=>`<div class="an-r ${x.ok?'':'low'}"><div class="an-t"><span><b>${PN[x.i]}</b> <span class="mu sm">${PR[x.i]}</span></span>${x.n?`<span>${x.ok?`تركيز ${nu(f1(x.f)+'/5')}`:'جلسات قليلة'} · ${x.n} جلسة ${best===x.i?'<span class="chip ok">الأعلى عندك</span>':''}</span>`:'<span class="mu sm">مفيش جلسات</span>'}</div>${x.n?`<div class="an-b"><i style="width:${x.f/5*100}%"></i></div>${x.gok?`<div class="an-t mu" style="margin-top:6px;font-size:13px"><span>أهداف اتحققت</span><span>${nu(pc(x.gr))} · ${x.gn} جلسة</span></div><div class="an-b s g"><i style="width:${x.gr*100}%"></i></div>`:`<p class="hs" style="margin:6px 0 0;font-size:13px">${x.ok?'جلسات بهدف قليلة':'محتاج '+(AN_GROUP-x.n)+' جلسات كمان في الفترة دي'}</p>`}`:''}</div>`).join('')}<div class="an-lg"><span><i></i>متوسط التركيز</span><span><i class="g"></i>نسبة الأهداف المتحققة</span></div>${A.ins.filter(i=>i.a==='time').map(anI).join('')}</section>`;
+}
+function anDur(A){
+  return`<section class="card">${anHead('المخطط مقابل الفعلي','متوسط اللي ذاكرته فعلًا لكل مدة خططتلها.')}${A.pv.map(x=>`<div class="an-r ${x.ok?'':'low'}"><div class="an-t"><span><b>خططت ${x.p} دقيقة</b></span><span>فعليًا ${nu(Math.round(x.m))} دقيقة · ${x.n} جلسة</span></div><div class="an-b"><i style="width:${Math.min(100,x.m/x.p*100)}%"></i></div></div>`).join('')}${A.ins.filter(i=>i.a==='dur'&&i.k==='info').map(anI).join('')}</section>
+<section class="card" style="margin-top:16px">${anHead('تركيزك وأهدافك حسب طول الجلسة','حسب المدة الفعلية بالدقايق. المجموعات الباهتة فيها أقل من 5 جلسات.')}<div class="an-v">${A.dg.map(x=>`<div class="${x.ok?'':'low'}"><div class="pr">${x.n?`<i style="height:${x.f/5*100}%"></i>${x.gok?`<i class="g" style="height:${x.gr*100}%"></i>`:''}`:''}</div><b>${dlab(x.l)}</b><span>${x.n?nu(f1(x.f)):'–'}${x.gok?' · '+nu(pc(x.gr)):''}</span><small>${x.n} جلسة</small></div>`).join('')}</div><div class="an-lg"><span><i></i>التركيز (من 5)</span><span><i class="g"></i>أهداف متحققة</span></div>${A.ins.filter(i=>i.a==='dur'&&i.k!=='info').map(anI).join('')}</section>`;
+}
+function anFac(A){
+  const two=(t,fa,fb,na,nb,la,lb)=>`<div class="an-r"><div class="an-t"><b>${t}</b></div><div class="an-two"><div class="${na>=AN_GROUP?'':'low'}"><span class="mu">${la}</span><b>${na>=AN_GROUP?nu(fa):'–'}</b>${na} جلسة</div><div class="${nb>=AN_GROUP?'':'low'}"><span class="mu">${lb}</span><b>${nb>=AN_GROUP?nu(fb):'–'}</b>${nb} جلسة</div></div></div>`;
+  const cp=A.cp,cc=A.cc,ch=A.ch,
+    sc=c=>c.a.length>=AN_GROUP?f1(av(c.a.map(x=>x.f))):'–',
+    sd=c=>c.b.length>=AN_GROUP?f1(av(c.b.map(x=>x.f))):'–';
+  return`<section class="card">${anHead('إيه المرتبط بتركيزك؟','قوة الارتباط بين كل عامل وتركيزك المسجّل. ارتباط مش سبب.')}${A.fac.map(x=>`<div class="an-r ${x.r===null?'low':''}"><div class="an-t"><b>${x.l}</b><span>${x.r===null?'بيانات مش كفاية ('+x.n+' جلسة)':x.clear?`كل ما زاد، التركيز ${x.r>0?'بيزيد':'بيقل'} غالبًا`:'مفيش نمط واضح'}</span></div>${x.r===null?'':`<div class="an-b s"><i style="width:${Math.min(100,Math.abs(x.r)/.8*100)}%;${x.clear?'':'background:#4a5bb0'}"></i></div><div class="an-t mu" style="margin-top:4px;font-size:12px"><span>${x.clear?'ارتباط واضح':'ارتباط ضعيف'}</span><span>${nu('r = '+x.r.toFixed(2))} · ${x.n} جلسة</span></div>`}</div>`).join('')}<p class="hs" style="margin:10px 0 0">بنعتبر الارتباط واضح لو r أكبر من 0.3 على الأقل.</p></section>
+<section class="card" style="margin-top:16px">${anHead('ظروف الجلسة','متوسط التشتت أو التركيز حسب ظروف الجلسة.')}${cp.ok?two('الموبايل: مرات التشتت (تقريبًا)',f1(cp.da),f1(cp.db),cp.a.length,cp.b.length,'جنبك','بعيد'):`<div class="an-r low"><div class="an-t"><b>الموبايل</b><span>جلسات قليلة في أحد الاتجاهين</span></div></div>`}${cp.ok?two('الموبايل: متوسط التركيز',f1(cp.fa),f1(cp.fb),cp.a.length,cp.b.length,'جنبك','بعيد'):''}${two('القهوة: متوسط التركيز',sc(cc),sd(cc),cc.a.length,cc.b.length,'شربت','من غيرها')}${two('الجوع: متوسط التركيز',sc(ch),sd(ch),ch.a.length,ch.b.length,'جعان','شبعان')}${A.ins.filter(i=>i.a==='fac').map(anI).join('')}</section>`;
+}
+const anBody=A=>({trend:anTrend,time:anTime,dur:anDur,fac:anFac}[T.anTab||'trend'])(A);
+function anMain(P,A){
+  const lv=A.n>=AN_GOOD?['ok','بيانات كويسة']:['wn','أنماط مبدئية'],first=new Date(A.R[0].t);
+  return`<section class="card hc" style="margin-top:16px"><div class="ins" style="margin:0 0 8px"><h2 style="margin:0">حجم بياناتك</h2><span class="chip ${lv[0]}">${lv[1]}</span>${A.mock?'<span class="chip x">Mock</span>':''}</div><p style="margin:0"><b class="nm">${A.n}</b> جلسة مسجّلة من ${first.toLocaleDateString(LC,{day:'numeric',month:'long'})}</p><div class="pbar"><i style="width:${Math.min(100,A.n/AN_GOOD*100)}%"></i></div><p class="hs" style="margin:8px 0 0">${A.n>=AN_GOOD?'كمية كويسة. الأنماط دي لسه ارتباطات محتملة.':`كل ما سجّلت جلسات أكتر (لحد ${AN_GOOD})، الأنماط بتبقى أوضح وأدق.`}</p></section>
+<section class="card" style="margin-top:16px">${anHead('أهم ملاحظاتك','من جلساتك انت بس.')}${A.top.length?A.top.map(anI).join(''):`<div class="an-ins none">${ic(IC.info)}<p>مفيش نمط واضح لحد دلوقتي في جلساتك. ده طبيعي، ومش هنخترع نتيجة. كمّل تسجيل وهنراجع تاني.</p></div>`}</section>
+<div class="seg" role="group" style="margin:16px 0" aria-label="مجالات التحليل">${anTabs.map(([v,l])=>`<button type="button" class="o" data-a="antab" data-v="${v}" aria-pressed="${(T.anTab||'trend')===v}">${l}</button>`).join('')}</div><div id="anBody">${anBody(A)}</div>`;
+}
+function anView(){
+  const P=anProf(),A=anCalc(P.s,P.ci);T.anD=A;
+  return`<h1 style="margin-bottom:2px">تحليلاتي</h1><p class="sub">أنماط مذاكرتك من جلساتك المسجلة انت بس.</p>${anWho(P)}${A.ok?anMain(P,A):anLocked(P,A)}${recLink(P)}${anNote()}`;
+}
+function anTeaser(){
+  const A=anCalc(T.user.sessions,T.user.ci);
+  if(A.ok)return`<p class="hs" style="margin:6px 0 10px">${A.top.length?A.top[0].t:'مفيش نمط واضح لحد دلوقتي، وده طبيعي.'}</p><button class="btn p" data-a="go" data-v="analysis">شوف تحليلك الكامل</button>`;
+  return`<p class="hs" style="margin:6px 0 4px">بنبدأ نعرض أنماطك بعد ${AN_MIN} جلسة. عندك <b class="nm">${A.n}</b> لحد دلوقتي.</p><div class="pbar"><i style="width:${A.n/AN_MIN*100}%"></i></div><div class="act" style="margin-top:12px"><button class="btn" data-a="go" data-v="analysis">شوف التفاصيل</button></div>`;
+}
+
+/* ===== Recommendations: Content-Based Filtering (Cosine Similarity) ===== */
+Object.assign(IC,{
+  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
+  book:'<path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4z"/><path d="M12 5v15"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  mark:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+  xx:'<path d="M6 6l12 12M18 6L6 18"/>'
+});
+const RC_TOPICS={math:'الرياضة',stats:'الإحصاء',os:'نظم التشغيل',chem:'الكيمياء',prog:'البرمجة',lang:'اللغة والكتابة'},
+  RC_TK={'حل مسائل':'tk_solve','مراجعة':'tk_review','تلخيص':'tk_summ','قراءة':'tk_read'},
+  RC_TKN={tk_solve:'حل مسائل',tk_review:'مراجعة',tk_summ:'تلخيص',tk_read:'قراءة'},
+  RC_NL={n_phone:'الموبايل بيشتتك',n_distract:'تشتت متكرر',n_stress:'توتر',n_sleep:'نوم أو طاقة قليلة',n_plan:'أهداف مش واضحة',n_drop:'تراجع في التركيز',n_length:'جلسات طويلة بتتعب'},
+  RC_LV={b:'مبتدئ',m:'متوسط',a:'متقدم'},
+  RC_FM={art:'مقال',vid:'فيديو',crs:'كورس',gd:'دليل',ex:'تمرين'},
+  RC_K={
+    t:{n:'طرق مذاكرة',s:'أساليب تناسب مهامك وطريقتك',c:'',i:'bulb',d:'جرّبتها'},
+    a:{n:'إجراءات شخصية',s:'خطوات صغيرة من أنماطك وحالتك',c:'a',i:'bolt',d:'عملتها'},
+    e:{n:'محتوى تعليمي',s:'مواد تناسب اهتماماتك ومستواك',c:'g',i:'book',d:'خلّصته'}
+  },
+  RC_SIG={like:3,save:2,done:2.5,skip:-3},
+  RC_FBL={like:'عجبك',save:'محفوظ',done:'جرّبته',skip:'مش مهتم'},
+  RC_BW={tp:1,tk:.7,n:1,pr:.6,du:.3,lv:.4,fm:.4};
+
+const rcN_=s=>String(s||'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase(),
+  RC_KW=Object.fromEntries(Object.entries({
+    math:['تكامل','تفاضل','رياض','جبر','نهايات'],
+    stats:['احصاء','احتمال','توزيع'],
+    os:['جدوله','نظم التشغيل','سيمافور','deadlock'],
+    chem:['كيمياء','كيميا'],
+    prog:['برمج','كود','بايثون','خوارزم'],
+    lang:['انجليز','لغه','كتابه']
+  }).map(([k,a])=>[k,a.map(rcN_)])),
+  rcTopic=g=>{const s=rcN_(g);return Object.keys(RC_KW).find(k=>RC_KW[k].some(w=>s.includes(w)))||null},
+  rcP=h=>h>=5&&h<12?0:h>=12&&h<17?1:h>=17&&h<21?2:3,
+  rcDu=m=>m<=15?'du_s':m<=35?'du_m':'du_l',
+  rcW=k=>RC_BW[k.split('_')[0]],
+  rcVec=o=>{const v={};for(const k in o)v[k]=o[k]*rcW(k);return v},
+  rcDot=(a,b)=>Object.keys(a).reduce((s,k)=>s+a[k]*(b[k]||0),0),
+  rcNm=a=>Math.sqrt(rcDot(a,a)),
+  rcCos=(a,b)=>{const d=rcNm(a)*rcNm(b);return d?rcDot(a,b)/d:0},
+  jl=n=>n===1?'جلسة':n===2?'جلستين':nu(n)+(n<=10?' جلسات':' جلسة');
+
+const RI=(id,kind,title,desc,cat,dur,lv,fm,f)=>({id,kind,title,desc,cat,dur,lv,fm,f});
+const RC_ITEMS=[
+  RI('t1','t','بومودورو: 25 مذاكرة و5 راحة','قسّم المذاكرة لدورات قصيرة بمؤقت. بتساعد لو بتتشتت أو بتأجل البداية.','إدارة التركيز',25,'b',0,['n_distract','n_drop','n_plan','tk_solve','tk_read']),
+  RI('t2','t','الاسترجاع النشط','اقفل الكتاب وقول أو اكتب كل اللي فاكره، وبعدين راجع الناقص. أقوى من إعادة القراءة.','تذكّر ومراجعة',20,'m',0,['tk_review','tk_summ']),
+  RI('t3','t','التكرار المتباعد','راجع نفس المادة بعد يوم، بعد 3 أيام، بعد أسبوع بدل ما تراجعها مرة واحدة.','تذكّر ومراجعة',15,'m',0,['tk_review','n_plan']),
+  RI('t4','t','طريقة فاينمان','اشرح الفكرة بكلامك البسيط كأنك بتشرحها لصاحبك. اللي مش قادر تشرحه لسه مش فاهمه.','فهم',20,'m',0,['tk_summ','tk_read','tk_review']),
+  RI('t5','t','تبديل أنواع المسائل (Interleaving)','بدّل بين أنواع مسائل مختلفة في نفس الجلسة بدل ما تحل نوع واحد ورا بعض.','حل المسائل',40,'a',0,['tk_solve']),
+  RI('t6','t','كراسة الأخطاء','اكتب كل مسألة غلطت فيها وليه غلطت، وراجعها قبل ما تحل مسائل جديدة.','حل المسائل',15,'b',0,['tk_solve','tk_review','n_drop']),
+  RI('t7','t','الخريطة الذهنية للتلخيص','لخّص الفصل في صفحة واحدة بفروع وأسهم بدل ما تنسخ الكتاب.','تلخيص',25,'b',0,['tk_summ','tk_read']),
+  RI('t8','t','جلسة عميقة 90 دقيقة','جلسة طويلة واحدة من غير موبايل وبعدها راحة حقيقية. للأيام اللي طاقتك فيها عالية.','إدارة التركيز',90,'a',0,['tk_solve','tk_read','pr_0']),
+  RI('t9','t','مراجعة 10 دقايق قبل النوم','راجع ملخص صغير قبل النوم، ودماغك بيثبّته وانت نايم.','تذكّر ومراجعة',10,'b',0,['tk_review','tk_summ','pr_3']),
+  RI('t10','t','قاعدة الدقيقتين','ابدأ بأصغر خطوة ممكنة لمدة دقيقتين بس. البداية أصعب حاجة لما الطاقة تكون واطية.','إدارة التركيز',2,'b',0,['n_sleep','n_stress','n_plan']),
+  RI('t11','t','تقسيم المهمة الكبيرة','حوّل «أذاكر الفصل» لأربع خطوات صغيرة تقدر تقيس إنجازها.','تنظيم',10,'b',0,['n_plan','n_length']),
+  RI('t12','t','القراءة بالأسئلة (SQ3R)','بص على العناوين، اسأل أسئلة، اقرا، قول اللي فهمته، وراجع. للقراءة اللي بتتنسي.','قراءة',30,'m',0,['tk_read']),
+  RI('a1','a','ابعد الموبايل عن مكان المذاكرة','سيبه في أوضة تانية أو في شنطة مقفولة قبل ما تبدأ الجلسة.','بيئة المذاكرة',1,0,0,['n_phone','n_distract']),
+  RI('a2','a','اقفل الإشعارات 45 دقيقة','فعّل وضع عدم الإزعاج لحد ما الجلسة تخلص.','بيئة المذاكرة',1,0,0,['n_phone','n_distract']),
+  RI('a3','a','اكتب هدف الجلسة قبل ما تبدأ','جملة واحدة محددة، مثلًا: «أحل 8 مسائل تكامل».','تخطيط',2,0,0,['n_plan']),
+  RI('a4','a','قصّر الجلسة لـ 45 دقيقة','جلسات أقصر وأكتر أحسن من جلسة طويلة بتخلّصها بالعافية. اختار 45 دقيقة في إعداد الجلسة.','تنظيم الوقت',45,0,0,['n_length','n_drop']),
+  RI('a5','a','استراحة 5 دقايق كل 30 دقيقة','قوم، اشرب مية، وابعد عن الشاشة. بتحمي تركيزك لآخر الجلسة.','تنظيم الوقت',5,0,0,['n_length','n_drop','n_distract']),
+  RI('a6','a','3 دقايق تنفّس قبل الجلسة','شهيق 4 ثواني، حبس 4، وزفير 6. هدّي توترك قبل ما تبدأ.','الحالة النفسية',3,0,0,['n_stress']),
+  RI('a7','a','خفّف حمل النهارده وانم بدري','اختار هدف واحد صغير النهارده وخلّي نومك أولوية الليلة.','الراحة',0,0,0,['n_sleep','n_stress']),
+  RI('a8','a','ابدأ بمهمة خفيفة','لو طاقتك واطية، ابدأ بمراجعة سريعة وسيب المسائل الصعبة لوقت أحسن.','تخطيط',15,0,0,['n_sleep','n_drop']),
+  RI('a9','a','اشرب مية وتحرك 5 دقايق','حركة خفيفة ومية بيرجّعوا الطاقة قبل ما تكمّل.','الراحة',5,0,0,['n_sleep','n_drop']),
+  ...['الصبح','بعد الضهر','المسا','بالليل'].map((n,i)=>RI('a1'+(i+1)+'x','a','حط جلستك الأهم '+n,'اجدول أصعب مهمة عندك في الفترة اللي تركيزك فيها أعلى.','تنظيم الوقت',0,0,0,['pr_'+i])),
+  RI('e1','e','مدخل لحساب التكامل: تمارين محلولة','تمارين متدرجة على قواعد التكامل الأساسية مع حل خطوة بخطوة.','الرياضة',30,'b','ex',['tp_math','tk_solve']),
+  RI('e2','e','التكامل بالتعويض خطوة بخطوة','شرح مصوّر لطريقة التعويض مع أمثلة من أسئلة الامتحانات.','الرياضة',18,'m','vid',['tp_math','tk_read']),
+  RI('e3','e','جدول قواعد التكامل للمراجعة','ورقة مراجعة مختصرة بالقواعد والأخطاء الشائعة.','الرياضة',10,'b','gd',['tp_math','tk_review','tk_summ']),
+  RI('e4','e','حساب التفاضل والتكامل 1','كورس كامل بدروس قصيرة ومسائل في آخر كل وحدة.','الرياضة',240,'m','crs',['tp_math','tk_read','tk_solve']),
+  RI('e5','e','الفرق بين التباين والانحراف المعياري','مقال قصير بمثال رقمي يوضح الفكرة من غير معادلات كتير.','الإحصاء',8,'b','art',['tp_stats','tk_read']),
+  RI('e6','e','تمارين التوزيع الطبيعي والاحتمال','مسائل على التوزيع الطبيعي مع حلول مفسّرة.','الإحصاء',35,'m','ex',['tp_stats','tk_solve']),
+  RI('e7','e','اختبار الفرضيات ببساطة','فيديو بيشرح الفرضية الصفرية وقيمة p بأمثلة يومية.','الإحصاء',22,'m','vid',['tp_stats','tk_read']),
+  RI('e8','e','الإحصاء للمبتدئين','كورس بيبدأ من الصفر لحد الاستدلال الإحصائي الأساسي.','الإحصاء',180,'b','crs',['tp_stats','tk_read','tk_solve']),
+  RI('e9','e','خوارزميات جدولة العمليات: FCFS وSJF وRR','فيديو بيقارن الخوارزميات برسم زمني لكل واحدة.','نظم التشغيل',20,'m','vid',['tp_os','tk_read','tk_review']),
+  RI('e10','e','تمارين حساب متوسط وقت الانتظار','مسائل على الجدولة مع طريقة رسم Gantt وحساب الأوقات.','نظم التشغيل',30,'m','ex',['tp_os','tk_solve']),
+  RI('e11','e','مراجعة حالات العملية وسياسات الجدولة','دليل مختصر بخرائط الحالات وجدول مقارنة بين السياسات.','نظم التشغيل',15,'b','gd',['tp_os','tk_review','tk_summ']),
+  RI('e12','e','التعطّل (Deadlock) بالأمثلة','مقال بيشرح شروط التعطّل وطرق تفاديه بأمثلة.','نظم التشغيل',12,'a','art',['tp_os','tk_read']),
+  RI('e13','e','موازنة المعادلات الكيميائية','فيديو بيعلّم الموازنة بطريقة منظمة بدل التجريب.','الكيمياء',14,'b','vid',['tp_chem','tk_read']),
+  RI('e14','e','تمارين الحسابات الكيميائية','مسائل على المول والكميات المتفاعلة مع الحل.','الكيمياء',40,'m','ex',['tp_chem','tk_solve']),
+  RI('e15','e','الأحماض والقواعد وحساب pH','مقال بيربط المفاهيم بحسابات pH البسيطة.','الكيمياء',10,'m','art',['tp_chem','tk_read']),
+  RI('e16','e','أساسيات بايثون بالتمارين','تمارين عملية صغيرة على المتغيرات والحلقات والدوال.','البرمجة',30,'b','ex',['tp_prog','tk_solve']),
+  RI('e17','e','حل المشكلات البرمجية خطوة بخطوة','دليل بيعلّمك تقسّم المشكلة وتختبر حلك.','البرمجة',12,'b','gd',['tp_prog','tk_review','tk_summ']),
+  RI('e18','e','كتابة ملخص أكاديمي قصير','مقال عن بناء ملخص من 5 جمل واضحة.','اللغة والكتابة',7,'b','art',['tp_lang','tk_summ']),
+  RI('e19','e','كلمات الربط في الإنجليزي','دليل بأهم أدوات الربط مع أمثلة للاستخدام في الكتابة.','اللغة والكتابة',10,'b','gd',['tp_lang','tk_review']),
+  RI('e20','e','إزاي تقرا ورقة بحثية في 20 دقيقة','مقال بيوضح ترتيب القراءة وأهم الأسئلة اللي تسألها للورقة.','اللغة والكتابة',20,'m','art',['tp_lang','tk_read'])
+].map(i=>{
+  const r={};
+  i.f.forEach(k=>r[k]=1);
+  if(i.dur)r[rcDu(i.dur)]=1;
+  if(i.lv)r['lv_'+i.lv]=1;
+  if(i.fm)r['fm_'+i.fm]=1;
+  i.v=rcVec(r);
+  return i;
+}),
+RC_BY=Object.fromEntries(RC_ITEMS.map(i=>[i.id,i]));
+
+const rcProf=()=>{
+  const u=T.user;
+  return{id:'me',name:u.name.split(' ')[0],s:u.sessions,ci:u.ci,st:u.rc||(u.rc={int:[],lvl:null,fb:{}})};
+};
+
+function rcNeeds(S,ci,A){
+  const n={},need=(k,v,src,ev)=>{if(v>0&&(!n[k]||v>n[k].v))n[k]={v,src,ev}},L=S.slice(0,10),m=L.length;
+  if(m){
+    const np=L.filter(s=>s.phone==='جنبي').length;
+    if(A.ok&&A.cp&&A.cp.clear&&A.cp.da>A.cp.db)need('n_phone',1,'تحليلاتي','تحليلك بيقول إن التشتت بيزيد لما الموبايل يبقى جنبك');
+    else if(np/m>=.5)need('n_phone',np/m>=.7?.8:.5,'جلساتك',`الموبايل كان جنبك في ${nu(np)} من آخر ${jl(m)}`);
+    const dc=L.reduce((a,s)=>a+DCNT[lvl(s.dist)],0)/m;
+    if(dc>=1.5)need('n_distract',Math.min(1,dc/4),'جلساتك',`متوسط تشتتك في آخر ${jl(m)} حوالي ${nu(f1(dc))} مرة`);
+    const ng=L.filter(s=>!s.goal).length;
+    if(ng/m>=.3)need('n_plan',Math.min(1,.4+ng/m),'جلساتك',`${nu(ng)} من آخر ${jl(m)} اتعملت من غير هدف مكتوب`);
+    const wg=L.filter(s=>s.goal),yg=wg.filter(s=>s.outcome==='yes').length;
+    if(wg.length>=5&&yg/wg.length<.5)need('n_plan',.7,'جلساتك',`هدفك اتحقق كامل في ${nu(yg)} من ${jl(wg.length)} ليها هدف`);
+    const sh=L.filter(s=>s.actualSec/60<s.planned-1).length;
+    if(sh/m>=.3)need('n_length',Math.min(1,sh/m*1.5),'جلساتك',`خلّصت أقل من المخطط في ${nu(sh)} من آخر ${jl(m)}`);
+    const as=L.slice(0,5).reduce((a,s)=>a+s.stress,0)/Math.min(5,m);
+    if(!ci&&as>=3.8)need('n_stress',.6,'جلساتك',`متوسط توترك قبل آخر جلساتك ${nu(f1(as))}/5`);
+    if(S.length>=8){
+      const dn=A.ok&&A.trend.tf.st==='down',
+        r=S.slice(0,3).reduce((a,s)=>a+s.focus,0)/3,
+        o=S.slice(3,10),
+        p=o.reduce((a,s)=>a+s.focus,0)/o.length;
+      if(r<p-.4||dn)need('n_drop',.8,dn?'تحليلاتي':'جلساتك',`تركيزك في آخر 3 جلسات (${nu(f1(r))}/5) أقل من اللي قبلها (${nu(f1(p))}/5)`);
+    }
+  }
+  if(ci){
+    const t=`توترك في الـ check-in النهارده ${nu(ci.st)}/5`;
+    if(ci.st>=4)need('n_stress',1,'تقدير اليوم',t);
+    else if(ci.st===3)need('n_stress',.3,'تقدير اليوم',t);
+    if(ci.sl<=5)need('n_sleep',1,'تقدير اليوم',`نومك النهارده ${nu(ci.sl)} ساعات بس`);
+    else if(ci.sl<7)need('n_sleep',.6,'تقدير اليوم',`نومك النهارده ${nu(ci.sl)} ساعات`);
+    if(ci.ph>=5)need('n_phone',.8,'تقدير اليوم',`استخدمت الموبايل ${nu(ci.ph)} ساعات امبارح`);
+    if(ci.sh>=7)need('n_length',.6,'تقدير اليوم',`خططت تذاكر ${nu(ci.sh)} ساعات النهارده`);
+  }
+  if(A.ok&&A.timeBest!=null)need('pr_'+A.timeBest,1,'تحليلاتي',`تحليلك بيقول إن تركيزك أعلى في جلسات ${PN[A.timeBest]}`);
+  return n;
+}
+
+function rcCtx(P){
+  const S=[...P.s].filter(s=>!s.abandoned).sort((a,b)=>new Date(b.start)-new Date(a.start)),
+    N=S.length,
+    ci=P.ci[dk(Date.now())]||null,
+    A=anCalc(P.s,P.ci),
+    tc={},kc={},pcn=[0,0,0,0];
+  S.forEach(s=>{
+    const t=rcTopic(s.goal);if(t)tc[t]=(tc[t]||0)+1;
+    const k=RC_TK[s.task];if(k)kc[k]=(kc[k]||0)+1;
+    pcn[rcP(new Date(s.start).getHours())]++;
+  });
+  return{S,N,ci,A,tc,kc,pcn,avgMin:N?S.reduce((a,s)=>a+s.actualSec/60,0)/N:0,needs:rcNeeds(S,ci,A),st:P.st};
+}
+
+function rcProfile(c){
+  const ws=[];
+  c.S.forEach(s=>{
+    const r={},t=rcTopic(s.goal);
+    if(t)r['tp_'+t]=1;
+    if(RC_TK[s.task])r[RC_TK[s.task]]=1;
+    r['pr_'+rcP(new Date(s.start).getHours())]=1;
+    r[rcDu(s.actualSec/60)]=1;
+    ws.push([rcVec(r),s.outcome==='yes'?2.5:s.outcome==='partial'?1.5:.5]);
+  });
+  c.st.int.forEach(t=>ws.push([rcVec({['tp_'+t]:1}),2]));
+  if(c.st.lvl)ws.push([rcVec({['lv_'+c.st.lvl]:1}),1]);
+  Object.entries(c.st.fb).forEach(([id,f])=>{if(RC_BY[id])ws.push([RC_BY[id].v,RC_SIG[f]])});
+  const D=ws.reduce((a,x)=>a+Math.abs(x[1]),0),prof={};
+  if(D)ws.forEach(([v,w])=>{for(const k in v)prof[k]=(prof[k]||0)+w*v[k]/D});
+  for(const k in c.needs)prof[k]=(prof[k]||0)+c.needs[k].v*rcW(k);
+  return{prof,n:ws.length,empty:!Object.values(prof).some(v=>v>0)};
+}
+
+const rcRank=(c,pr)=>RC_ITEMS.filter(i=>!c.st.fb[i.id]).map((i,x)=>({i,x,s:rcCos(pr.prof,i.v)})).filter(r=>r.s>0).sort((a,b)=>b.s-a.s||a.x-b.x);
+const rcPos=(c,fn)=>Object.entries(c.st.fb).some(([id,f])=>f!=='skip'&&RC_BY[id]&&fn(RC_BY[id]));
+
+function rcWhy1(f,c){
+  const [pf,k]=f.split('_');
+  if(pf==='tp'){
+    const n=c.tc[k];
+    if(n)return['جلساتك',`أهدافك في ${jl(n)} فيها «${RC_TOPICS[k]}»`];
+    if(c.st.int.includes(k))return['اهتماماتك',`اخترت «${RC_TOPICS[k]}» من اهتماماتك`];
+    if(rcPos(c,x=>x.f.includes(f)))return['تفاعلك',`تفاعلت قبل كده مع محتوى في «${RC_TOPICS[k]}»`];
+    return null;
+  }
+  if(pf==='tk'){
+    const n=c.kc[f];
+    if(n)return['جلساتك',`${nu(n)} من ${jl(c.N)} كانت «${RC_TKN[f]}»`];
+    if(rcPos(c,x=>x.f.includes(f)))return['تفاعلك',`قريب من مهام «${RC_TKN[f]}» اللي تفاعلت معاها`];
+    return null;
+  }
+  if(pf==='n'||pf==='pr'){
+    if(c.needs[f])return[c.needs[f].src,c.needs[f].ev];
+    if(pf==='pr'&&c.pcn[k]>0)return['جلساتك',`${jl(c.pcn[k])} من ${jl(c.N)} بدأت ${PN[k]}`];
+    if(rcPos(c,x=>x.f.includes(f)))return['تفاعلك','تفاعلت قبل كده مع ترشيح بنفس الهدف'];
+    return null;
+  }
+  if(pf==='du'){
+    if(c.N&&rcDu(c.avgMin)===f)return['جلساتك',`مدته مناسبة لمتوسط جلساتك (حوالي ${nu(Math.round(c.avgMin))} دقيقة)`];
+    return null;
+  }
+  if(pf==='lv'){
+    if(c.st.lvl===k)return['اهتماماتك',`مستواك اللي اخترته: ${RC_LV[k]}`];
+    if(rcPos(c,x=>x.lv===k))return['تفاعلك','مستواه قريب من اللي عجبك قبل كده'];
+    return null;
+  }
+  if(pf==='fm'){
+    if(rcPos(c,x=>x.fm===k))return['تفاعلك',`${RC_FM[k]} من النوع اللي عجبك أو حفظته قبل كده`];
+    return null;
+  }
+  return null;
+}
+
+function rcWhy(c,pr,it){
+  const cs=Object.keys(it.v).map(k=>[k,(pr.prof[k]||0)*it.v[k]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),
+    out=[],seen={};
+  for(const [k] of cs){
+    const r=rcWhy1(k,c);
+    if(r&&!seen[r[1]]){seen[r[1]]=1;out.push(r)}
+    if(out.length>=3)break;
+  }
+  return out.length?out:[['ملفك','قريب من ملفك العام من غير سبب واحد غالب.']];
+}
+
+const rcFl=f=>{
+  const [p,k]=f.split('_');
+  return p==='tp'?'موضوع: '+RC_TOPICS[k]:p==='tk'?'مهمة: '+RC_TKN[f]:p==='n'?'احتياج: '+RC_NL[f]:p==='pr'?'وقت: '+PN[k]:p==='du'?'مدة: '+{s:'قصيرة',m:'متوسطة',l:'طويلة'}[k]:p==='lv'?'مستوى: '+RC_LV[k]:'نوع: '+RC_FM[k];
+};
+
+const rcN=k=>(T.rcN=T.rcN||{t:3,a:3,e:3})[k];
+const rcFb=it=>{
+  const K=RC_K[it.kind],
+    b=(f,l,i,c='')=>`<button type="button" class="btn ${c}" data-a="rcfb" data-id="${it.id}" data-f="${f}">${ic(IC[i])}${l}</button>`;
+  return`<div class="rc-acts">${it.kind==='e'?b('like','عجبني','heart'):b('done',K.d,'chk')}${b('save','احفظ','mark')}${b('skip','مش مهتم','xx','t')}</div>`;
+};
+function rcCard(x,c,pr){
+  const it=x.i,K=RC_K[it.kind],why=rcWhy(c,pr,it);
+  return`<article class="rc rc-${it.kind}"><div class="rc-h"><span class="ib ${K.c}">${ic(IC[K.i])}</span><div class="rc-t"><h3>${esc(it.title)}</h3><div class="ins" style="margin:6px 0 0"><span class="chip n">${it.cat}</span>${it.fm?`<span class="chip n">${RC_FM[it.fm]}</span>`:''}${it.dur?`<span class="chip n">${nu(it.dur)} دقيقة</span>`:''}${it.lv?`<span class="chip n">${RC_LV[it.lv]}</span>`:''}${it.kind==='e'?'<span class="chip x">Mock</span>':''}<span class="chip x">تطابق ${nu(Math.round(x.s*100)+'%')}</span></div></div></div>
+<p style="margin:10px 0 0">${esc(it.desc)}</p><div class="rc-why"><p class="hs" style="margin:0 0 6px"><b>ليه اتقترح عليك؟</b></p><ul>${why.map(([s,t])=>`<li><span class="chip n">${s}</span>${t}</li>`).join('')}</ul></div>${rcFb(it)}</article>`;
+}
+const rcWho=()=>'';
+
+function rcProfCard(P,c,pr){
+  const lv=c.N>=10?['ok','بيانات كويسة']:c.N>0?['wn','بداية']:['n','من غير جلسات'],
+    tp=Object.keys(RC_TOPICS).map(k=>[k,pr.prof['tp_'+k]||0]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,4),
+    mx=tp.length?tp[0][1]:1,
+    nd=Object.entries(c.needs).filter(([k])=>k[0]==='n').sort((a,b)=>b[1].v-a[1].v).slice(0,4),
+    ci=c.ci;
+  const todayHtml=ci?`<div class="hero" style="gap:14px;margin:6px 0 10px">${ring(ci.score,'sm')}<div><span class="chip ${LV(ci.score)[1]}">إنتاجية ${LV(ci.score)[0]}</span> <span class="chip x">Experimental</span><p class="hs" style="margin:8px 0 0">${Object.values(c.needs).some(n=>n.src==='تقدير اليوم')?'من الـ check-in اتحوّلت إشارات: '+[...new Set(Object.entries(c.needs).filter(([k,n])=>n.src==='تقدير اليوم').map(([k])=>RC_NL[k]))].join('، ')+'.':'حالتك النهارده مش بتضيف احتياجات واضحة.'}</p></div></div>`
+    :`<div class="cond" style="margin:6px 0 10px">${ic(IC.chart)}<p>مفيش check-in النهارده. اعمله عشان الترشيحات تراعي نومك وتوترك.</p></div><button type="button" class="btn" data-a="checkin" style="margin-bottom:6px">ابدأ الـ check-in</button>`;
+  return`<section class="card hc" style="margin-top:16px"><div class="ins" style="margin:0 0 4px"><h2 style="margin:0">ملفك للترشيح</h2><span class="chip ${lv[0]}">${lv[1]}</span><span class="chip x">Mock</span></div><p class="hs" style="margin:0 0 6px">اتبنى من ${jl(c.N)}، واهتماماتك، وتفاعلك مع الترشيحات (${nu(Object.keys(c.st.fb).length)})، وتحليلاتك.</p>${todayHtml}
+${pr.empty?'<div class="an-ins wait">'+ic(IC.info)+'<p>لسه مفيش إشارات كفاية نبني منها ملف. اختار اهتماماتك تحت، أو سجّل جلسات.</p></div>':`<p class="lb" style="margin:8px 0 0">اهتماماتك الأبرز</p>${tp.length?tp.map(([k,v])=>`<div class="an-r"><div class="an-t"><b>${RC_TOPICS[k]}</b><span class="mu sm">${c.tc[k]?jl(c.tc[k])+' من جلساتك':c.st.int.includes(k)?'اخترته':'من تفاعلك'}</span></div><div class="an-b s"><i style="width:${Math.round(v/mx*100)}%"></i></div></div>`).join(''):'<p class="hs" style="margin:4px 0 0">مفيش موضوع واضح لحد دلوقتي.</p>'}
+<p class="lb" style="margin:14px 0 0">احتياجاتك دلوقتي</p>${nd.length?nd.map(([k,n])=>`<div class="an-r"><div class="an-t"><b>${RC_NL[k]}</b><span><span class="chip n">${n.src}</span></span></div><p class="hs" style="margin:4px 0 0">${n.ev}</p><div class="an-b s g"><i style="width:${Math.round(n.v*100)}%"></i></div></div>`).join(''):'<p class="hs" style="margin:4px 0 0">مفيش احتياج واضح من بياناتك لحد دلوقتي، وده كويس.</p>'}`}</section>`;
+}
+
+const rcInt=P=>`<section class="card" style="margin-top:16px"><h2>اهتماماتك</h2><p class="hs" style="margin:0 0 12px">اختيارك بيتحسب كإشارة بقوة «محفوظ». بيفيد أكتر لو جلساتك لسه قليلة.</p><div class="seg" role="group" aria-label="الاهتمامات">${Object.entries(RC_TOPICS).map(([k,l])=>`<button type="button" class="o" data-a="rcint" data-v="${k}" aria-pressed="${P.st.int.includes(k)}">${l}</button>`).join('')}</div><span class="lb" style="margin:16px 0 8px">مستواك العام (اختياري، اضغط تاني للإلغاء)</span><div class="seg" role="group" aria-label="المستوى">${Object.entries(RC_LV).map(([k,l])=>`<button type="button" class="o" data-a="rclvl" data-v="${k}" aria-pressed="${P.st.lvl===k}">${l}</button>`).join('')}</div></section>`;
+
+function rcSec(k,rk,c,pr){
+  const K=RC_K[k],all=rk.filter(x=>x.i.kind===k),list=all.slice(0,rcN(k));
+  return`<section class="card" style="margin-top:16px"><div class="rc-sh"><span class="ib ${K.c}">${ic(IC[K.i])}</span><div><h2 style="margin:0">${K.n}</h2><p class="hs" style="margin:0">${K.s}</p></div></div>${list.length?list.map(x=>rcCard(x,c,pr)).join(''):`<p class="mu" style="margin:14px 0 0">${k==='e'?'اختار موضوع واحد على الأقل من اهتماماتك عشان نرشّحلك محتوى.':'مفيش حاجة مناسبة دلوقتي. كمّل تسجيل جلسات وهنرشّح أكتر.'}</p>`}${all.length>list.length?`<div class="act"><button type="button" class="btn" data-a="rcmore" data-k="${k}">شوف أكتر (${nu(all.length-list.length)})</button></div>`:''}</section>`;
+}
+function rcSaved(P){
+  const e=Object.entries(P.st.fb).filter(([id])=>RC_BY[id]);
+  if(!e.length)return'';
+  return`<section class="card" style="margin-top:16px"><div class="ins" style="margin:0 0 4px"><h2 style="margin:0">تفاعلك مع الترشيحات</h2></div><p class="hs" style="margin:0 0 6px">بتدخل في ملفك وبتتشال من الترشيحات الجديدة، لأننا مش بنرشّح حاجة اتعاملت معاها قبل كده.</p>${e.map(([id,f])=>`<div class="rc-row"><div><b>${esc(RC_BY[id].title)}</b><div class="mu sm">${RC_K[RC_BY[id].kind].n}</div></div><div class="rc-rr"><span class="chip ${f==='skip'?'bad':f==='save'?'wn':'ok'}">${RC_FBL[f]}</span><button type="button" class="btn t" data-a="rcundo" data-id="${id}">تراجع</button></div></div>`).join('')}<div class="act"><button type="button" class="btn t" data-a="rcreset">ابدأ من الأول</button></div></section>`;
+}
+function rcHow(){
+  return`<section class="card soon" style="margin-top:16px"><h2>إزاي بنرتّب الترشيحات؟</h2><p class="hs" style="margin:6px 0 0">بنقارن اهتماماتك وحالتك وجلساتك مع خصائص كل اقتراح، ونستبعد اللي اخترت «مش مهتم» فيه. الحسابات شغالة محليًا في المتصفح بشكل مبسّط للعرض.</p></section>`;
+}
+function rcBody(P){
+  const c=rcCtx(P),pr=rcProfile(c),rk=pr.empty?[]:rcRank(c,pr),cold=pr.empty;
+  return`<div style="margin-top:12px">${mas(cold?'لسه مش عارفك كفاية. قولّي بتحب تذاكر إيه وأنا هبدأ أرشّحلك.':'رتّبتلك الترشيحات من جلساتك وتحليلك وحالتك النهارده. وشوف «ليه اتقترح عليك؟» تحت كل واحد.')}</div>${cold?rcProfCard(P,c,pr)+rcInt(P):['a','t','e'].map(k=>rcSec(k,rk,c,pr)).join('')+rcProfCard(P,c,pr)+rcInt(P)}${rcSaved(P)}${rcHow(P,c,pr,rk)}`;
+}
+function recsView(){
+  const P=rcProf();
+  return`<h1 style="margin-bottom:2px">ترشيحاتي</h1><p class="sub">اقتراحات مبنية على جلساتك واهتماماتك وحالتك اليومية.</p><div id="rcBody">${rcBody(P)}</div>`;
+}
+
+const rcRow=(x,c,pr,go)=>{
+  const K=RC_K[x.i.kind],w=rcWhy(c,pr,x.i)[0];
+  return`<button type="button" class="rc-mini" data-a="${go||'go'}" data-v="recs"><span class="ib ${K.c}">${ic(IC[K.i])}</span><span><span class="hs" style="display:block;margin:0">${K.n}</span><b>${esc(x.i.title)}</b><span class="mu sm" style="display:block">${w[0]}: ${w[1]}</span></span></button>`;
+};
+function rcTop(){const P=rcProf('me'),c=rcCtx(P),pr=rcProfile(c);return{c,pr,rk:pr.empty?[]:rcRank(c,pr)}}
+function recTeaser(){
+  const {c,pr,rk}=rcTop(),pick=['a','t','e'].map(k=>rk.find(x=>x.i.kind===k)).filter(Boolean);
+  return`<section class="card" style="margin-top:16px"><div class="ins" style="margin:0 0 4px"><h2 style="margin:0">مقترح لك النهارده</h2><span class="chip x">جديد</span></div>${pick.length?`<p class="hs" style="margin:0 0 4px">مبني على جلساتك وتحليلاتك${c.ci?' وتقدير النهارده':''}.</p>${pick.map(x=>rcRow(x,c,pr)).join('')}<div class="act" style="margin-top:12px"><button type="button" class="btn p" data-a="go" data-v="recs">كل الترشيحات</button></div>`:`<p class="hs" style="margin:6px 0 10px">لسه مفيش بيانات كفاية نرشّحلك منها. اختار اهتماماتك ونبدأ.</p><button type="button" class="btn p" data-a="go" data-v="recs">اختار اهتماماتك</button>`}</section>`;
+}
+function recSetup(){
+  const {c,pr,rk}=rcTop(),pick=['a','t'].map(k=>rk.find(x=>x.i.kind===k)).filter(Boolean);
+  return pick.length?`<section class="card" style="margin-top:16px"><div class="ins" style="margin:0 0 4px"><h2 style="margin:0">قبل ما تبدأ</h2><span class="chip x">ترشيح</span></div>${pick.map(x=>rcRow(x,c,pr)).join('')}</section>`:'';
+}
+function recAfter(){
+  const {c,pr,rk}=rcTop(),pick=['a','t'].map(k=>rk.find(x=>x.i.kind===k)).filter(Boolean);
+  return pick.length?`<section class="card" style="margin-top:16px"><div class="ins" style="margin:0 0 4px"><h2 style="margin:0">الخطوة الجاية</h2><span class="chip x">ترشيح</span></div><p class="hs" style="margin:0 0 4px">الترشيحات اتحدّثت بعد الجلسة دي.</p>${pick.map(x=>rcRow(x,c,pr)).join('')}</section>`:'';
+}
+function recLink(P){
+  const c=rcCtx(rcProf(P.id)),ns=Object.entries(c.needs).filter(([k,n])=>n.src==='تحليلاتي');
+  return`<section class="card" style="margin-top:16px"><div class="ins" style="margin:0 0 4px"><h2 style="margin:0">من التحليل للترشيحات</h2><span class="chip x">جديد</span></div><p class="hs" style="margin:0 0 6px">${ns.length?'الأنماط دي بتتحوّل لإشارات احتياج بتأثر على ترتيب الترشيحات:':'لما يظهر نمط واضح في تحليلك، بيتحوّل لإشارة بتأثر على ترشيحاتك. لحد دلوقتي ترشيحاتك معتمدة على جلساتك واهتماماتك.'}</p>${ns.map(([k,n])=>`<div class="an-ins">${ic(IC.bulb)}<p>${n.ev}<small>${k[0]==='p'?'بيرجّح إجراءات توقيت المذاكرة':'بيرجّح ترشيحات: '+RC_NL[k]}</small></p></div>`).join('')}<div class="act"><button type="button" class="btn p" data-a="rcgo" data-v="${P.id}">شوف الترشيحات</button></div></section>`;
+}
+
+const rcRe=sel=>{const b=$('#rcBody');if(b){b.innerHTML=rcBody(rcProf());if(sel){const e=b.querySelector(sel);if(e)e.focus({preventScroll:true})}}};
+const rcActs={
+  rcwho:d=>go('recs',{rcWho:d.v}),
+  rcgo:d=>go('recs',{rcWho:d.v}),
+  rcint:d=>{const a=rcProf().st.int,i=a.indexOf(d.v);i<0?a.push(d.v):a.splice(i,1);persist();rcRe(`[data-a=rcint][data-v=${d.v}]`)} ,
+  rclvl:d=>{const s=rcProf().st;s.lvl=s.lvl===d.v?null:d.v;persist();rcRe(`[data-a=rclvl][data-v=${d.v}]`)} ,
+  rcfb:d=>{rcProf().st.fb[d.id]=d.f;persist();rcRe();snack({like:'هنقترح أكتر زي ده',save:'اتحفظ',done:'تمام، مش هنكرره',skip:'تمام، مش هنقترحه تاني'}[d.f])},
+  rcundo:d=>{delete rcProf().st.fb[d.id];persist();rcRe()},
+  rcreset:()=>{rcProf().st.fb={};persist();rcRe();snack('رجّعنا الترشيحات للوضع الأصلي')},
+  rcmore:d=>{rcN(d.k);T.rcN[d.k]+=3;rcRe(`[data-a=rcmore][data-k=${d.k}]`)} ,
+  rchow:()=>{T.rcHow=!T.rcHow;rcRe('[data-a=rchow]')}
+};
+
+/* ===== Companion, Life Areas, Planner, Library & Safety ===== */
+const AR={
+  well:'الصحة النفسية',
+  mind:'الوعي الذاتي والعقلية',
+  hab:'العادات والانضباط',
+  learn:'التعلّم والمعرفة',
+  rel:'التواصل والعلاقات',
+  fit:'الصحة والرياضة',
+  spi:'الروحانيات (اختياري)'
+};
+const ARD={
+  well:'10 دقايق هدوء من غير شاشة',
+  mind:'اكتب سطرين عن اللي شاغلك',
+  hab:'عادة صغيرة جدًا بدقيقتين',
+  learn:'20 دقيقة تعلّم في حاجة واحدة',
+  rel:'رسالة أو مكالمة قصيرة لحد قريب',
+  fit:'مشي أو تمرين خفيف',
+  spi:'حاجة بسيطة تختارها انت'
+};
+const ARM={
+  well:'مساحة تهدّي بيها نفسك وتفهم حالتك.',
+  mind:'تفهم أفكارك وقراراتك من غير جلد للذات.',
+  hab:'التغيير الصغير المتكرر أقوى من الحماس المؤقت.',
+  learn:'تعلّم بالقدر اللي يناسب وقتك وطاقتك.',
+  rel:'العلاقات الكويسة بتتبني بمواقف صغيرة منتظمة.',
+  fit:'حركة تناسب جسمك وجدولك، مش لازم جيم.',
+  spi:'اختياري بالكامل، وانت اللي بتحدد المحتوى.'
+};
+const PM={well:10,mind:10,hab:5,learn:20,rel:10,fit:30,spi:10},
+  LT=['كتاب','مقال','فيديو','كورس','أداة','ملاحظة'],
+  LS=['لسه هستكشفه','شغال فيه','خلص'],
+  ML={listen:'اسمعني بس',reflect:'نفهم سوا',guide:'إرشاد',plan:'نرتب',refer:'مصادر'};
+
+const RECS=[
+  ['r1','hab','كتاب','Atomic Habits','لو الاستمرارية صعبة، الكتاب بيشرح الخطوات الصغيرة.','تبني عادة من غير ضغط','ابدأ بعادة بدقيقتين يوميًا.',5],
+  ['r2','learn','فيديو','مدخل Machine Learning','لو التعلّم أولوية ومش عارف تبدأ منين.','خريطة واضحة بدل التشتت','شوف مقدمة واحدة وسجّل 3 نقاط.',30],
+  ['r3','learn','عادة','قلّل مشتتات الموبايل','المسافة عن الموبايل بتفرق أكتر من الإرادة.','تركيز أطول','حط الموبايل بره الأوضة في جلسة 30 دقيقة.',30],
+  ['r4','well','تمرين','تنفّس هادي','لو التوتر عالي، حاجة بسيطة ومش طلب كبير.','هدوء مؤقت (مش علاج)','شهيق 4 وزفير 6 لمدة 5 دقايق.',5],
+  ['r5','well','عادة','ميعاد نوم ثابت','قلة النوم ممكن ترتبط بطاقة أقل.','طاقة أهدى','اقفل الشاشات قبل النوم بنص ساعة.',30],
+  ['r6','mind','أداة','دفتر تأمل بسيط','لو أفكارك زحمة.','وضوح ووعي بنفسك','اكتب: إيه شاغلني؟ وإيه المطلوب فعلًا؟',10],
+  ['r8','rel','مقال','الاستماع الجيد','لو عايز تحسّن علاقاتك.','تواصل أعمق','في حوارك الجاي اسأل سؤال متابعة قبل ما ترد.',10],
+  ['r10','fit','تمرين','مشي 20 دقيقة','بديل خفيف لو الطاقة قليلة.','نشاط من غير إرهاق','امشي من غير موبايل.',20],
+  ['r11','spi','عادة','وقت ثابت للأذكار أو القراءة','اختياري لأنك فعّلته.','ثبات من غير ذنب','اختار وقت واحد يناسبك.',10],
+  ['r12','learn','أداة','أداة تلخّص المحاضرات (مثال)','لو محاضراتك كتير ومش منظمة.','ملخصات وأسئلة مراجعة','جرّب محاضرة واحدة. مثال مش ربط فعلي.',30]
+];
+
+const GK=['areas','pr','rf','done','plan','chat','lib','av','md','kp','la','lf','lty','lar','ld','ck','nt','dl','tg','sd'];
+T.ob={areas:[],pr:[]};
+const base=(a=[],p=[])=>({
+  areas:a,pr:p,rf:{},done:{},plan:[],chat:[],
+  lib:[
+    {t:'Deep Work',y:'كتاب',a:'learn',g:'تركيز',n:'',l:'',s:0,d:1},
+    {t:'كورس Python مقدمة',y:'كورس',a:'learn',g:'برمجة',n:'',l:'',s:1,d:1},
+  ],
+  av:3,md:'auto',kp:0,la:'all',lf:'all',lty:'كتاب',lar:'',ld:{},ck:[],nt:[],dl:[],tg:'',sd:0
+}),
+NOU=base(['well','learn'],['learn']);
+
+const G=()=>{
+  const u=T.user;
+  if(!u)return NOU;
+  if(!u.g){
+    const a=T.ob.areas.length?[...T.ob.areas]:['well','learn'];
+    const p=T.ob.pr.length?[...T.ob.pr]:(a.includes('learn')?['learn']:[a[0]]);
+    u.g=base(a,p);
+    T.ob={areas:[],pr:[]};
+  }
+  return u.g;
+};
+GK.forEach(k=>Object.defineProperty(T,k,{get:()=>G()[k],set:v=>{G()[k]=v},configurable:true,enumerable:true}));
+const ckT=c=>{const d=dk(Date.now());let e=T.ck.find(x=>x.d===d);if(!e&&c){e={d};T.ck.push(e)}return e||{}};
+Object.defineProperty(T,'m',{get:()=>ckT(),configurable:true,enumerable:true});
+
+const bb=(a,v,l,x='')=>`<button type="button" class="btn" data-a="${a}" data-v="${v}" ${x}>${l}</button>`;
+const sg=k=>`<div class="seg" role="group" aria-label="${k}">${[1,2,3,4,5].map(n=>`<button type="button" class="o" data-a="gr" data-k="${k}" data-v="${n}" aria-pressed="${T.m[k]===n}">${n}</button>`).join('')}</div>`;
+const sgl=(k,l,lg)=>`<span class="lb" style="margin-top:8px">${l}</span>${sg(k)}<p class="hs" style="margin:2px 0 0">${lg}</p>`;
+
+const wk7=k=>(T.done[k]||[]).filter(t=>Date.now()-t<6048e5).length,
+  sigN=()=>(T.user?.sessions||[]).filter(s=>!s.abandoned&&s.phone==='جنبي').length,
+  sigS=r=>r[0]==='r3'&&sigN()>=3?2:0,
+  sigTxt=r=>r[0]==='r3'&&sigN()>=3?`<br><b>من جلساتك:</b> الموبايل كان جنبك في ${sigN()} جلسات`:'';
+
+const recs=n=>{
+  const m=T.m,ch=m.st>=4||(m.en&&m.en<=2),
+    us=Object.entries(T.rf).filter(([k,v])=>v==='u').map(([k])=>RECS.find(x=>x[0]===k)?.[1]).filter(Boolean);
+  return RECS.filter(r=>T.areas.includes(r[1])&&!T.rf[r[0]]).map(r=>({
+    r,
+    s:(T.pr.includes(r[1])?3:0)+(ch&&['well','mind'].includes(r[1])?2:0)+(r[0]==='r10'&&m.en&&m.en<=2?2:0)+(us.includes(r[1])?1:0)+sigS(r)
+  })).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.r);
+};
+const rcd=r=>`<div class="rc-row" style="display:block"><div class="ins" style="margin:0"><b>${r[3]}</b><span class="chip x">${r[2]}</span><span class="chip n">${AR[r[1]]}</span></div><p class="hs" style="margin:4px 0"><b>ليه:</b> ${r[4]}${sigTxt(r)}<br><b>هتستفيد:</b> ${r[5]}<br><b>إزاي:</b> ${r[6]} <span class="chip n">${r[7]} د</span></p><div class="act" style="margin:6px 0 0">${bb('addres',r[0],'احفظ في المكتبة')}${bb('rf',r[0]+'|u','مفيد')}${bb('rf',r[0]+'|x','مش مناسب')}</div></div>`;
+
+const flash=m=>{
+  const d=document.createElement('div');
+  d.className='tst';
+  d.setAttribute('role','status');
+  d.textContent=m;
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(),2200);
+};
+
+/* Safety screen (conservative keyword/pattern detector — not a clinical replacement) */
+const NEG=/تعبان|مضغوط|ضغط|زهقان|حزين|قلقان|قلق|متوتر|خايف|تايه|مخنوق|زعلان|مرهق|مش قادر/;
+const nz=x=>String(x||'').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const IDI=/(ا?موت|هموت|بموت|هاموت)\s*(من|ب|في)\s*(ال)?(ضحك|جوع|حر|زهق|خوف|تعب|كسوف|برد)|(بموت|هموت)\s*(فيه|فيها|عليه|عليها)/g;
+const C2=/(مش\s*عايز|نفسي|عايز|ناوي|حابب|قررت|بفكر|هـ?)\s*(ا?موت(?![؀-ۿ])|اعيش|اخلص\s*من\s*حياتي|انهي\s*حياتي|اقتل\s*نفسي|انتحر|اذي\s*نفسي)|(?:^|[^؀-ۿ])(ه|ح)?(انتحر|نتحر|اقتل\s*نفسي|اذي\s*نفسي|اجرح\s*نفسي|انهي\s*حياتي)(?![؀-ۿ])|(مفيش|مافيش)\s*(فايده|امل)\s*(من)?\s*(حياتي|اني\s*اعيش)|حياتي\s*ملهاش\s*(لازمه|معني)|ياريت\s*(اموت|مااكنش\s*اتولدت)/;
+const C1=/(تعبت|زهقت|زهقان|مخنوق)\s*من\s*(الحياه|حياتي|كل\s*حاجه)|مش\s*قادر\s*(اكمل|استحمل)|عايز\s*ارتاح\s*(من\s*كل\s*حاجه|للابد)/;
+const crisis=x=>{const n=nz(x).replace(IDI,' ');return C2.test(n)?2:C1.test(n)?1:0};
+const CR2='كلامك مهم وأنا مهتم بيك فعلًا. أنا برنامج تجريبي ومش بديل عن مساعدة متخصصة. لو بتفكر تأذي نفسك أو في خطر دلوقتي، كلّم حد قريب منك فورًا وماتفضلش لوحدك، وتواصل مع الطوارئ أو خط دعم نفسي في بلدك. وأنا معاك هنا لو حابب تكمّل كلام.',
+  CR1='حاسس إن اللي بتقوله تقيل. وهسألك مباشرة لأن ده مهم: هل بتفكر تأذي نفسك أو تنهي حياتك؟ لو آه، كلّم حد قريب منك أو جهة دعم متخصصة دلوقتي. لو لأ، احكيلي أكتر وأنا سامعك. (التقاط الكلمات مش مضمون، فلو حاسس بخطر ماتعتمدش عليّ.)';
+
+const TOP=[
+  [/تصميم|جرافيك|فوتوشوب|canva/i,'تعلّم التصميم: ابدأ بأساسيات (ألوان وخطوط وتكوين)، وبعدها أداة مجانية زي Canva أو Figma، ومشروع صغير كل أسبوع. دي أمثلة مش روابط حقيقية.','Graphic Design roadmap','كورس'],
+  [/مونتاج|premiere/i,'المونتاج: ابدأ بأداة بسيطة وقص فيديو قصير تعرفه، وبعدها اتعلم الإيقاع. أمثلة مش روابط.','Video editing basics','كورس'],
+  [/machine|ml|ذكاء اصطناعي|ai/i,'حدد مستواك الأول، وبعدها كورس مقدمة وتوثيق ومنصة تمارين.','Machine Learning roadmap','كورس'],
+  [/atomic|عادات/i,'اقرا الكتاب نفسه، أو ملخص فصول، أو ناقش فصل مع أداة AI. وتمرين: عادة بدقيقتين.','Atomic Habits','كتاب']
+];
+
+function nvR(x,md){
+  const c=crisis(x);
+  if(c)return{t:c===2?CR2:CR1,crisis:c};
+  const n=nz(x),p=T.pr[0],m=T.m,
+    pl=T.plan.filter(i=>!i.done).length,
+    neg=NEG.test(x),
+    wp=/خطه|ارتب|جدول|اولويات/.test(n),
+    tp=TOP.findIndex(t=>t[0].test(x)),
+    rf=/كتاب|كورس|اتعلم|اداه|مصدر/.test(n),
+    gd=/ازاي|نصيحه|اعمل ايه|ابدا/.test(n),
+    I=md==='auto'?[neg&&'listen',wp&&'plan',(tp>=0||rf)&&'refer',gd&&'guide'].filter(Boolean):[md];
+  if(!I.length)return{t:'سمعتك. تحب أسمعك بس، ولا نفهم الموضوع سوا، ولا نلاقي حل؟',o:['listen','reflect','guide','plan','refer']};
+  const P=[],g=[],s0=(T.user?.sessions||[]).filter(s=>!s.abandoned).sort((a,b)=>new Date(b.start)-new Date(a.start))[0];
+  if(m.st>=4||(m.en&&m.en<=2))P.push('سجّلت النهارده توتر عالي أو طاقة قليلة، فهنمشي بهدوء.');
+  if(I.includes('listen'))P.push('سمعتك، وده شكله تقيل. مش هقولك تعمل إيه.');
+  if(I.includes('reflect'))P.push('خلّيني أفهم: ده بدأ إمتى؟ هو ضغط، مقارنة، ولا حاجات كتير عليك؟'+(p?` وإنت اخترت "${AR[p]}" كأولوية، لها علاقة؟`:''));
+  if(I.includes('guide'))P.push(/تشتت|تركيز|موبايل/.test(x)?'جرّب تبعد المشتت عن مكانك قبل ما تعتمد على الإرادة. جلسة 25 دقيقة تكفي.':/نوم/.test(x)?'ثبّت ميعاد نوم تقريبي واقفل الشاشات قبله بنص ساعة. ده ارتباط شائع مش وصفة مضمونة.':'ابدأ بأصغر خطوة تحس إنها سهلة، حتى لو دقيقتين.');
+  if(I.includes('plan')){
+    if(p){
+      P.push(`لو الأولوية "${AR[p]}"، أقترح خطوة صغيرة: ${ARD[p]}.${pl?` وعندك ${pl} في خطة النهارده، فمش لازم نزود.`:''}${s0?` وآخر جلسة مذاكرة سجلتها تركيزك فيها ${s0.focus}/5.`:''} مش هضيفها إلا لو وافقت.`);
+      if(!T.plan.some(item=>item.a===p&&!item.done))g.push(['addplan',p,'ضيفها للخطة']);
+    }else{
+      P.push('قبل الخطة، اختار أولوية في رحلتي ونرتب حواليها.');
+      g.push(['go','growth','اختار أولوياتك']);
+    }
+  }
+  if(I.includes('refer')){
+    if(tp>=0){
+      P.push(TOP[tp][1]+(T.lib.some(r=>r.t===TOP[tp][2])?' (وده محفوظ عندك في المكتبة).':''));
+      if(!T.lib.some(r=>r.t===TOP[tp][2]))g.push(['addtopic',tp,'احفظه في المكتبة']);
+    }else P.push('قولّي تحب تتعلم إيه بالظبط ومستواك، وأنا أرشدك لنوع المصدر المناسب.');
+  }
+  return{t:P.join('<br><br>'),g:g.length?g:undefined,o:I.length===1&&I[0]==='listen'?['reflect','guide']:undefined};
+}
+
+const DLN=()=>[...T.dl].sort((a,b)=>a.d<b.d?-1:1);
+function dleft(d){
+  const target=parseLocalDate(d),today0=new Date();
+  today0.setHours(0,0,0,0);
+  return Math.round((target-today0)/864e5);
+}
+function fmtDeadline(d){
+  const diff=dleft(d);
+  if(diff===0)return'النهارده!';
+  if(diff===1)return'بكرة';
+  if(diff>1)return`باقي ${nu(diff)} يوم`;
+  return`عدّى من ${nu(Math.abs(diff))} يوم`;
+}
+
+function studyDashboardSection(){
+  const ss=sorted().filter(s=>!s.abandoned),ci=today(),n=new Date(),
+    wk=[...Array(7)].map((_,i)=>{const d=new Date(n);d.setDate(n.getDate()-6+i);return{l:d.toLocaleDateString(LC,{weekday:'short'}),k:dk(d),m:0,t:i===6}});
+  ss.forEach(s=>{const w=wk.find(x=>x.k===dk(s.start));if(w)w.m+=Math.round(s.actualSec/60)});
+  const mx=Math.max(60,...wk.map(x=>x.m)),
+    inWk=ss.filter(s=>wk.some(x=>x.k===dk(s.start))),
+    tm=wk.reduce((a,x)=>a+x.m,0),
+    done=inWk.filter(s=>s.outcome==='yes').length,
+    af=inWk.length?(inWk.reduce((a,s)=>a+s.focus,0)/inWk.length).toFixed(1):'–';
+  const days=new Set(ss.map(s=>dk(s.start)));
+  let sk=0,d=new Date(n);
+  if(!days.has(dk(d)))d.setDate(d.getDate()-1);
+  while(days.has(dk(d))){sk++;d.setDate(d.getDate()-1)}
+  const lv=ci?LV(ci.score):null;
+  return`<div class="banner" style="margin:12px 0 18px"><div><p class="sub">${n.toLocaleDateString(LC,{weekday:'long',day:'numeric',month:'long'})}</p><h1 style="margin-top:2px">أهلاً، ${esc(T.user.name.split(' ')[0])}</h1></div>${sk?`<span class="pill">${ic(IC.fire)}${sk} ${sk>2?'أيام':'يوم'} مذاكرة ورا بعض</span>`:''}</div>
+<div class="grid g2"><section class="card hc"><div class="hero">${ci?ring(ci.score):`<img class="robot" alt="نيفو" src="${ROBOT}">`}<div class="tx"><div class="ins" style="margin:0"><h2 style="margin:0">تقدير إنتاجية اليوم</h2><span class="chip x">Experimental</span></div>
+${ci?`<div class="cat" style="color:${lv[2]}">إنتاجية ${lv[0]}</div><ul class="dsh"><li>نوم <b>${ci.sl}h</b></li><li>مذاكرة مخططة <b>${ci.sh}h</b></li><li>موبايل أمس <b>${ci.ph}h</b></li><li>توتر <b>${ci.st}/5</b></li></ul><p class="hs" style="margin:12px 0 0">تقدير استكشافي مبني على 4 مدخلات بس، مش مقياس مُثبت للإنتاجية.</p><div class="act" style="margin-top:12px;justify-content:center"><button type="button" class="btn" data-a="checkin">عدّل الـ check-in</button></div>`
+  :`<p class="hs" style="margin:8px 0 14px">لسه معملتش check-in النهارده. 4 أسئلة سريعة وبيطلعلك تقدير تجريبي. ولو عدّيته تقدر تبدأ جلسة عادي.</p><button type="button" class="btn p" data-a="checkin">ابدأ الـ check-in اليومي</button>`}</div></div></section>
+<section class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px"><div><h2>جاهز تذاكر؟</h2><p class="hs" style="margin:0">اختار هدفك والمدة وابدأ جلسة تركيز.</p></div>${mas(dashLine())}<button type="button" class="btn p" data-a="new">ابدأ جلسة جديدة</button></section></div>
+${recTeaser()}<div class="grid g4" style="margin:16px 0">${tile('cal','','جلسات الأسبوع',inWk.length)}${tile('clock','a','وقت المذاكرة',(tm>=60?Math.floor(tm/60)+'س ':'')+tm%60+'د')}${tile('tgt','g','أهداف اتحققت',done+'<span class="mu sm"> من '+inWk.length+'</span>')}${tile('eye','r','متوسط التركيز',af+'<span class="mu sm"> / 5</span>')}</div>
+<div class="grid g2"><section class="card"><h2>مذاكرتك آخر 7 أيام</h2><p class="hs" style="margin:0">بالدقايق</p><div class="wk">${wk.map(x=>`<div class="${x.m?'on':''} ${x.t?'t':''}" title="${x.m} دقيقة"><span>${x.m||''}</span><i style="height:${Math.max(3,x.m/mx*85)}%"></i>${x.l}</div>`).join('')}</div></section>
+<section class="card"><div class="ins" style="margin:0 0 6px"><h2 style="margin:0">أنماط التركيز الشخصية</h2><span class="chip x">جديد</span></div>${anTeaser()}</section></div>
+<section class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">آخر الجلسات</h2>${ss.length?'<button type="button" class="btn" data-a="go" data-v="history">كل السجل</button>':''}</div>${ss.length?sorted().slice(0,3).map(row).join(''):mas('هنا هتظهر جلساتك. لسه فاضية، وأنا مستعد لما تكون جاهز.')}<p class="sm mu" style="margin:12px 0 0">الجلسات اللي عليها Mock بيانات تجريبية للعرض بس، وبتظهر في تحليلاتك عشان توضّح الفكرة.</p></section>`;
+}
+
+const tagRow=()=>{
+  const ts=[...new Set(T.lib.flatMap(r=>(r.g||'').split(',').map(x=>x.trim()).filter(Boolean)))];
+  return ts.length?`<div class="seg" role="group" aria-label="التاجز" style="margin-top:8px">${ts.map(t=>`<button type="button" class="o" data-a="ltg" data-v="${esc(t)}" aria-pressed="${T.tg===t}">#${esc(t)}</button>`).join('')}</div>`:'';
+};
+
+const trendCard=()=>{
+  const E=[...T.ck].sort((a,b)=>a.d<b.d?-1:1).slice(-7),
+    n=E.length,
+    hs=E.filter(e=>e.st>=4).length,
+    ls=E.filter(e=>e.en&&e.en<=2).length,ho=E.filter(e=>e.ov>=4).length;
+  return`<section class="card"><div class="ins" style="margin:0 0 6px"><h2 style="margin:0">حالتك عبر الأيام</h2><span class="chip ok">من تسجيلك</span></div>${n?`<div class="wk">${E.map(e=>`<div class="on" title="${e.d}"><span>${e.md||''}</span><i style="height:${Math.max(6,(e.md||0)*17)}%"></i>${String(e.d).slice(-5)}</div>`).join('')}</div><p class="hs" style="margin:6px 0 0">الأعمدة: المزاج من 5.</p>${n>=3?`<p style="margin:8px 0 0">في آخر ${n} أيام سجلتهم: توتر عالي ${hs} مرة، وطاقة قليلة ${ls} مرة${E.some(e=>e.ov)?`، وحِمل ذهني عالي ${ho} مرة`:''}. ده وصف لتسجيلك مش تفسير.</p>`:'<p class="hs" style="margin:8px 0 0">سجّل 3 أيام على الأقل وتظهر ملاحظة.</p>'}`:'<p class="mu">لسه ما سجلتش check-in لحالتك. تقدر تسجّل من الرئيسية.</p>'}</section><section class="card" style="margin-top:16px"><div class="ins" style="margin:0 0 6px"><h2 style="margin:0">تأمل شخصي</h2><span class="chip n">محفوظ في متصفحك بس</span></div><div class="f"><textarea class="in" id="rfl" rows="3" maxlength="400" aria-label="اكتب اللي في بالك" placeholder="اكتب اللي في بالك (اختياري)"></textarea></div><div class="act" style="margin:0">${bb('savrf','','احفظ')}</div>${T.nt.slice(0,3).map((x,i)=>`<div class="rc-row"><div><div class="mu sm">${x.d}</div>${esc(x.t)}</div>${bb('delrf',i,'امسح')}</div>`).join('')}</section>`;
+};
+
+/* ===== Views ===== */
+const views={
+  recs(){
+    const top=recs(6),
+      dis=Object.entries(T.rf).filter(([k,v])=>v==='x').map(([k])=>RECS.find(r=>r[0]===k)).filter(Boolean);
+    const grow=(top.length||dis.length)?`<section class="card" style="margin-top:16px"><div class="ins" style="margin:0 0 4px"><h2 style="margin:0">من مجالاتك في رحلتي</h2><span class="chip x">Demo</span></div>${top.map(rcd).join('')||'<p class="mu">مفيش ترشيحات من مجالاتك دلوقتي. فعّل مجالات في رحلتي أو رجّع اللي استبعدته.</p>'}${dis.length?`<h2 style="margin:14px 0 4px">استبعدتها</h2>${dis.map(r=>`<div class="rc-row"><b>${r[3]}</b>${bb('runrec',r[0],'تراجع')}</div>`).join('')}`:''}</section>`:'';
+    return recsView()+grow+`<div class="act">${bb('go','analysis','تحليلاتي')}${bb('go','growth','رحلتي')}</div>`;
+  },
+  onb(){
+    const s=T.step||0,d=[0,1,2].map(i=>`<i class="${i===s?'on':''}"></i>`).join(''),O=T.ob;
+    let b;
+    if(s===0)b=`<div class="cn"><img class="robot lgn" alt="نيفو" src="${ROBOT}"><h1>أهلاً في NVIO</h1><p class="sub">أنا نيفو، رفيقك عشان تفهم نفسك وتختار خطوتك الجاية من غير زحمة.</p></div><div class="act" style="justify-content:center"><button type="button" class="btn p" data-a="onext">يلا نبدأ</button><button type="button" class="btn t" data-a="gologin">عندي حساب</button></div>`;
+    else if(s===1)b=`<h2 class="cn">إزاي بنمشي سوا</h2><div class="story"><p>بسمعك الأول، ومش بحوّل كل كلام لمهام.</p><p>بتسجّل حالتك لو حبيت، وأقترح قليل وبسبب واضح.</p><p>انت اللي بتقرر، وبرشّحلك أدوات وكتب برا لو أنسب.</p><p class="mu sm">العرض ده تجريبي: ردودي مبنية على قواعد بسيطة مش AI حقيقي.</p></div><div class="act" style="justify-content:center"><button type="button" class="btn p" data-a="onext">كمّل</button></div>`;
+    else b=`<h2 class="cn">إيه المهم ليك دلوقتي؟</h2><p class="hs">اختار مجال أو أكتر (اختياري)، وبعدها لحد أولويتين. تقدر تغيّرهم بعدين.</p><div class="seg" role="group" aria-label="المجالات">${Object.entries(AR).map(([k,l])=>`<button type="button" class="o" data-a="obarea" data-v="${k}" aria-pressed="${O.areas.includes(k)}">${l}</button>`).join('')}</div>${O.areas.length?`<span class="lb" style="margin-top:12px">الأهم دلوقتي (لحد 2)</span><div class="seg" role="group" aria-label="الأولويات">${O.areas.map(k=>`<button type="button" class="o" data-a="obprio" data-v="${k}" aria-pressed="${O.pr.includes(k)}">${AR[k]}</button>`).join('')}</div>`:''}<div class="act" style="justify-content:center"><button type="button" class="btn p" data-a="startreg">كمّل وأنشئ حسابك</button></div><p class="hs cn" style="margin:10px 0 0">اختياراتك بتتحفظ في حسابك بعد التسجيل بس.</p>`;
+    return`<div class="narrow" style="margin-top:4vh"><section class="card">${b}<div class="odots">${d}</div></section></div>`;
+  },
+  auth(){
+    const r=T.mode==='register';
+    return`<div class="narrow" style="margin-top:16px">${mas(r?'قولّي إنت مين عشان أعرفك.':'رجعتلي! نيفو بتاعك كان مستنيك.')}<section class="card" style="margin-top:14px"><h2>${r?'إنشاء حساب جديد':'أهلاً بعودتك'}</h2><p class="hs">${r?'أنشئ حسابك عشان نيفو يعرفك ويكمّل معاك رحلتك.':'سجّل دخولك وكمّل رحلتك.'}</p><div class="al" id="authErr" role="alert" hidden></div>
+<form id="authForm" novalidate>${r?fld('name','الاسم الكامل','text','name'):''}${fld('email','البريد الإلكتروني أو اسم المستخدم','text','username')}<div class="f"><label class="lb" for="pw">كلمة المرور</label><input class="in" id="pw" type="password" autocomplete="${r?'new-password':'current-password'}"><p class="err" id="e_pw"></p></div><button type="submit" class="btn p" id="authBtn" style="width:100%">${r?'إنشاء الحساب':'تسجيل الدخول'}</button></form>
+<button type="button" class="btn" data-a="google" style="width:100%;margin-top:10px">الدخول بحساب Google (تجريبي)</button>
+<p class="cn sm mu" style="margin:14px 0 0">${r?'عندك حساب؟':'أول مرة هنا؟'} <button type="button" class="btn t" data-a="mode" style="min-height:0;padding:2px 8px">${r?'سجّل دخولك':'أنشئ حساب'}</button></p>${r?'':'<p class="cn sm mu" style="margin:6px 0 0">حساب العرض: ahmed / demo1234</p><p class="cn sm mu" style="margin:6px 0 0">بيانات العرض بتتحفظ في متصفحك بس، من غير كلمة المرور ومن غير نص المحادثات.</p>'}</section></div>`;
+  },
+  dashboard(){
+    const m=T.m,hot=m.st>=4&&m.en&&m.en<=2,any=m.md||m.en||m.st,
+      r=recs(1)[0],
+      td=new Date().toDateString(),
+      ss=(T.user.sessions||[]).filter(s=>!s.abandoned&&new Date(s.start).toDateString()===td).length,
+      dl=DLN()[0],iso0=isoD(dayN(0)),
+      line=hot?'واضح إن النهارده تقيل. نكتفي بالأهم والباقي يستنى.':any?'تمام، سجلتها. هنمشي على قد حالك.':'صباح الخير. لو حابب، قولّي حالك بسرعة. ولو لأ، عادي.',
+      pl=T.plan.filter(p=>!p.done&&(!p.dt||p.dt<=iso0)).sort((a,b)=>(b.hi?1:0)-(a.hi?1:0)||(a.tm||'99').localeCompare(b.tm||'99')),
+      sp=studyDashboardSection(),k=sp.indexOf('\n<div class="grid g2">'),ban=sp.slice(0,k),rest=sp.slice(k);
+    return`${ban}<section class="card hc">${mas(line)}${sgl('md','المزاج','1 وحش — 5 كويس')}${sgl('en','الطاقة','1 فاضي — 5 مليان')}<details style="margin-top:10px"><summary class="sm mu" style="cursor:pointer">زوّد: الحِمل الذهني (اختياري)</summary>${sgl('ov','الحِمل الذهني','1 خفيف — 5 زحمة جدًا')}</details></section>
+<section class="card" style="margin-top:16px"><div class="ins" style="margin:0 0 6px"><h2 style="margin:0">اللي قدامك النهارده</h2>${bb('go','planner','المخطط')}</div>${T.pr.length?`<div style="margin-bottom:8px">${T.pr.map(k=>`<span class="chip ok">${AR[k]}</span>`).join(' ')}</div>`:''}${pl.length?pl.slice(0,3).map(p=>`<p style="margin:4px 0">• ${esc(p.t)} <span class="mu sm">· ${p.tm?fmtT(p.tm)+' · ':''}${p.m} د${p.hi?' · ⭐':''}</span></p>`).join('')+(pl.length>3?`<p class="hs" style="margin:4px 0 0">و${pl.length-3} كمان في المخطط. مش لازم كلهم.</p>`:''):'<p class="mu" style="margin:4px 0">مفيش حاجة مخططة. ومحدش بيتحاسب على يوم هادي.</p>'}${ss?`<p class="hs" style="margin:6px 0 0">خلّصت ${ss} جلسة مذاكرة النهارده.</p>`:''}${dl?`<p class="hs" style="margin:6px 0 0">أقرب موعد: <b>${esc(dl.t)}</b> (${fmtDeadline(dl.d)})</p>`:''}<div class="act" style="margin-top:12px"><button type="button" class="btn p" data-a="new">ابدأ جلسة تركيز</button>${bb('go','nevo','قول لنيفو')}</div></section>
+${r?`<section class="card" style="margin-top:16px"><div class="ins" style="margin:0 0 4px"><h2 style="margin:0">ترشيح واحد ليك</h2><span class="chip x">Demo</span></div>${rcd(r)}${bb('go','growth','مجالاتي')}</section>`:''}
+<section class="card" style="margin-top:16px"><div class="ins" style="margin:0"><h2 style="margin:0">المذاكرة والإنتاجية</h2><button type="button" class="o" data-a="sdtog" aria-pressed="${!!T.sd}">${T.sd?'إخفاء':'عرض'}</button></div>${T.sd?'':'<p class="hs" style="margin:6px 0 0">تقدير الإنتاجية والإحصائيات والتحليلات. مش لازم دلوقتي.</p>'}</section>${T.sd?`<div style="margin-top:16px">${rest}</div>`:''}`;
+  },
+
+  nevo(){
+    const C=T.chat,G=[['كلام وسماع',['حاسس إني تايه','عايز أفضفض بس']],['المخطط (بأوامر عامية)',['عايز أذاكر يوم الجمعة من الساعة 5 لـ 7','ارتب يومي','خفف الخطة']],['مصادر',['عايز أفهم Atomic Habits']]],
+      nb=c=>`<div class="nvm"><img class="nvav" alt="" src="${ROBOT}"><div class="nvt"><div class="nvbub">${c.t}</div>${c.pr?nlCard(c.pr,C.indexOf(c)):''}${c.g?`<div class="act" style="margin:8px 0 0">${c.g.map(g=>`<button type="button" class="btn p" data-a="${g[0]}" data-v="${g[1]}">${g[2]}</button>`).join('')}</div>`:''}${c.o?`<div class="act" style="margin:8px 0 0">${c.o.map(o=>bb('nvm',o,ML[o])).join('')}</div>`:''}</div></div>`;
+    return`<div class="ins" style="margin:6px 0 2px"><h1 style="margin:0">نيفو</h1><span class="chip x">محاكاة بقواعد، مش AI</span></div><p class="sub">اكتب براحتك، وأنا بسمعك الأول.${T.pr.length?' أولوياتك: '+T.pr.map(k=>AR[k]).join('، ')+'.':''}</p>
+<section class="card nvc" style="margin-top:12px">${C.length?C.map(c=>c.r==='u'?`<p class="cbu">${esc(c.t)}</p>`:nb(c)).join(''):nb({t:'أنا هنا. تحب تحكي، نفهم حاجة سوا، ولا نرتّب يومك؟'})+`<div class="nvs">${G.map(([l,a])=>`<span class="lb sm" style="margin:10px 0 4px">${l}</span><div class="act" style="margin:0">${a.map(x=>bb('nvs',x,x)).join('')}</div>`).join('')}</div>`}
+</section>
+<div class="nvbar"><input class="in" id="nvi" aria-label="رسالتك لنيفو" maxlength="300" placeholder="اكتب رسالتك أو أمر للمخطط..." autocomplete="off"><button type="button" class="btn p" data-a="nvsend" aria-label="ابعت">ابعت</button></div>
+<div class="act" style="margin:6px 0 0"><details class="nvmode"><summary class="btn t" style="min-height:36px">الوضع: ${T.md==='auto'?'تلقائي':ML[T.md]}</summary><div class="seg" role="group" aria-label="وضع المحادثة" style="margin-top:8px">${['auto',...Object.keys(ML)].map(k=>`<button type="button" class="o" data-a="nvmode" data-v="${k}" aria-pressed="${T.md===k}">${k==='auto'?'تلقائي':ML[k]}</button>`).join('')}</div></details>${C.length?'<button type="button" class="btn t" data-a="nvreset" style="min-height:36px">ابدأ من الأول</button>':''}</div>
+<p class="hs" style="margin:10px 0 0">بفهم أوامر المخطط بقواعد لغوية (مش نموذج AI)، وبقترح وانت اللي بتوافق قبل أي تنفيذ. المحادثة مش بتتحفظ. نيفو رفيق للتأمل الذاتي مش معالج ومش بيشخّص. لو الضيق مستمر، كلّم مختص. وكشف الأزمات بالكلمات مش مضمون.</p>`;
+  },
+
+  growth(){
+    const card=k=>`<section class="card" style="margin-top:12px"><div class="ins" style="margin:0"><h2 style="margin:0">${AR[k]}</h2>${T.pr.includes(k)?'<span class="chip ok">أولوية</span>':''}</div><p class="hs" style="margin:6px 0">${ARM[k]}</p><p class="hs" style="margin:6px 0"><b>خطوة صغيرة:</b> ${ARD[k]} (${PM[k]} د)</p><p class="hs" style="margin:6px 0">سجلتها ${wk7(k)} مرة آخر 7 أيام${wk7(k)?'':' (لسه مفيش تسجيل)'}.</p><div class="act" style="margin:0">${bb('did',k,'عملتها')}${bb('lfa',k,'المكتبة ('+T.lib.filter(r=>r.a===k).length+')')}</div></section>`,pa=T.areas.filter(k=>T.pr.includes(k)),oa=T.areas.filter(k=>!T.pr.includes(k));
+    return`<h1 style="margin-bottom:2px">رحلتي</h1><p class="sub">اختار اللي يهمك، ومش لازم كله.</p><section class="card" style="margin-top:12px"><h2>مجالاتك</h2><p class="hs" style="margin:0 0 6px">فعّل اللي يهمك، والنجمة للأولوية (لحد 2).</p>${Object.entries(AR).map(([k,l])=>{const on=T.areas.includes(k);return`<div class="rc-row"><b>${l}</b><div class="rc-rr">${on?`<button type="button" class="btn t" data-a="prio" data-v="${k}">${T.pr.includes(k)?'★ أولوية':'☆'}</button>`:''}<button type="button" class="o" data-a="area" data-v="${k}" aria-pressed="${on}">${on?'مفعّل':'تفعيل'}</button></div></div>`}).join('')}${T.areas.includes('spi')?'<p class="hs" style="margin-top:10px">انت اللي بتحدد اللي تتابعه، ومفيش تذنيب لو فاتك حاجة. مواقيت الصلاة الحقيقية محتاجة مصدر حسب موقعك وصلاحية، وده مش متوصل هنا.</p>':''}</section>
+<section class="card" style="margin-top:12px"><h2>مقترح ليك</h2>${recs(2).map(rcd).join('')||'<p class="mu">مفيش مقترح دلوقتي. فعّل مجالات أو غيّر تقييمك.</p>'}<div class="act">${bb('go','recs','كل الترشيحات')}${bb('go','analysis','تحليلاتي')}</div></section>
+${pa.map(card).join('')}${oa.length?`<details style="margin-top:12px"><summary class="btn t" style="min-height:40px;cursor:pointer">باقي مجالاتك (${oa.length})</summary>${oa.map(card).join('')}</details>`:''}
+<div style="margin-top:16px">${trendCard()}</div>`;
+  },
+
+  planner(){
+    const td=new Date().toDateString(),
+      ss=(T.user.sessions||[]).filter(s=>!s.abandoned&&new Date(s.start).toDateString()===td),
+      sm=ss.reduce((x,s)=>x+Math.round(s.actualSec/60),0),
+      open=nlToday(),
+      tot=open.reduce((x,p)=>x+p.m,0)+sm,
+      cap=T.av*60,
+      hot=T.m.st>=4&&T.m.en&&T.m.en<=2&&!T.kp,
+      ord=[...T.pr,...T.areas.filter(k=>!T.pr.includes(k))].filter(k=>!T.plan.some(p=>p.a===k&&!p.done));
+    return`<h1 style="margin-bottom:2px">المخطط</h1><p class="sub">خطة واقعية، مش جدول مزدحم.</p><div class="act" style="margin:8px 0 12px">${bb('go','nevo','قول لنيفو يضيف أو يرتّب')}</div><section class="card"><h2>وقتك النهارده</h2><div class="seg" role="group" aria-label="الوقت المتاح">${[1,2,3,4].map(h=>`<button type="button" class="o" data-a="av" data-v="${h}" aria-pressed="${T.av===h}">${h} ساعة</button>`).join('')}</div><p class="hs" style="margin:10px 0 0">أولوياتك: ${T.pr.length?T.pr.map(k=>AR[k]).join('، '):'لسه ما اخترتش (من رحلتي)'}</p></section>${hot?`<section class="card" style="margin-top:16px">${mas('الطاقة قليلة والتوتر عالي. أقترح نخفف الخطة وتفضل الأولويات بس. تحب؟')}<div class="act">${bb('lighten','','خفف الخطة')}${bb('keep','','سيبها زي ما هي')}</div></section>`:''}<section class="card" style="margin-top:16px"><div class="ins" style="margin:0 0 6px"><h2 style="margin:0">خطة النهارده</h2><span class="chip ${tot>cap?'wn':'ok'}">${tot} من ${cap} د</span></div>${ss.map(s=>`<div class="rc-row"><div><b>جلسة مذاكرة: ${esc(s.goal||s.task)}</b><div class="mu sm">اتسجلت · ${Math.round(s.actualSec/60)} د</div></div><span class="chip ok">خلصت</span></div>`).join('')}${T.plan.map((p,i)=>!(!p.dt||p.dt<=isoD(dayN(0)))?'':`<div class="rc-row"><div><b style="${p.done?'text-decoration:line-through;opacity:.7':''}">${esc(p.t)}</b><div class="mu sm">${AR[p.a]||'شخصي'} · ${p.m} د${p.tm?' · '+fmtT(p.tm)+(p.te?'–'+fmtT(p.te):''):''}${p.dt&&p.dt<isoD(dayN(0))?' · متأخرة':''}${p.due?' · لحد '+esc(p.due):''}${p.hi?' · ⭐ مهم':''}</div></div><div class="rc-rr"><button type="button" class="o" data-a="pdone" data-v="${i}" aria-pressed="${!!p.done}">${p.done?'تمت':'تمت؟'}</button>${bb('rmplan',i,'شيل')}</div></div>`).join('')}${!T.plan.length&&!ss.length?'<p class="mu">فاضية. وده اختيار مقبول.</p>':''}${tot>cap?'<p class="hs" style="margin:8px 0 0">الخطة أكبر من وقتك. شيل حاجة أو زوّد الوقت.</p>':''}</section>${(()=>{const U=T.plan.map((p,i)=>[p,i]).filter(([p])=>p.dt&&p.dt>isoD(dayN(0))).sort((a,b)=>(a[0].dt+(a[0].tm||'99')).localeCompare(b[0].dt+(b[0].tm||'99')));return U.length?`<section class="card" style="margin-top:16px"><h2>الأيام الجاية</h2>${U.map(([p,i])=>`<div class="rc-row"><div><b style="${p.done?'text-decoration:line-through;opacity:.7':''}">${esc(p.t)}</b><div class="mu sm">${fmtD(p.dt)}${p.tm?' · '+fmtT(p.tm)+(p.te?'–'+fmtT(p.te):''):''} · ${p.m} د${p.hi?' · ⭐ مهم':''}</div></div><div class="rc-rr"><button type="button" class="o" data-a="pdone" data-v="${i}" aria-pressed="${!!p.done}">${p.done?'تمت':'تمت؟'}</button>${bb('rmplan',i,'شيل')}</div></div>`).join('')}</section>`:''})()}<section class="card" style="margin-top:16px"><h2>أفكار تضيفها (اختياري)</h2>${ord.length?ord.map(k=>`<div class="rc-row"><div><b>${ARD[k]}</b><div class="mu sm">${AR[k]} · ${PM[k]} د${T.pr.includes(k)?' <span class="chip ok">أولوية</span>':''}</div></div>${bb('addplan',k,'ضيف')}</div>`).join(''):`<p class="mu">${T.areas.length?'كل خطوات مجالاتك مضافة لخطتك دلوقتي ✓':'فعّل مجالات من رحلتي لتظهر أفكار.'}</p>`}<span class="lb" style="margin-top:12px">أو اكتب بنفسك</span><div class="f"><input class="in" id="pt" maxlength="80" aria-label="عنوان النشاط" placeholder="النشاط"></div><div class="f"><input class="in" id="pm" type="number" min="5" max="240" aria-label="الدقايق" placeholder="دقايق (15)"></div><div class="f"><input class="in" id="pdd" type="date" aria-label="موعد (اختياري)"></div><div class="act" style="margin:0">${bb('addcustom','','ضيف')}</div></section><section class="card" style="margin-top:16px"><h2>مواعيد مهمة</h2>${DLN().map(x=>`<div class="rc-row"><div><b>${esc(x.t)}</b><div class="mu sm">${x.d} · ${fmtDeadline(x.d)}</div></div>${bb('rmdl',T.dl.indexOf(x),'شيل')}</div>`).join('')||'<p class="mu">مفيش مواعيد. أضف امتحان أو تسليم لو عندك.</p>'}<div class="f" style="margin-top:10px"><input class="in" id="dt" maxlength="60" aria-label="عنوان الموعد" placeholder="امتحان، تسليم..."></div><div class="f"><input class="in" id="dd" type="date" aria-label="تاريخ الموعد"></div><div class="act" style="margin:0">${bb('adddl','','أضف موعد')}</div></section><section class="card" style="margin-top:16px"><h2>جلسات المذاكرة</h2><p class="hs" style="margin:0 0 8px">الجلسات اللي بتخلصها بتظهر في الخطة وفي الرئيسية.</p><div class="act" style="margin:0"><button type="button" class="btn p" data-a="new">ابدأ جلسة</button>${bb('go','history','السجل')}${bb('go','analysis','تحليلاتي')}</div></section>`;
+  },
+  library(){
+    const L=T.lib.filter(r=>(T.lf==='all'||r.s===+T.lf)&&(T.la==='all'||r.a===T.la)&&(!T.tg||(r.g||'').split(',').map(x=>x.trim()).includes(T.tg))),
+      d=T.ld,
+      iv=k=>esc(d[k]||'');
+    return`<h1 style="margin-bottom:2px">مكتبتي</h1><p class="sub">احفظ وارجع بعدين. الحفظ مش بيعمل مهمة. <span class="chip x">محفوظ في المتصفح</span></p><section class="card"><h2>إضافة</h2><div class="f"><input class="in" id="lt" maxlength="80" aria-label="العنوان" placeholder="العنوان" value="${iv('t')}"></div><div class="f"><input class="in" id="ll" maxlength="200" dir="ltr" aria-label="لينك (اختياري)" placeholder="لينك (اختياري)" value="${iv('l')}"></div><div class="f"><input class="in" id="lg" maxlength="60" aria-label="تاجز مفصولة بفاصلة" placeholder="تاجز مفصولة بفاصلة" value="${iv('g')}"></div><div class="f"><input class="in" id="ln" maxlength="160" aria-label="ملاحظة" placeholder="ملاحظة" value="${iv('n')}"></div><span class="lb">النوع</span><div class="seg" role="group" aria-label="نوع العنصر">${LT.map(x=>`<button type="button" class="o" data-a="lty" data-v="${x}" aria-pressed="${T.lty===x}">${x}</button>`).join('')}</div><span class="lb" style="margin-top:10px">المجال</span><div class="seg" role="group" aria-label="المجال">${Object.entries(AR).map(([k,l])=>`<button type="button" class="o" data-a="lar" data-v="${k}" aria-pressed="${T.lar===k}">${l.split(' ')[0]}</button>`).join('')}</div><div class="act"><button type="button" class="btn p" data-a="addlib">احفظ</button></div></section><section class="card" style="margin-top:16px"><div class="seg" role="group" aria-label="فلتر الحالة">${[['all','الكل'],...LS.map((l,i)=>[i,l])].map(([v,l])=>`<button type="button" class="o" data-a="lfs" data-v="${v}" aria-pressed="${String(T.lf)===String(v)}">${l}</button>`).join('')}</div>${tagRow()}${T.la!=='all'?`<p class="hs" style="margin:8px 0 0">مجال: ${AR[T.la]} ${bb('lfa','all','الكل')}</p>`:''}${L.length?L.map(r=>`<div class="rc-row" style="display:block"><div class="ins" style="margin:0"><b>${esc(r.t)}</b><span class="chip n">${r.y}</span>${r.a?`<span class="chip x">${AR[r.a]}</span>`:''}${r.d?'<span class="chip n">عينة</span>':''}</div>${r.g?`<div class="mu sm">${esc(r.g)}</div>`:''}${r.n?`<p class="hs" style="margin:4px 0">${esc(r.n)}</p>`:''}${/^https?:\/\//.test(r.l)?`<a class="mu sm" dir="ltr" href="${esc(r.l)}" target="_blank" rel="noopener noreferrer">${esc(r.l)}</a>`:''}<div class="act" style="margin:6px 0 0"><span class="chip ${r.s===2?'ok':'n'}">${LS[r.s]}</span>${bb('lst',T.lib.indexOf(r),'غيّر الحالة')}${bb('ldel',T.lib.indexOf(r),'شيل')}</div></div>`).join(''):mas('مفيش حاجة هنا بالفلتر ده. تقدر تحفظ حاجة جديدة.')}</section>`;
+  },
+  checkin(){
+    return`<div class="narrow" style="margin-top:12px"><section class="card"><h1 style="margin-top:0;font-size:26px">Check-in اليومي</h1><p class="hs">مرة في اليوم. تقدر تعدّله بعدين والتقدير بيتحدّث.</p>${mas('قولّي حالك، وأنا بسمع.')}${sld('sl','نمت كام ساعة؟','ساعات',0,12)}${sld('sh','هتذاكر كام ساعة النهارده إجمالًا؟','ساعات',0,12)}${sld('ph','استخدمت الموبايل كام ساعة امبارح؟','ساعات',0,14)}<div class="f"><span class="lb">مستوى التوتر دلوقتي (1 هادي — 5 متوتر جدًا)</span>${seg('st',num5,F.st,'','مستوى التوتر')}</div>
+<div class="act"><button type="button" class="btn p" data-a="savci">احسب التقدير التجريبي</button><button type="button" class="btn t" data-a="go" data-v="dashboard">رجوع</button></div></section></div>`;
+  },
+  setup(){
+    const ci=today();
+    return`<h1>إعداد الجلسة</h1><p class="sub">اللي هتذاكره دلوقتي وحالتك قبل ما تبدأ.</p><div style="margin:12px 0">${mas('جاهز؟ قولّي هتشتغل على إيه.')}</div><p style="margin:10px 0 18px">${ci?`<span class="chip x">Experimental</span> تقدير اليوم <b>${ci.score}/100</b> (${LV(ci.score)[0]})`:'<span class="chip n">من غير تقدير</span> مفيش check-in النهارده، بس تقدر تسجّل الجلسة عادي.'}</p>
+<div class="grid eq"><section class="card"><h2>الجلسة</h2><div class="f" style="margin-top:12px"><label class="lb" for="goal">هدف الجلسة (اختياري)</label><input class="in" id="goal" maxlength="120" placeholder="مثلاً: أحل 10 مسائل" autocomplete="off" value="${esc(F.goal||'')}"></div><div class="f"><span class="lb">نوع المهمة</span>${seg('task',['حل مسائل','مراجعة','تلخيص','قراءة'].map(x=>[x,x]),F.task,'','نوع المهمة')}</div><div class="f"><span class="lb">مدة الجلسة (دقيقة)</span>${seg('dur',[25,45,60,90].map(x=>[x,x]),F.dur,'','مدة الجلسة')}</div></section>
+<section class="card"><h2>حالتك دلوقتي</h2><p class="hs">بتتسجل عشان تراجعها بعد الجلسة.</p><div class="f"><span class="lb">التوتر (1–5)</span>${seg('st',num5,F.st,'','التوتر')}</div><div class="f"><span class="lb">الطاقة (1–5)</span>${seg('en',num5,F.en,'','الطاقة')}</div><div class="f"><span class="lb">الموبايل</span>${seg('phone',[['جنبي','جنبي'],['بعيد','بعيد عني']],F.phone,'','مكان الموبايل')}</div><div class="f"><span class="lb">قهوة / منبهات</span>${seg('caf',[['نعم','شربت'],['لا','لا']],F.caf,'','قهوة')}</div><div class="f"><span class="lb">الجوع</span>${seg('hun',[['جعان','جعان'],['شبعان','شبعان']],F.hun,'','الجوع')}</div></section></div>
+${recSetup()}<div class="act"><button type="button" class="btn p" data-a="begin">ابدأ جلسة التركيز</button><button type="button" class="btn t" data-a="go" data-v="dashboard">رجوع</button></div>`;
+  },
+  focus(){
+    const a=T.A;
+    return`<div class="narrow cn"><h1>جلسة التركيز</h1><p class="sub" style="font-size:18px">${esc(a.goal||a.task)}</p><p class="sub sm">${a.task} · ${a.dur} دقيقة</p><div class="ring big"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#2c3a74"/><circle id="arc2" cx="60" cy="60" r="52" stroke="#8f78ff" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="num"><span id="clock" role="timer">${fmtClock(a.dur*60)}</span><small>المتبقي</small></div></div>
+<p id="fastTag" ${a.speed>1?'':'hidden'}><span class="chip wn">عرض مُسرّع: الثانية = دقيقة</span></p>${mas('أنا هنا لو احتجتني. هسكت دلوقتي.',' data-a="cheer" role="button" tabindex="0" aria-label="رسالة تشجيع"')}
+<div class="act" style="justify-content:center"><button type="button" class="btn" data-a="end">خلّصت بدري</button><button type="button" class="btn d" data-a="abandon">وقّفت الجلسة</button><button type="button" class="btn t" data-a="fast">تسريع العرض</button></div></div>`;
+  },
+  post(){
+    const a=T.A,P=T.PD,pcVal=pctOf(a.actualSec,a.dur);
+    if(a.abandoned)return`<div class="narrow" style="margin-top:16px"><section class="card hc cn"><h1 style="margin-top:0;font-size:26px">وقّفت الجلسة</h1><p class="sub">ذاكرت <b>${fmtDur(a.actualSec)}</b> قبل ما توقف. مفيش مشكلة.</p><div style="margin-top:10px;display:flex;justify-content:center">${mas('كل محاولة بتتحسب. جرّب مرة تانية بمدة أقصر.')}</div><p class="hs" style="margin-top:14px">تقدر تسجّلها كجلسة متوقفة (مش بتدخل في حسابات التركيز) أو تمسحها.</p><div class="act" style="justify-content:center"><button type="button" class="btn p" data-a="save">سجّلها كمتوقفة</button><button type="button" class="btn" data-a="go" data-v="dashboard">امسحها</button></div></section></div>`;
+    return`<div class="narrow" style="margin-top:16px"><section class="card hc"><div class="hero" style="gap:16px">${ringF(pcVal,100,pcVal>=100?'#3ddc97':'#9b86ff')}<div class="tx"><h1 style="margin:0;font-size:26px">${pcVal>=100?'خلّصت المدة كلها!':'الجلسة خلصت'}</h1><p class="sub">ركزت <b>${fmtDur(a.actualSec)}</b> من ${a.dur} دقيقة (${pcVal}%)</p><div class="pbar"><i style="width:${pcVal}%"></i></div><p class="hs" style="margin:10px 0 0">${esc(a.goal||a.task)}</p></div></div></section>
+<section class="card" style="margin-top:14px"><h2 style="margin-bottom:14px">قولّي الجلسة كانت إزاي</h2><div class="f"><span class="lb">خدت كام استراحة؟</span>${seg('breaks',['٠','١','٢','٣+'].map(x=>[x,x]),P.breaks,'','عدد الاستراحات')}</div><div class="f"><span class="lb">اتشتتّ كام مرة؟</span>${seg('dist',['٠','١–٢','٣–٥','٦+'].map(x=>[x,x]),P.dist,'','مرات التشتت')}</div>
+${a.goal?`<div class="f"><span class="lb">حققت هدفك؟</span>${seg('outcome',Object.entries(OUT).map(([k,v])=>[k,v[0]]),P.outcome,'','تحقيق الهدف')}</div>`:''}<div class="f"><span class="lb">قيّم تركيزك</span>${seg('focus',EM.map((e,i)=>[i+1,`<span>${e}</span>${i+1}`]),P.focus,'em','تقييم التركيز')}</div><div class="f"><span class="lb">صعوبة المهمة (اختياري، اضغط تاني للإلغاء)</span>${seg('diff',num5,P.diff,'','صعوبة المهمة')}</div>
+<button type="button" class="btn p" id="saveBtn" data-a="save" style="width:100%" ${P.focus&&(!a.goal||P.outcome)?'':'disabled'}>حفظ الجلسة</button></section></div>`;
+  },
+  summary(){
+    const s=T.user.sessions.find(x=>x.id===T.SID),
+      pcVal=pctOf(s.actualSec,s.planned),
+      fc=s.focus>=4?'#3ddc97':s.focus===3?'#ffb454':'#ff8aa3';
+    return`<div class="card hc banner" style="margin-top:14px"><div><h1 style="margin:0">ملخص الجلسة</h1><p class="sub" style="margin:4px 0 10px">${esc(s.goal||s.task)}</p><span class="chip n">${s.task}</span> <span class="chip n">${fmtDate(s.start)}</span> ${s.mock?'<span class="chip x">Mock</span>':''} ${s.abandoned?'<span class="chip n">جلسة متوقفة</span>':s.goal?chipO(s.outcome):''}</div>${ringF(pcVal,100,pcVal>=100?'#3ddc97':'#9b86ff')}</div>
+<div class="grid g4" style="margin:16px 0">${tile('clock','','المدة الفعلية',fmtDur(s.actualSec).replace(' دقيقة','د').replace(' و',' '),`<p class="mu sm" style="margin:0">من ${s.planned} دقيقة مخططة</p>`)}${s.abandoned?'':tile('pause','a','الاستراحات',s.breaks)+tile('bolt','r','مرات التشتت',s.dist)+tile('eye','g','التركيز المُسجّل',s.focus+'<span class="mu sm"> / 5</span>')}</div>
+${s.abandoned?'':`<section class="card" style="margin-top:16px">${mas(nivoCmp(s))}</section>`}<div class="grid eq" style="margin-top:16px"><section class="card"><p class="hs" style="margin:0">قبل الجلسة</p><h2>تقدير اليوم <span class="chip x">Experimental</span></h2>${s.est!=null?`<div class="hero" style="margin-top:8px;gap:14px">${ring(s.est,'sm')}<div><span class="chip ${LV(s.est)[1]}">${LV(s.est)[0]}</span><p class="hs" style="margin:8px 0 0">تقدير استكشافي، مش مقياس مُثبت.</p></div></div>`:'<p class="mu" style="margin-top:12px">الجلسة دي اتسجلت من غير check-in، فمفيش تقدير.</p>'}</section>
+<section class="card"><p class="hs" style="margin:0">بعد الجلسة (من تسجيلك)</p><h2>تركيزك وإنجاز هدفك</h2>${s.abandoned?'<p class="mu" style="margin-top:12px">الجلسة اتوقفت، فمفيش تقييم.</p>':`<div class="hero" style="margin-top:8px;gap:14px">${ringF(s.focus,5,fc)}<div><p style="margin:0 0 8px">${s.goal?chipO(s.outcome):'<span class="chip n">من غير هدف</span>'}</p><p class="hs" style="margin:0">إنجاز الهدف والتركيز مقياسين منفصلين، وانت اللي سجّلتهم.</p></div></div>`}</section></div>
+<section class="card" style="margin-top:16px"><h2 style="margin-bottom:12px">حالتك وقت الجلسة</h2><div class="grid eq" style="gap:10px"><div class="cond">${ic(IC.bolt)}<div><p class="mu sm">التوتر</p>${dots(s.stress)}</div></div><div class="cond">${ic(IC.fire)}<div><p class="mu sm">الطاقة</p>${dots(s.energy)}</div></div><div class="cond">${ic(IC.ph)}<div><p class="mu sm">الموبايل</p><p><b>${s.phone}</b></p></div></div><div class="cond">${ic(IC.cup)}<div><p class="mu sm">قهوة / جوع</p><p><b>${s.caf==='نعم'?'شربت':'من غير قهوة'} · ${s.hun}</b></p></div></div>${s.diff?`<div class="cond">${ic(IC.star)}<div><p class="mu sm">صعوبة المهمة</p>${dots(s.diff)}</div></div>`:''}</div></section>
+<p class="sm mu" style="margin:12px 4px 0">دي بيانات اتسجلت، مش استنتاجات. أي نمط بيظهر في تحليلاتك بيتعرض كارتباط محتمل مش سبب.</p>
+${recAfter()}<div class="act"><button type="button" class="btn p" data-a="go" data-v="dashboard">الرئيسية</button><button type="button" class="btn" data-a="new">جلسة جديدة</button><button type="button" class="btn t" data-a="go" data-v="history">السجل</button></div>`;
+  },
+  history(){
+    const ss=sorted();
+    return`<h1>سجل الجلسات</h1><p class="sub">الأحدث أولاً.</p><section class="card" style="margin-top:16px">${ss.length?ss.map(row).join(''):mas('السجل فاضي دلوقتي. أول جلسة هتتسجل هنا.')}</section><div class="act"><button type="button" class="btn" data-a="go" data-v="dashboard">رجوع</button></div>`;
+  },
+  analysis(){return anView()}
+};
+
+/* ===== Persistence & Rendering ===== */
+function persist(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({
+      users:users.map(u=>{const {pw,...r}=u;if(r.g)r.g={...r.g,chat:[]};return r}),
+      currentEmail:T.user?.email||null
+    }));
+  }catch(e){}
+}
+function loadPersisted(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw)return;
+    const data=JSON.parse(raw);
+    if(Array.isArray(data.users)&&data.users.length){
+      users=data.users;
+      users.forEach(u=>{if(u.email==='ahmed')u.pw='demo1234'});
+      if(data.currentEmail){
+        const found=users.find(u=>u.email===data.currentEmail);
+        if(found){T.user=found;T.view='dashboard'}
+      }
+    }
+  }catch(e){}
+}
+
+const PERSIST_IDS=['nvi','lt','ll','lg','ln','pt','pm','pdd','dt','dd','rfl'];
+function render(){
+  const a=document.activeElement,
+    k=a&&a.dataset&&a.dataset.a?`[data-a="${a.dataset.a}"][data-v="${a.dataset.v??''}"]`:a&&a.id?'#'+a.id:'',
+    sv=PERSIST_IDS.map(i=>{const e=$('#'+i);return e&&e.value?[i,e.value]:null}).filter(Boolean),
+    st=$('#app').scrollTop;
+  $('#ov').innerHTML='';
+  $('#app').innerHTML=bar()+'<main class="pg">'+views[T.view]()+'</main>'+bnav();
+  if(T.view==='focus')startTimer();
+  sv.forEach(([i,v])=>{const e=$('#'+i);if(e&&e.value!==v)e.value=v});
+  $('#app').scrollTop=st;
+  if(k){const e=document.querySelector(k);if(e&&e.focus)e.focus({preventScroll:true})}
+}
+
+function go(v,o){
+  clearInterval(timer);
+  T.view=v;
+  Object.assign(T,o||{});
+  render();
+  $('#app').scrollTop=0;
+}
+const elapsed=()=>{const a=T.A;return Math.min(a.dur*60,(Date.now()-a.t0)*a.speed/1000)};
+function startTimer(){tick();timer=setInterval(tick,250)}
+function tick(){
+  const a=T.A;
+  if(!a)return;
+  const el=elapsed(),tot=a.dur*60,clkEl=$('#clock'),arcEl=$('#arc2');
+  if(clkEl)clkEl.textContent=fmtClock(tot-el);
+  if(arcEl)arcEl.setAttribute('stroke-dashoffset',326.7*el/tot);
+  if(el>=tot)finish();
+}
+function finish(ab){
+  const a=T.A;
+  if(!a||a.done)return;
+  a.done=1;
+  a.abandoned=!!ab;
+  a.actualSec=Math.round(elapsed());
+  T.PD={};
+  go('post');
+}
+async function save(){
+  const a=T.A,P=T.PD||{},b=$('#saveBtn')||{};
+  b.textContent='جاري الحفظ…';
+  await wait(350);
+  const ci=today();
+  T.user.sessions.push({
+    id:'s'+Date.now(),
+    goal:a.goal,task:a.task,
+    start:new Date(a.t0).toISOString(),
+    planned:a.dur,actualSec:a.actualSec,
+    stress:a.st,energy:a.en,
+    phone:a.phone,caf:a.caf,hun:a.hun,
+    breaks:P.breaks||'٠',dist:P.dist||'٠',
+    outcome:a.goal?P.outcome:'',
+    focus:P.focus,diff:P.diff,
+    abandoned:a.abandoned,
+    est:ci?ci.score:null,
+    mock:0
+  });
+  persist();
+  go('summary',{SID:T.user.sessions[T.user.sessions.length-1].id,A:null});
+  snack('اتحفظت الجلسة');
+}
+async function submitAuth(){
+  const r=T.mode==='register',
+    v=id=>($('#'+id)?.value||'').trim(),
+    pw=$('#pw').value,
+    em=v('email').toLowerCase();
+  let ok=true;
+  document.querySelectorAll('.err').forEach(e=>e.textContent='');
+  $('#authErr').hidden=true;
+  const fe=(id,m)=>{$('#e_'+id).textContent=m;ok=false};
+  if(r&&!v('name'))fe('name','اكتب اسمك.');
+  if(!em)fe('email',r?'اكتب البريد الإلكتروني.':'اكتب البريد الإلكتروني أو اسم المستخدم.');
+  else if(r&&!/^\S+@\S+\.\S+$/.test(em))fe('email','اكتب بريد صحيح، زي name@example.com');
+  if(!pw)fe('pw','اكتب كلمة المرور.');
+  else if(r&&pw.length<6)fe('pw','6 حروف أو أرقام على الأقل.');
+  if(!ok)return;
+  const b=$('#authBtn');
+  b.disabled=true;
+  await wait(350);
+  const fail=m=>{b.disabled=false;$('#authErr').textContent=m;$('#authErr').hidden=false};
+  if(r){
+    const ex=users.find(u=>u.email===em);
+    if(ex&&ex.pw)return fail('فيه حساب بنفس البريد ده. سجّل دخولك بدل كده.');
+    if(ex){ex.pw=pw;T.user=ex}
+    else{const u={name:v('name'),email:em,pw,ci:{},sessions:[]};users.push(u);T.user=u}
+  }else{
+    const x=users.find(u=>u.email===em);
+    if(x&&!x.pw)return fail('بيانات الحساب ده محفوظة من غير كلمة مرور لأسباب أمان. أنشئ حساب بنفس البريد وهترجعلك بياناتك.');
+    const u=users.find(u=>u.email===em&&u.pw===pw);
+    if(!u)return fail('البريد أو كلمة المرور مش صحيحين.');
+    T.user=u;
+  }
+  persist();
+  go('dashboard');
+}
+
+const CH=[
+  'كمل، أنت بتقرب من هدفك.',
+  'اشرب شوية مية.',
+  'هانت، فاضل شوية.',
+  'لو تعبت، خد استراحة صغيرة وارجع.',
+  'خطوة صغيرة دلوقتي أحسن من مفيش.',
+  'خد نفس عميق وارجع ركّز.'
+];
+let ci_=0;
+
+const sheet=h=>{
+  $('#ov').innerHTML='<div class="scrim" data-a="sclose"></div><div class="sheet" role="dialog" aria-modal="true">'+h+'</div>';
+  setTimeout(()=>$('#ov button')?.focus(),30);
+};
+let snT;
+const snack=m=>{
+  const e=$('#snack');
+  e.textContent=m;
+  e.classList.add('on');
+  clearTimeout(snT);
+  snT=setTimeout(()=>e.classList.remove('on'),2400);
+};
+const stash=()=>{
+  const v=i=>$('#'+i)?.value||'';
+  T.ld={t:v('lt'),l:v('ll'),g:v('lg'),n:v('ln')};
+};
+const bot=()=>{render();$('#app').scrollTop=1e6};
+const say=(x,md)=>{const r=!crisis(x)&&(md==='auto'||md==='plan')?nluRun(x):null;T.chat.push({r:'u',t:x},...(r||[{r:'n',...nvR(x,md)}]));persist()};
+
+const acts={
+  ...rcActs,
+  antab:d=>{
+    T.anTab=d.v;
+    const b=$('#anBody');
+    if(b){
+      b.innerHTML=anBody(T.anD);
+      document.querySelectorAll('[data-a=antab]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===d.v)));
+    }
+  },
+  anwho:d=>go('analysis',{anWho:d.v}),
+  onext:()=>go('onb',{step:(T.step||0)+1}),
+  gologin:()=>go('auth',{mode:'login'}),
+  startreg:()=>go('auth',{mode:'register'}),
+  go:d=>go(d.v),
+  logout:()=>{
+    clearInterval(timer);
+    T.user=null;
+    T.A=null;
+    T.PD=null;
+    T.SID=null;
+    T.step=0;
+    T.ob={areas:[],pr:[]};
+    T.anTab='trend';
+    T.anWho='me';
+    T.rcWho='me';
+    T.rcN={t:3,a:3,e:3};
+    T.rcHow=false;
+    T.ld={};
+    F={};
+    persist();
+    go('auth',{mode:'login'});
+  },
+  resetdemo:()=>sheet('<h2>إعادة ضبط بيانات العرض؟</h2><p class="mu">هترجع الحسابات والجلسات والخطط لحالتها الافتراضية الأصلية.</p><div class="act" style="justify-content:flex-end"><button type="button" class="btn" data-a="sclose">إلغاء</button><button type="button" class="btn d" data-a="resetdemo2">نعم، أعد الضبط</button></div>'),
+  resetdemo2:()=>{
+    clearInterval(timer);
+    try{localStorage.removeItem(STORAGE_KEY)}catch(e){}
+    users=createDefaultUsers();
+    seedDefaultUser(users[0]);
+    T.user=users[0];
+    T.A=null;
+    T.PD=null;
+    T.SID=null;
+    T.step=0;
+    T.ob={areas:[],pr:[]};
+    T.anTab='trend';
+    T.anWho='me';
+    T.rcWho='me';
+    T.rcN={t:3,a:3,e:3};
+    T.rcHow=false;
+    T.ld={};
+    F={};
+    persist();
+    go('dashboard');
+    snack('رجعت بيانات العرض لحالتها الأصلية');
+  },
+  mode:()=>go('auth',{mode:T.mode==='login'?'register':'login'}),
+  google:()=>{T.user=users[0];persist();go('dashboard')},
+  checkin:()=>{const c=today();F=c?{...c}:{sl:7,sh:4,ph:3,st:3};go('checkin')},
+  savci:()=>{
+    T.user.ci[dk(Date.now())]={sl:F.sl,sh:F.sh,ph:F.ph,st:F.st,score:est(F)};
+    if(F.st)ckT(1).st=+F.st;
+    persist();
+    go('dashboard');
+    snack('التقدير اتحدّث');
+  },
+  new:()=>{
+    const c=today();
+    F={goal:'',task:'حل مسائل',dur:45,st:c?c.st:(T.m.st||3),en:T.m.en||3,phone:'جنبي',caf:'لا',hun:'شبعان'};
+    go('setup');
+  },
+  begin:()=>{
+    F.goal=$('#goal').value.trim();
+    T.A={goal:F.goal,task:F.task,dur:F.dur,st:F.st,en:F.en,phone:F.phone,caf:F.caf,hun:F.hun,t0:Date.now(),speed:1};
+    go('focus');
+  },
+  pick:(d,t)=>{
+    const k=d.k,v=/^\d+$/.test(d.v)?+d.v:d.v,P=T.view==='post',O=P?T.PD:F;
+    O[k]=(k==='diff'&&O[k]===v)?null:v;
+    t.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(String(O[k])===b.dataset.v)));
+    nv(k,v);
+    if(P){const a=T.A;$('#saveBtn').disabled=!(T.PD.focus&&(!a.goal||T.PD.outcome))}
+  },
+  fast:()=>{
+    const a=T.A,el=elapsed();
+    a.speed=a.speed>1?1:60;
+    a.t0=Date.now()-el*1000/a.speed;
+    $('#fastTag').hidden=a.speed===1;
+  },
+  end:()=>finish(),
+  abandon:()=>sheet('<h2>توقف الجلسة؟</h2><p class="mu">اللي ذاكرته لحد دلوقتي هيتحسب كجلسة متوقفة.</p><div class="act" style="justify-content:flex-end"><button type="button" class="btn" data-a="sclose">كمّل تركيز</button><button type="button" class="btn d" data-a="abandon2">أيوه، وقّف</button></div>'),
+  abandon2:()=>{$('#ov').innerHTML='';finish(1)},
+  sclose:()=>{$('#ov').innerHTML=''},
+  save,
+  open:d=>go('summary',{SID:d.id}),
+  cheer:(d,t)=>{
+    const b=t?.querySelector('.bub');
+    if(!b||!b.isConnected)return;
+    const expectedView=T.view;
+    b.style.opacity=0;
+    setTimeout(()=>{
+      if(T.view!==expectedView||!b.isConnected)return;
+      b.textContent=CH[ci_++%CH.length];
+      b.style.opacity=1;
+    },150);
+  },
+  nvsend:()=>{
+    const v=($('#nvi')?.value||'').trim();
+    if(!v)return;
+    $('#nvi').value='';
+    say(v,T.md);
+    bot();
+    $('#nvi')?.focus({preventScroll:true});
+  },
+  nvs:d=>{say(d.v,T.md);bot();$('#nvi')?.focus({preventScroll:true})},
+  nvm:d=>{
+    const u=[...T.chat].reverse().find(c=>c.r==='u');
+    T.chat.push({r:'n',...nvR(u?u.t:'',d.v)});
+    persist();
+    bot();
+  },
+  nvmode:d=>{T.md=d.v;persist();render()},
+  nvreset:()=>{T.chat=[];persist();render()},
+  sdtog:()=>{T.sd=T.sd?0:1;persist();render()},
+  obarea:d=>{
+    const O=T.ob,i=O.areas.indexOf(d.v);
+    i<0?O.areas.push(d.v):(O.areas.splice(i,1),O.pr=O.pr.filter(k=>k!==d.v));
+    render();
+  },
+  obprio:d=>{
+    const O=T.ob,i=O.pr.indexOf(d.v);
+    if(i>=0)O.pr.splice(i,1);
+    else if(O.pr.length<2)O.pr.push(d.v);
+    else flash('لحد أولويتين بس');
+    render();
+  },
+  gr:d=>{
+    const val=+d.v;
+    ckT(1)[d.k]=val;
+    if(d.k==='st'){
+      F.st=val;
+      const ci=today();
+      if(ci){ci.st=val;ci.score=est(ci)}
+    }
+    if(d.k==='en')F.en=val;
+    persist();
+    render();
+  },
+  area:d=>{
+    const i=T.areas.indexOf(d.v);
+    i<0?T.areas.push(d.v):(T.areas.splice(i,1),T.pr=T.pr.filter(k=>k!==d.v));
+    persist();
+    render();
+  },
+  prio:d=>{
+    const i=T.pr.indexOf(d.v);
+    if(i>=0)T.pr.splice(i,1);
+    else if(T.pr.length>=2){flash('لحد أولويتين بس، عشان منزحمش');return}
+    else T.pr.push(d.v);
+    persist();
+    render();
+  },
+  did:d=>{
+    (T.done[d.v]=T.done[d.v]||[]).push(Date.now());
+    persist();
+    flash('اتسجلت. ومفيش حد بيحاسبك');
+    render();
+  },
+  lfa:d=>{T.la=d.v;go('library')},
+  lfs:d=>{T.lf=d.v;render()},
+  ltg:d=>{T.tg=T.tg===d.v?'':d.v;render()},
+  rf:d=>{
+    const [a,b]=d.v.split('|');
+    T.rf[a]=b;
+    persist();
+    flash(b==='u'?'شكرًا، هاخدها في الحسبان':'تمام، مش هرشّحها تاني');
+    render();
+  },
+  runrec:d=>{delete T.rf[d.v];persist();flash('رجعتها للترشيحات');render()},
+  addres:d=>{
+    const r=RECS.find(x=>x[0]===d.v);
+    if(!r)return;
+    if(!T.lib.some(item=>item.t===r[3])){
+      T.lib.unshift({t:r[3],y:r[2],a:r[1],g:'',n:r[6],l:'',s:0});
+    }
+    T.rf[r[0]]='s';
+    persist();
+    flash('اتحفظ في المكتبة. مفيش مهمة اتضافت');
+    render();
+  },
+  addtopic:d=>{
+    const t=TOP[+d.v];
+    if(!t)return;
+    if(!T.lib.some(item=>item.t===t[2])){
+      T.lib.unshift({t:t[2],y:t[3],a:'learn',g:'',n:'',l:'',s:0});
+    }
+    persist();
+    flash('اتحفظ في المكتبة. مفيش مهمة اتضافت');
+    render();
+  },
+  savrf:()=>{
+    const t=($('#rfl')?.value||'').trim();
+    if(!t){flash('اكتب حاجة الأول');return}
+    T.nt.unshift({d:dk(Date.now()),t});
+    $('#rfl').value='';
+    persist();
+    flash('اتحفظت عندك بس');
+    render();
+  },
+  delrf:d=>{T.nt.splice(+d.v,1);persist();render()},
+  addplan:d=>{
+    if(T.plan.some(p=>p.a===d.v&&!p.done)){
+      flash('موجودة بالفعل في خطة النهارده');
+      return;
+    }
+    T.plan.push({t:ARD[d.v],m:PM[d.v],a:d.v,done:0});
+    persist();
+    flash('اتضافت لخطتك بموافقتك');
+    render();
+  },
+  pdone:d=>{const p=T.plan[+d.v];if(p){p.done=p.done?0:1;persist();render()}},
+  rmplan:d=>{T.plan.splice(+d.v,1);persist();render()},
+  av:d=>{T.av=+d.v;persist();render()},
+  lighten:()=>{T.plan=T.plan.filter(p=>p.done||T.pr.includes(p.a));persist();flash('الخطة اتخففت');render()},
+  keep:()=>{T.kp=1;persist();render()},
+  addcustom:()=>{
+    const v=i=>($('#'+i)?.value||'').trim(),t=v('pt');
+    if(!t){flash('اكتب اسم النشاط');return}
+    const rawM=Number(v('pm'));
+    const mins=rawM?Math.max(5,Math.min(240,Math.round(rawM))):15;
+    T.plan.push({t,m:mins,a:'',due:v('pdd'),done:0});
+    ['pt','pm','pdd'].forEach(i=>{const el=$('#'+i);if(el)el.value=''});
+    persist();
+    render();
+  },
+  adddl:()=>{
+    const t=($('#dt')?.value||'').trim(),dd=$('#dd')?.value||'';
+    if(!t||!dd){flash('اكتب العنوان والتاريخ');return}
+    T.dl.push({t,d:dd});
+    ['dt','dd'].forEach(i=>{const el=$('#'+i);if(el)el.value=''});
+    persist();
+    render();
+  },
+  rmdl:d=>{T.dl.splice(+d.v,1);persist();render()},
+  lty:d=>{stash();T.lty=d.v;render()},
+  lar:d=>{stash();T.lar=T.lar===d.v?'':d.v;render()},
+  lst:d=>{const r=T.lib[+d.v];if(r){r.s=(r.s+1)%3;persist();render()}},
+  ldel:d=>{T.lib.splice(+d.v,1);persist();render()},
+  addlib:()=>{
+    const v=i=>($('#'+i)?.value||'').trim(),t=v('lt');
+    if(!t){flash('اكتب عنوان الأول');return}
+    let link=v('ll');
+    if(link&&!/^https?:\/\//i.test(link))link='https://'+link;
+    T.lib.unshift({t,y:T.lty,a:T.lar,g:v('lg'),n:v('ln'),l:link,s:0});
+    T.ld={};
+    ['lt','ll','lg','ln'].forEach(i=>{const el=$('#'+i);if(el)el.value=''});
+    persist();
+    flash('اتحفظ. مفيش مهمة اتضافت');
+    render();
+  }
+};
+
+/* Event Listeners */
+const clk=e=>{
+  const t=e.target.closest('[data-a]');
+  if(t&&!t.disabled&&acts[t.dataset.a])acts[t.dataset.a](t.dataset,t);
+};
+$('#app').addEventListener('click',clk);
+$('#ov').addEventListener('click',clk);
+$('#app').addEventListener('input',e=>{
+  const k=e.target.dataset.s;
+  if(k){F[k]=+e.target.value;$('#o_'+k).textContent=F[k]+' ساعات';nv(k,F[k])}
+});
+$('#app').addEventListener('keydown',e=>{
+  if(e.target.id==='nvi'&&e.key==='Enter'){e.preventDefault();acts.nvsend()}
+  const t=e.target.closest('[data-a=cheer]');
+  if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();acts.cheer({},t)}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('#ov').innerHTML)acts.sclose();
+});
+$('#app').addEventListener('focusin',e=>{
+  const t=e.target,k=t.dataset&&t.dataset.s||(t.id==='goal'?'goal':null);
+  if(k)nv(k,t.value);
+});
+$('#app').addEventListener('submit',e=>{e.preventDefault();submitAuth()});
+
+/* ===== Nevo NLU (rule-based, Egyptian Arabic): free text -> intent + entities -> a PROPOSED action that needs the user's approval.
+   Normalisation + patterns + a small lexicon. It is NOT a trained NLP/AI model, and nothing is applied before "نفّذ". ===== */
+const nD=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),nn=s=>nz(nD(s)).toLowerCase(),
+  pad2=n=>String(n).padStart(2,'0'),isoD=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()),
+  dayN=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d},
+  fmtD=i=>i?parseLocalDate(i).toLocaleDateString(LC,{weekday:'long',day:'numeric',month:'long'}):'من غير ميعاد',
+  fmtT=t=>{if(!t)return'';const [h,m]=t.split(':').map(Number);return(h%12||12)+':'+pad2(m)+(h>=12?' م':' ص')},
+  t2m=t=>{const [h,m]=t.split(':').map(Number);return h*60+m},m2t=m=>pad2(Math.floor(m/60)%24)+':'+pad2(m%60);
+const NL_WD={'الاحد':0,'احد':0,'الاثنين':1,'الاتنين':1,'اثنين':1,'اتنين':1,'الثلاثاء':2,'التلات':2,'الثلاثا':2,'ثلاثاء':2,'تلات':2,'الاربعاء':3,'الاربع':3,'اربعاء':3,'اربع':3,'الخميس':4,'خميس':4,'الجمعه':5,'جمعه':5,'السبت':6,'سبت':6},
+ NL_MO={يناير:1,فبراير:2,مارس:3,ابريل:4,مايو:5,يونيو:6,يوليو:7,اغسطس:8,سبتمبر:9,اكتوبر:10,نوفمبر:11,ديسمبر:12},
+ NL_AM='صباحا|الصبح|صبح|ص|الفجر',NL_PM='الضهر|ضهر|العصر|عصر|مساء|المسا|مسا|بليل|بالليل|الليل|م',
+ NL_VERB={ذاكر:'مذاكرة',اذاكر:'مذاكرة',راجع:'مراجعة',احل:'حل',اقرا:'قراءة',اتمرن:'تمرين',امشي:'مشي',اكتب:'كتابة',انجز:'إنجاز',اتعلم:'تعلّم'},
+ NL_STOP=new Set(('عايز عاوز عايزه عاوزه نفسي ضيف اضيف اضف ضيفلي سجل سجلي حط حطلي خلي خليني ذكرني محتاج لازم ناوي ممكن لو سمحت فضلك يا نيفو نيفا انا اخر الويك اند عطله ' +
+  'يوم النهارده انهارده اليوم الليله بكره بكرا بعد غدا الاسبوع الجاي الجايه القادم القادمه الجاى دلوقتي الساعه ساعه ساعتين ساعات نص نصف ونص ونصف دقيقه دقايق دقيقة من الي الى ل لحد لغايه في فى علي على ع و ' +
+  'اجل انقل حرك غير بدل شيل احذف امسح الغي الغ بلاش خفف نظم رتب ارتب مهم ضروري عاجل جدا اولويه اولويتي اهم ميعاد موعد وقت المهمه مهمه نشاط الخطه خطتي جدولي الجدول ده دي دا كمان ' +
+  'صباحا الصبح صبح الفجر الضهر ضهر العصر عصر مساء المسا مسا بليل بالليل الليل م ص هـ').split(' ').filter(Boolean)),
+ NL_AREA=[['fit',/لياق|جيم|رياض|حركه|مشي|امشي|تمرين|اتمرن|صحه جسد|صحه والحركه/],['well',/نفسي|هدوء|نوم|راحه|توتر|تنفس|استرخاء|فضفضه|صحه/],['mind',/وعي|تامل|تفكير|ذهن|عقليه|دفتر/],['hab',/عاده|عادات|انضباط|روتين/],['rel',/علاق|اهلي|اهل|صاحب|اصدقاء|اتصل|اكلم/],['spi',/روحان|اذكار|صلاه|قران|ورد/],['learn',/ذاكر|مذاكر|راجع|مراجع|احل|حل |احصاء|امتحان|محاضر|كورس|تعلم|دراس|اقرا|قراءه|واجب|تسليم|مشروع|فيزياء|كيمياء|رياضه ?\d|برمجه/]];
+const nlArea=n=>{const r=NL_AREA.find(([k,re])=>re.test(n)&&!(k==='fit'&&/نفسي/.test(n)));return r?r[0]:''};
+/* ---- entities ---- */
+function nlDate(n){
+ if(/بعد\s*(بكره|بكرا|غد)/.test(n))return{i:isoD(dayN(2))};
+ if(/(^|\s)(بكره|بكرا|غدا)(\s|$)/.test(n))return{i:isoD(dayN(1))};
+ if(/النهارده|انهارده|اليوم|الليله/.test(n))return{i:isoD(dayN(0))};
+ const m1=n.match(/(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?/);if(m1){const y=m1[3]?(+m1[3]<100?2000+ +m1[3]:+m1[3]):new Date().getFullYear(),d=new Date(y,+m1[2]-1,+m1[1]);if(d.getMonth()===+m1[2]-1)return{i:isoD(d),raw:m1[0]}}
+ const m2=n.match(new RegExp('(\\d{1,2})\\s*('+Object.keys(NL_MO).join('|')+')'));if(m2){let d=new Date(new Date().getFullYear(),NL_MO[m2[2]]-1,+m2[1]);if(d<dayN(0))d.setFullYear(d.getFullYear()+1);return{i:isoD(d),raw:m2[0]}}
+ if(/اخر الاسبوع|الويك اند|عطله الاسبوع/.test(n))return{ask:'آخر الأسبوع'};
+ for(const w of n.split(/\s+/)){const k=NL_WD[w]!==undefined?w:NL_WD[w.replace(/^ال/,'')]!==undefined?w.replace(/^ال/,''):null;if(k!==null){let diff=(NL_WD[k]-new Date().getDay()+7)%7;if(diff===0&&/الجاي|الجايه|القادم/.test(n))diff=7;return{i:isoD(dayN(diff)),wd:k,diff}}}
+ return null}
+const nlH=(h,per,known)=>per==='am'?(h===12?0:h):per==='pm'?(h<12?h+12:h):h>=13?h:h===12?12:null;
+function nlTime(n,dr){
+ const per=p=>!p?null:new RegExp('^('+NL_AM+')$').test(p)?'am':new RegExp('^('+NL_PM+')$').test(p)?(/^(الضهر|ضهر)$/.test(p)?'noon':'pm'):null,
+  P='('+NL_AM+'|'+NL_PM+')?',R=new RegExp('(?:من\\s*)?(?:الساعه\\s*)?(\\d{1,2})(?::(\\d{2}))?\\s*'+P+'\\s*(?:الي|ل|لحد|لغايه|-)\\s*(?:الساعه\\s*)?(\\d{1,2})(?::(\\d{2}))?\\s*'+P+'(?=\\s|$)'),
+  S1=new RegExp('(?:الساعه|ساعه)\\s*(\\d{1,2})(?::(\\d{2}))?\\s*'+P+'(?=\\s|$)'),S2=new RegExp('(?:^|\\s)(\\d{1,2})(?::(\\d{2}))?\\s*('+NL_AM+'|'+NL_PM+')(?=\\s|$)'),S3=/(?:^|\s)(\d{1,2}):(\d{2})(?=\s|$)/;
+ let o={s:null,e:null,amb:null,as:[],raw:''},m=n.match(R);
+ const conv=(h,mi,pr)=>{pr=per(pr);if(pr==='noon')return h===12?12:h<7?h+12:h;return nlH(h,pr)};
+ if(m){const h1=+m[1],m1=+(m[2]||0),h2=+m[4],m2=+(m[5]||0),p1=per(m[3])||per(m[6]),p2=per(m[6])||per(m[3]);o.raw=m[0];
+  let a=nlH(h1,p1==='noon'?'pm':p1),assumed=false;if(a===null){if(h1>=1&&h1<=6){a=h1+12;assumed=true}else{o.amb={h1,m1,h2,m2};return o}}
+  let b=nlH(h2,p2==='noon'?'pm':p2);if(b===null||b*60+m2<=a*60+m1){const c=[h2,h2+12].filter(x=>x<24&&x*60+m2>a*60+m1);b=c.length?c[0]:h2}
+  o.s=pad2(a)+':'+pad2(m1);o.e=pad2(b)+':'+pad2(m2);if(assumed)o.as.push('افترضت إن الوقت بعد الظهر');return o}
+ m=n.match(S1)||n.match(S2)||n.match(S3);
+ if(m){const h=+m[1],mi=+(m[2]||0),pr=m[3]&&/^\d/.test(m[3])?null:m[3];o.raw=m[0];let a=conv(h,mi,pr),assumed=false;if(a===null){if(h<=6){a=h+12;assumed=true}else{o.amb={h1:h,m1:mi};return o}}
+  o.s=pad2(a)+':'+pad2(mi);if(assumed)o.as.push('افترضت إن الوقت بعد الظهر')}
+ return o}
+function nlDur(n){let m;if(/ساعتين/.test(n))return 120;if(/ساعه ون(ص|صف)/.test(n))return 90;if(/ن(ص|صف)\s*ساعه/.test(n))return 30;
+ if(m=n.match(/(\d+(?:\.\d+)?)\s*(ساعات|ساعه|ساعة)(?!\s*\d)/))return Math.round(+m[1]*60);if(m=n.match(/(\d+)\s*(دقايق|دقيقه|دقيقة|د)(?=\s|$)/))return +m[1];
+ if(/(^|\s)ساعه(\s|$)/.test(n))return 60;return null}
+const nlOpen=()=>T.plan.map((p,i)=>({p,i})).filter(x=>!x.p.done),pid=p=>p.id||(p.id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+function nlTitle(text){const out=[];text.split(/\s+/).forEach(tok=>{const t=nn(tok.replace(/[.,!?؟،"'«»]/g,''));if(!t||NL_STOP.has(t)||/^\d+([:.\/-]\d+)*$/.test(t)||/^(ل|من)?\d+/.test(t)||NL_WD[t]!==undefined||NL_WD[t.replace(/^ال/,'')]!==undefined||NL_MO[t])return;
+  const v=NL_VERB[t]||NL_VERB[t.replace(/^[هب]/,'')];out.push(v||tok.replace(/[.,!?؟،"]/g,''))});return[...new Set(out)].join(' ').trim()}
+function nlTarget(rest){const q=rest.split(/\s+/).map(nn).map(x=>x.replace(/^ال/,'')).filter(x=>x.length>2&&!NL_STOP.has(x));
+ const sc=nlOpen().map(x=>({x,s:nn(x.p.t).split(/\s+/).map(w=>w.replace(/^ال/,'')).filter(w=>w.length>2).filter(w=>q.some(k=>w.includes(k)||k.includes(w))).length})).filter(r=>r.s>0).sort((a,b)=>b.s-a.s);
+ if(!sc.length)return{none:1};const top=sc.filter(r=>r.s===sc[0].s);return top.length===1?{id:pid(top[0].x.p)}:{many:top.map(r=>pid(r.x.p))}}
+/* ---- intent ---- */
+function nlParse(text){
+ const n=nn(text).replace(/(^|\s)ل(بكره|بكرا|بعد بكره|النهارده|انهارده)/g,'$1$2'),d=nlDate(n),n2=d&&d.raw?n.replace(d.raw,' '):n,tm=nlTime(n2),du=nlDur(n2),hasWhen=!!(d&&(d.i||d.ask)||tm.s||tm.amb),
+  hi=/مهم|ضروري|عاجل|اولويه|اهم/.test(n)&&!/مش مهم/.test(n);
+ const has=re=>re.test(n),V_ADD=/(^|\s)(ه?ذاكر|ه?اذاكر|مذاكره|ه?راجع|ه?احل|ه?اقرا|ه?اتمرن|ه?امشي|ه?اكتب|انجز|اخلص|ه?اتعلم|اروح|ه?اتصل|ضيف|اضيف|اضف|سجل|حط|ذكرني)/,explicit=/(ضيف|اضيف|اضف|سجل|حط|ذكرني)/;
+ let it=null;
+ if(has(/(^|\s)(شيل|احذف|امسح|الغي|الغ|بلاش)(\s|$)/))it='del';
+ else if(has(/(^|\s)(اجل|انقل|حرك|بدل|قدم|عدل|غير)(\s|$)/)&&(hasWhen||has(/ميعاد|موعد|وقت|يوم/)))it='move';
+ else if(has(/خفف|(كتير|زحمه).*(خطه|جدول|يومي)|(خطه|جدول|يومي).*(كتير|زحمه)/))it='light';
+ else if(has(/(نظم|رتب|ارتب|نسق)\s*(لي|ليا)?\s*(جدول|يومي|يوم|خطه|اسبوع|مهام)/))it='org';
+ else if(has(/اولويه|اولويتي|اهم حاجه|خلي.*مهم|مهم جدا/)&&(nlArea(n)||nlOpen().length))it=nlArea(n)&&has(/اولويه|اولويتي/)?'parea':'prio';
+ else if(has(/(ايه|اي)\s*(خطتي|جدولي|اللي عندي)|عندي ايه|جدولي ايه|خطتي ايه|ايه المطلوب/))it='qry';
+ else if(V_ADD.test(n)||(hasWhen&&nlTitle(text).length>1))it='add';
+ if(!it)return null;
+ if(it==='add'&&!explicit.test(n)&&(NEG.test(text)||/مش\s*(عارف|عايز|طايق)|مقدرش|معرفش|بطلت|زهقت|تعبت/.test(n)))return null;
+ if(it==='add'&&!hasWhen&&!explicit.test(n)&&(/كتاب|كورس|اتعلم|اداه|مصدر|ازاي|نصيحه|اعمل ايه/.test(n)||TOP.some(t=>t[0].test(text))))return null;
+ return{it,n,d,tm,du,hi,text}}
+/* ---- proposal ---- */
+function nlProposal(P){const f={},as=[...(P.tm.as||[])],{it}=P;
+ if(it==='qry')return{type:'qry'};
+ if(it==='light'||it==='org')return{type:it,st:'pending',f:{},as};
+ if(it==='add'){f.title=nlTitle(P.text);f.date=P.d&&P.d.i?P.d.i:'';f.amb=!!(P.d&&P.d.ask);f.s=P.tm.s||'';f.e=P.tm.e||'';f.amb2=P.tm.amb||null;const a2=P.tm.amb;f.dur=P.du||(f.s&&f.e?t2m(f.e)-t2m(f.s):a2&&a2.h2?(((a2.h2-a2.h1)%12+12)%12||12)*60:f.s||a2?60:30);if(!P.du&&!(f.s&&f.e)&&!(a2&&a2.h2))as.push(f.s||a2?'افترضت إن المدة ساعة':'افترضت إن المدة 30 دقيقة');
+  if(f.s&&!f.e&&f.dur)f.e=m2t(t2m(f.s)+f.dur);f.hi=P.hi;f.area=nlArea(P.n);f.nodate=false;if(P.d&&P.d.wd&&P.d.diff===0){const nw=new Date();if(f.s&&t2m(f.s)<=nw.getHours()*60+nw.getMinutes()){f.date=isoD(dayN(7));as.push('الميعاد ده عدّى النهارده فاخترت الأسبوع الجاي')}else as.push('الميعاد طلع النهارده')}return{type:'add',st:'pending',f,as}}
+ const rest=P.text;
+ if(it==='parea'){f.area=nlArea(P.n);return{type:it,st:'pending',f,as}}
+ const tg=nlTarget(rest);f.tgt=tg.id||'';f.many=tg.many||null;
+ if(it==='move'){f.date=P.d&&P.d.i?P.d.i:'';f.s=P.tm.s||'';f.e=P.tm.e||(P.tm.s&&P.du?m2t(t2m(P.tm.s)+P.du):'');f.amb2=P.tm.amb||null}
+ if(it==='prio')f.hi=true;
+ return{type:it,st:'pending',f,as}}
+const nlTg=f=>T.plan.find(p=>p.id===f.tgt),nlDay=(date)=>T.plan.filter(p=>!p.done&&((p.dt||isoD(dayN(0)))===date));
+function nlNeeds(pr){const f=pr.f,N=[];
+ if(pr.type==='add'){if(!f.title)N.push('title');if(f.amb2)N.push('ampm');if(f.amb)N.push('date');else if(!f.date&&!f.nodate)N.push('date')}
+ if(pr.type==='move'){if(!f.tgt)N.push('tgt');if(f.amb2)N.push('ampm');if(!f.date&&!f.s&&!f.amb2)N.push('date')}
+ if(pr.type==='del'||pr.type==='prio'){if(!f.tgt)N.push('tgt')}
+ if(pr.type==='parea'){if(!f.area)N.push('area');else if(!T.pr.includes(f.area)&&T.pr.length>=2&&!f.repl)N.push('repl')}
+ return N}
+function nlWarn(pr){const f=pr.f,W=[];if(!['add','move'].includes(pr.type)||!(f.date||f.s))return W;const d=f.date||(nlTg(f)&&nlTg(f).dt)||isoD(dayN(0)),me=nlTg(f);
+ if(f.date&&f.date<isoD(dayN(0)))W.push('التاريخ ده عدّى.');
+ if(f.s&&f.e){nlDay(d).filter(p=>p!==me&&p.tm&&p.te&&t2m(p.tm)<t2m(f.e)&&t2m(f.s)<t2m(p.te)).forEach(p=>W.push(`بيتعارض مع «${esc(p.t)}» (${fmtT(p.tm)}–${fmtT(p.te)}).`))}
+ const tot=nlDay(d).filter(p=>p!==me).reduce((a,p)=>a+p.m,0)+(f.dur||(me?me.m:0));if(tot>240)W.push(`اليوم ده هيبقى حوالي ${Math.round(tot/60*10)/10} ساعات. زحمة شوية.`);return W}
+/* ---- card ---- */
+const NL_T={add:'إضافة نشاط للمخطط',move:'تعديل ميعاد نشاط',del:'حذف نشاط من الخطة',prio:'تعليم نشاط كمهم',parea:'تحديث أولوياتك',light:'تخفيف خطة النهارده',org:'ترتيب خطة النهارده'};
+function nlQ(pr,i,k){const b=(kk,v,l)=>`<button type="button" class="btn" data-a="nluset" data-i="${i}" data-k="${kk}" data-v="${v}">${l}</button>`,f=pr.f;
+ if(k==='title')return`<p class="hs" style="margin:8px 0 4px"><b>ناقصني:</b> إيه النشاط؟ اكتبه في الخانة اللي فوق.</p>`;
+ if(k==='date')return`<p class="hs" style="margin:8px 0 4px"><b>ناقصني الميعاد.</b> ${f.amb?'آخر الأسبوع مش واضح، أنهي يوم بالظبط؟':'تحب أنهي يوم؟'}</p><div class="act" style="margin:0">${[[0,'النهارده'],[1,'بكره']].map(([n,l])=>b('date',isoD(dayN(n)),l)).join('')}${pr.type==='add'?b('nodate','1','من غير ميعاد'):''}</div><p class="hs" style="margin:6px 0 0">أو اختار تاريخ من الخانة اللي فوق.</p>`;
+ if(k==='ampm')return`<p class="hs" style="margin:8px 0 4px"><b>الساعة ${f.amb2.h1}${f.amb2.h2?' لـ '+f.amb2.h2:''} صباحًا ولا مساءً؟</b></p><div class="act" style="margin:0">${b('ampm','am','صباحًا')}${b('ampm','pm','مساءً')}</div>`;
+ if(k==='tgt'){const L=f.many?f.many.map(id=>T.plan.find(p=>p.id===id)).filter(Boolean):nlOpen().slice(0,6).map(x=>x.p);return`<p class="hs" style="margin:8px 0 4px"><b>${f.many?'لقيت أكتر من نشاط شبه بعض. تقصد أنهي؟':'مفهمتش تقصد أنهي نشاط. اختار:'}</b></p>${L.length?`<div class="act" style="margin:0">${L.map(p=>b('tgt',pid(p),esc(p.t))).join('')}</div>`:'<p class="mu">مفيش أنشطة مفتوحة في الخطة.</p>'}`}
+ if(k==='area')return`<p class="hs" style="margin:8px 0 4px"><b>أنهي مجال تقصد؟</b></p><div class="act" style="margin:0">${Object.entries(AR).map(([a,l])=>b('area',a,l)).join('')}</div>`;
+ if(k==='repl')return`<p class="hs" style="margin:8px 0 4px"><b>الأولويات لحد 2 بس. أشيل أنهي واحدة؟</b></p><div class="act" style="margin:0">${T.pr.map(a=>b('repl',a,AR[a])).join('')}</div>`;return''}
+function nlCard(pr,i){const f=pr.f,N=pr.st==='pending'?nlNeeds(pr):[],W=pr.st==='pending'?nlWarn(pr):[],tg=nlTg(f),row=(l,v)=>`<div class="rc-row" style="padding:6px 0"><span class="mu sm">${l}</span><b>${v}</b></div>`,pend=pr.st==='pending';
+ const ent=[];
+ if(pr.type==='add'||pr.type==='move'){
+  const ro=!pend;
+  const title=pr.type==='add'?(pend?`<div class="f" style="margin:6px 0"><input class="in" id="nl_t${i}" maxlength="80" aria-label="النشاط" value="${esc(f.title||'')}" placeholder="النشاط"></div>`:row('النشاط',esc(f.title))):row('النشاط',tg?esc(tg.t):'—');
+  const dv=f.date||'';
+  ent.push(title,pend?`<div class="f" style="margin:6px 0"><span class="lb">الميعاد</span><input class="in" type="date" id="nl_d${i}" aria-label="التاريخ" value="${dv}"></div><div class="f" style="margin:6px 0"><span class="lb">الوقت (اختياري)</span><div class="nltm"><input class="in" type="time" id="nl_s${i}" aria-label="من" value="${f.s||''}"><input class="in" type="time" id="nl_e${i}" aria-label="لحد" value="${f.e||''}"></div></div>${pr.type==='add'?`<div class="f" style="margin:6px 0"><span class="lb">المدة بالدقايق</span><input class="in" type="number" min="5" max="480" id="nl_m${i}" value="${f.dur||30}"></div><label class="sm"><input type="checkbox" id="nl_h${i}"${f.hi?' checked':''}> مهم</label>`:''}`:row('الميعاد',fmtD(f.date||(tg&&tg.dt)||''))+(f.s?row('الوقت',fmtT(f.s)+(f.e?' – '+fmtT(f.e):'')):''));
+  if(pr.type==='move'&&tg)ent.push(row('الميعاد الحالي',tg.dt?fmtD(tg.dt)+(tg.tm?' · '+fmtT(tg.tm):''):'من غير ميعاد'))}
+ else if(pr.type==='del'||pr.type==='prio')ent.push(row('النشاط',tg?esc(tg.t):'—'));
+ else if(pr.type==='parea')ent.push(row('المجال',f.area?AR[f.area]:'—'),row('أولوياتك دلوقتي',T.pr.length?T.pr.map(a=>AR[a]).join('، '):'مفيش'),f.repl?row('هيتشال',AR[f.repl]):'',f.area&&!T.areas.includes(f.area)?'<p class="hs" style="margin:4px 0">المجال ده مش مفعّل، فهيتفعّل معاه.</p>':'');
+ else if(pr.type==='light'){const L=nlLight();ent.push(L.length?`<p class="hs" style="margin:6px 0 4px">هأجّل لبكره (من غير ما أشيل حاجة):</p><ul style="margin:0;padding-inline-start:18px">${L.map(p=>`<li>${esc(p.t)}</li>`).join('')}</ul>`:'<p class="hs" style="margin:6px 0">مفيش حاجة ينفع تتأجل. الأولويات والمهم فاضلين.</p>')}
+ else if(pr.type==='org'){const L=nlOrder();ent.push(L.length?`<p class="hs" style="margin:6px 0 4px">الترتيب المقترح لخطة النهارده:</p><ol style="margin:0;padding-inline-start:20px">${L.map(p=>`<li>${esc(p.t)}${p.hi?' ⭐':''}</li>`).join('')}</ol><p class="hs" style="margin:4px 0 0">بترتّب حسب المهم وأولوياتك ثم الوقت.</p>`:'<p class="hs" style="margin:6px 0">خطة النهارده فاضية.</p>')}
+ const st=pr.st==='done'?'<span class="chip ok">اتنفّذ</span>':pr.st==='cancel'?'<span class="chip n">اتلغى</span>':'<span class="chip wn">مستني موافقتك</span>';
+ return`<section class="card" style="margin:8px 0 12px;border-style:dashed"><div class="ins" style="margin:0 0 6px"><h2 style="margin:0;font-size:17px">${NL_T[pr.type]}</h2>${st}<span class="chip x">NLU بقواعد</span></div>
+${ent.join('')}${pr.as.length?`<p class="hs" style="margin:6px 0 0"><b>افتراضات:</b> ${pr.as.join('، ')}. عدّلها لو غلط.</p>`:''}${W.length?`<div class="an-ins wait" style="margin-top:8px">${ic(IC.info)}<p>${W.join('<br>')}</p></div>`:''}${N.length?N.map(k=>nlQ(pr,i,k)).join(''):''}
+${pend?`<p class="hs" style="margin:8px 0 0">مفيش حاجة هتتغير لحد ما تأكد.</p><div class="act" style="margin:8px 0 0"><button type="button" class="btn p" data-a="nluok" data-i="${i}"${N.length?' disabled':''}>نفّذ</button><button type="button" class="btn t" data-a="nluno" data-i="${i}">إلغاء</button></div>`:''}</section>`}
+/* ---- helpers for light / organise ---- */
+const nlToday=()=>T.plan.filter(p=>!p.done&&(!p.dt||p.dt<=isoD(dayN(0))));
+const nlLight=()=>nlToday().filter(p=>!p.hi&&!T.pr.includes(p.a));
+const nlOrder=()=>[...nlToday()].sort((a,b)=>(b.hi?1:0)-(a.hi?1:0)||(T.pr.includes(b.a)?1:0)-(T.pr.includes(a.a)?1:0)||(a.tm||'99').localeCompare(b.tm||'99'));
+/* ---- run + actions ---- */
+function nluRun(x){const P=nlParse(x);if(!P)return null;const pr=nlProposal(P);
+ if(pr.type==='qry'){const td=isoD(dayN(0)),tm=isoD(dayN(1)),L=(d)=>T.plan.filter(p=>!p.done&&((p.dt||td)===d)).sort((a,b)=>(a.tm||'99').localeCompare(b.tm||'99')).map(p=>'• '+esc(p.t)+(p.tm?' ('+fmtT(p.tm)+')':'')).join('<br>');
+  const a=L(td),b=L(tm);return[{r:'n',t:`خطة النهارده:<br>${a||'فاضية.'}<br><br>بكره:<br>${b||'فاضي.'}`}]}
+ if(/^(move|del|prio)$/.test(pr.type)&&!nlOpen().length)return[{r:'n',t:'خطتك فاضية دلوقتي، مفيش نشاط أعدّله أو أشيله. تحب نضيف حاجة؟'}];
+ const need=nlNeeds(pr),intro={add:'فهمت إنك عايز تضيف نشاط للمخطط. ده اللي استخرجته من كلامك، راجعه قبل ما أنفّذ.',move:'فهمت إنك عايز تعدّل ميعاد نشاط.',del:'فهمت إنك عايز تشيل نشاط من الخطة.',prio:'فهمت إنك عايز تعلّم نشاط كمهم.',parea:'فهمت إنك عايز تغيّر أولوياتك.',light:'فهمت إن اليوم تقيل عليك. ده اقتراح للتخفيف.',org:'ده ترتيب مقترح لخطة النهارده.'}[pr.type];
+ return[{r:'n',t:intro+(need.length?' فيه تفاصيل ناقصة، حدّدها في الكارت.':''),pr}]}
+function nlSync(i){const m=T.chat[i];if(!m||!m.pr||m.pr.st!=='pending')return;const f=m.pr.f,g=id=>document.getElementById(id+i);
+ if(g('nl_t'))f.title=g('nl_t').value.trim();if(g('nl_d')){f.date=g('nl_d').value;if(f.date)f.amb=false}if(g('nl_s')&&!f.amb2){f.s=g('nl_s').value;f.e=g('nl_e').value;if(f.s&&!f.e&&m.pr.type==='add')f.e=m2t(t2m(f.s)+(+g('nl_m')?.value||f.dur||60))}
+ if(g('nl_m'))f.dur=Math.max(5,Math.min(480,+g('nl_m').value||f.dur||30));if(g('nl_h'))f.hi=g('nl_h').checked;
+ if(f.s&&f.e&&m.pr.type==='add')f.dur=Math.max(5,t2m(f.e)-t2m(f.s))}
+const nlRes=(pr,t)=>{T.chat.push({r:'n',t});persist()};
+Object.assign(acts,{
+ nluset:d=>{const i=+d.i,m=T.chat[i];if(!m||!m.pr)return;nlSync(i);const f=m.pr.f,k=d.k,v=d.v;
+  if(k==='date'){f.date=v;f.amb=false}else if(k==='nodate'){f.nodate=true;f.date=''}
+  else if(k==='ampm'){const a=f.amb2,cv=h=>v==='am'?(h===12?0:h):(h<12?h+12:h),s=cv(a.h1)*60+a.m1;let e=null;if(a.h2){const c=[cv(a.h2),cv(a.h2)+12,a.h2].find(h=>h<24&&h*60+a.m2>s);e=(c===undefined?cv(a.h2):c)*60+a.m2}f.s=m2t(s);f.e=e!==null?m2t(e):m.pr.type==='add'?m2t(s+(f.dur||60)):'';f.amb2=null;if(f.e&&m.pr.type==='add')f.dur=t2m(f.e)-s}
+  else if(k==='tgt'){f.tgt=v;f.many=null}else if(k==='area')f.area=v;else if(k==='repl')f.repl=v;
+  persist();bot()},
+ nluno:d=>{const m=T.chat[+d.i];if(m&&m.pr){m.pr.st='cancel';nlRes(m.pr,'تمام، ألغيت ومفيش حاجة اتغيرت.');bot()}},
+ nluok:d=>{const i=+d.i,m=T.chat[i];if(!m||!m.pr||m.pr.st!=='pending')return;nlSync(i);const pr=m.pr,f=pr.f,N=nlNeeds(pr);if(N.length){flash('لسه فيه تفاصيل ناقصة');bot();return}
+  const tg=nlTg(f);let msg='';
+  if(pr.type==='add'||pr.type==='move'){
+   if(f.date&&f.date<isoD(dayN(0))){flash('التاريخ ده عدّى. اختار تاريخ تاني');bot();return}
+   if(f.s&&f.e&&t2m(f.e)<=t2m(f.s)){flash('وقت النهاية لازم يكون بعد البداية');bot();return}}
+  if(pr.type==='add'){if(!f.title){flash('اكتب اسم النشاط');return}T.plan.push({id:'p'+Date.now().toString(36),t:f.title,m:f.dur||30,a:f.area||'',done:0,dt:f.date||'',tm:f.s||'',te:f.e||'',hi:!!f.hi});msg=`اتضافت «${esc(f.title)}»${f.date?' يوم '+fmtD(f.date):''}${f.s?' الساعة '+fmtT(f.s):''}.`}
+  else if(pr.type==='move'&&tg){if(f.date)tg.dt=f.date;if(f.s){tg.tm=f.s;tg.te=f.e||m2t(t2m(f.s)+tg.m)}msg=`اتعدّل ميعاد «${esc(tg.t)}»: ${tg.dt?fmtD(tg.dt):''}${tg.tm?' '+fmtT(tg.tm):''}.`}
+  else if(pr.type==='del'&&tg){T.plan=T.plan.filter(p=>p!==tg);msg=`اتشالت «${esc(tg.t)}» من الخطة.`}
+  else if(pr.type==='prio'&&tg){tg.hi=true;msg=`علّمت «${esc(tg.t)}» كمهمة.`}
+  else if(pr.type==='parea'){if(f.repl)T.pr=T.pr.filter(a=>a!==f.repl);if(!T.areas.includes(f.area))T.areas.push(f.area);if(!T.pr.includes(f.area))T.pr.push(f.area);msg=`«${AR[f.area]}» بقت من أولوياتك.`}
+  else if(pr.type==='light'){const L=nlLight();L.forEach(p=>p.dt=isoD(dayN(1)));msg=L.length?`أجّلت ${L.length} لبكره.`:'مفيش حاجة اتأجلت.'}
+  else if(pr.type==='org'){const O=nlOrder(),rest=T.plan.filter(p=>!O.includes(p));T.plan=[...O,...rest];msg='اتعمل الترتيب.'}
+  pr.st='done';nlRes(pr,msg+' تقدر تشوفه في المخطط.');flash('اتنفّذ بموافقتك');bot()}});
+
+loadPersisted();
+render();
+</script>
+</body>
+</html>
