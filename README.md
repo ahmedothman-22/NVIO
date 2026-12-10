@@ -29,7 +29,7 @@ Many students are ambitious but face too many choices and little clarity about w
 
 > 🎬 **Watch the NVIO App Experience:**
 
-https://github.com/user-attachments/assets/93c1ac64-00f0-444a-9965-46da64d08de2
+https://github.com/user-attachments/assets/7ec2cd8a-571c-4efd-b7f8-a481e3bd37ce
 
 ## Core Framework
 
