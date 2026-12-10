@@ -56,7 +56,7 @@ NVIO connects personal growth into one continuous loop governed by **Consent-Fir
 | **NVIO Assistant AI** | Abstracted LLM Service (Custom / Self-Hosted LLM R&D) | Planned (Phase 3) |
 
 <p align="center">
-  <img width="100%" alt="nvio divider" src="./assets/nvio_divider.svg" />  
+  <img width="100%" alt="nvio divider" src="./assets/nvio_divider.png" />  
 </p>
 
 ## Repository Structure
