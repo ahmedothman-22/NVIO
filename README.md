@@ -32,12 +32,6 @@ Many students are ambitious but face too many choices and little clarity about w
 https://github.com/user-attachments/assets/7ec2cd8a-571c-4efd-b7f8-a481e3bd37ce
 
 <p align="center">
-  <a href="https://drive.google.com/file/d/1KfCHlrskRFUilV1UKqjlRWsCjuBs-Mpt/view?usp=drive_link" target="_blank">
-    <img src="https://img.shields.io/badge/NVIO-Final%20Video-4285F4?style=for-the-badge&logo=googledrive&logoColor=white" alt="NVIO - Final Video" />
-  </a>
-</p>
-
-<p align="center">
   <a href="https://drive.google.com/file/d/1DeldNoY5J42w1qiN5cppjHnH_TnyHkVM/view?usp=sharing" target="_blank">
     <img src="https://img.shields.io/badge/Download-Android%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK" />
   </a>
