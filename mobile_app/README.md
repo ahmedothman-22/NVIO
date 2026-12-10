@@ -1,7 +1,7 @@
+
 <div align="center">
-
-<img src="docs/assets/nvio_banner.png" alt="NVIO — Your Calm Focus & Self-Growth Companion" width="840" />
-
+<img width="1683" height="934" alt="nvio_banner" src="https://github.com/user-attachments/assets/8905a0fa-da18-465e-99bd-4a43d6cbe42f" />
+  
 <h1>NVIO</h1>
 <p><strong>Your Calm Focus &amp; Self-Growth Companion · رفيقك الهادئ للتركيز والنمو الشخصي</strong></p>
 <p><em>Understand your daily rhythm, run distraction-free study sessions, plan realistically, and reflect without guilt.</em></p>
