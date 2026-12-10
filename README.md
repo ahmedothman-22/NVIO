@@ -37,6 +37,16 @@ https://github.com/user-attachments/assets/7ec2cd8a-571c-4efd-b7f8-a481e3bd37ce
   </a>
 </p>
 
+<p align="center">
+  <a href="https://drive.google.com/file/d/1DeldNoY5J42w1qiN5cppjHnH_TnyHkVM/view?usp=sharing" target="_blank">
+    <img src="https://img.shields.io/badge/Download-Android%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK" />
+  </a>
+  &nbsp;
+  <a href="https://drive.google.com/file/d/1KfCHlrskRFUilV1UKqjlRWsCjuBs-Mpt/view?usp=drive_link" target="_blank">
+    <img src="https://img.shields.io/badge/NVIO-Final%20Video-4285F4?style=for-the-badge&logo=googledrive&logoColor=white" alt="NVIO - Final Video" />
+  </a>
+</p>
+
 ## Core Framework
 
 NVIO connects personal growth into one continuous loop governed by **Consent-First** privacy and **Human-in-the-Loop** control:
@@ -87,6 +97,7 @@ NVIO/
 ```
 ### Quick Links
 
+- **Android App (APK):** [Download NVIO APK ](https://drive.google.com/file/d/1DeldNoY5J42w1qiN5cppjHnH_TnyHkVM/view?usp=sharing)
 - **Documentation Index:** [`docs/README.md`](./docs/README.md)
 - **Final Academic Proposal:** [`NVIO-Final_Proposal.pdf`](./docs/proposal/NVIO-Final_Proposal.pdf)
 - **ML Productivity API:** [`ai/focus-productivity-api/README.md`](./ai/focus-productivity-api/README.md) (`POST /predict`, `GET /health`)
