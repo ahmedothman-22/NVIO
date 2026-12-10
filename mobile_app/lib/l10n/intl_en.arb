@@ -1,0 +1,1053 @@
+{
+  "@@locale": "en",
+  "onboardingIntroTitle": "Wait... who are you?",
+  "onboardingIntroSubtitle": "I'm Nivo. I just woke up and don't remember everything yet.",
+  "onboardingIntroButton": "Let me introduce myself",
+  "onboardingHaveAccount": "I have an account",
+  "onboardingStoryTitle": "My story in short",
+  "onboardingStoryParagraph1": "I was part of a project aimed at predicting people's performance and understanding what affects their focus.",
+  "onboardingStoryParagraph2": "But my predictions weren't always accurate, especially when someone achieved better than I expected. From there, I began to understand that numbers alone aren't enough to understand a human.",
+  "onboardingStoryParagraph3": "And there are things from the past I still don't remember... we'll discover them together gradually. Everyone gets their own Nivo.",
+  "onboardingStoryButton": "Continue",
+  "onboardingWorkflowTitle": "What will we do together?",
+  "onboardingWorkflowStep1": "1. Tell me how you feel, and I'll give you an estimate",
+  "onboardingWorkflowStep1Badge": "Experimental",
+  "onboardingWorkflowStep2": "2. You focus, and I stay quiet with zero interruptions.",
+  "onboardingWorkflowStep3": "3. After the session, we compare my prediction with your real result.",
+  "onboardingWorkflowButton": "Let's start",
+  "onboardingStartedMessage": "Nivo is ready to get started!",
+  "onboardingHaveAccountMessage": "Sign in will be available soon.",
+  "onboardingWelcomeTitle": "Welcome to NVIO",
+  "onboardingWelcomeSubtitle": "I'm Nevo, your companion to understand yourself and pick your next step without overwhelm.",
+  "onboardingWelcomeStartButton": "Let's Start",
+  "onboardingWorkTitle": "How we work together",
+  "onboardingWorkParagraph1": "I listen first, and I don't turn everything you say into tasks.",
+  "onboardingWorkParagraph2": "Log your state whenever you like, and I'll suggest sparingly with a clear reason.",
+  "onboardingWorkParagraph3": "You decide, and I'll recommend tools or books outside the app if they fit better.",
+  "onboardingWorkDemoNote": "Demo preview: my replies use simple rule-based logic rather than live AI.",
+  "onboardingWorkContinueButton": "Continue",
+  "onboardingAreasTitle": "What matters to you right now?",
+  "onboardingAreasSubtitle": "Pick one or more areas (optional), then choose up to 2 priorities. You can change them later.",
+  "onboardingPrioritiesLabel": "Top Priorities (up to 2)",
+  "onboardingPrioritiesMaxLimit": "Up to 2 priorities only",
+  "onboardingAreasFinishButton": "Continue & Create Account",
+  "onboardingAreasFooterNote": "Your choices are saved to your account only after registering.",
+  "authBrandName": "NIVO",
+  "authCreateAccountBubble": "Tell me who you are so I know you.",
+  "authCreateAccountTitle": "Create new account",
+  "authCreateAccountSubtitle": "Log your study sessions and discover your focus patterns.",
+  "authFullNameLabel": "Full Name",
+  "authFullNameHint": "e.g. Eman Ahmed",
+  "authEmailLabel": "Email or Username",
+  "authCreateEmailHint": "eman_focus@example.com",
+  "authPasswordLabel": "Password",
+  "authPasswordHint": "••••••••••",
+  "authCreateAccountButton": "Create Account",
+  "authGoogleBetaButton": "Continue with Google (Beta)",
+  "authGoogleBetaUnavailable": "Google sign-in (Beta) is coming soon.",
+  "authHaveAccountPrompt": "Already have an account? ",
+  "authSignInLink": "Sign in",
+  "authLoginBubble": "You're back! Your Nivo was waiting for you.",
+  "authLoginTitle": "Welcome back",
+  "authLoginSubtitle": "Sign in and continue your study.",
+  "authLoginEmailHint": "name@example.com",
+  "authLoginButton": "Sign In",
+  "authFirstTimePrompt": "First time here? ",
+  "authCreateAccountLink": "Create account",
+  "authNameRequiredError": "Please enter your full name",
+  "authNameLengthError": "Name must be at least 2 characters",
+  "authEmailRequiredError": "Please enter your email address",
+  "authEmailInvalidError": "Enter a valid email, like name@example.com",
+  "authPasswordRequiredError": "Please enter your password",
+  "authPasswordMinLengthError": "Password must be at least 6 characters",
+  "authErrorUserNotFound": "No account found with this email.",
+  "authErrorWrongPassword": "Incorrect password. Please try again.",
+  "authErrorInvalidCredential": "Invalid email or password.",
+  "authErrorInvalidEmail": "The email address format is invalid.",
+  "authErrorEmailInUse": "This email is already registered.",
+  "authErrorWeakPassword": "Password is too weak. Use at least 6 characters.",
+  "authErrorUserDisabled": "This account has been disabled.",
+  "authErrorTooManyRequests": "Too many attempts. Please wait a moment and try again.",
+  "authErrorNetwork": "Network error. Please check your connection and try again.",
+  "authErrorNotConfigured": "Firebase Authentication is not configured or enabled yet for this project.",
+  "authErrorOperationNotAllowed": "Email/Password sign-in is not enabled yet in Firebase Authentication.",
+  "authErrorUnknown": "An unexpected error occurred. Please try again.",
+  "authLoginSuccessMessage": "Welcome back, {name}! Signed in successfully.",
+  "@authLoginSuccessMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "authLoginSuccessFallback": "Signed in successfully!",
+  "authRegisterSuccessMessage": "Your account has been created successfully!",
+  "authSignedOutMessage": "Signed out successfully.",
+  "shellTabHome": "Home",
+  "shellTabNevo": "Nevo",
+  "shellTabGrowth": "My Growth",
+  "shellTabPlanner": "Planner",
+  "shellTabLibrary": "Library",
+  "shellResetDemoTooltip": "Reset Demo",
+  "shellLogoutTooltip": "Logout",
+  "shellResetDemoTitle": "Reset demo data?",
+  "shellResetDemoDescription": "All Home dashboard demo interactions will be restored to defaults.",
+  "shellResetDemoConfirm": "Reset",
+  "shellLogoutTitle": "Sign out?",
+  "shellLogoutDescription": "Are you sure you want to sign out of your account?",
+  "shellLogoutConfirm": "Sign out",
+  "shellCancel": "Cancel",
+  "shellDemoResetDone": "Demo state has been reset.",
+  "shellTabComingSoon": "Coming soon to Nivo",
+  "shellTabComingSoonSubtitle": "The {tab} screen is currently being prepared.",
+  "@shellTabComingSoonSubtitle": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreeting": "Hi, {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDefaultUserName": "Ahmed",
+  "homeStreakLabel": "{days}-day study streak",
+  "@homeStreakLabel": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMoodBubbleDefault": "Good morning! How are your mood and energy feeling today?",
+  "homeMoodBubbleLogged": "Got it, logged. We'll pace with how you're feeling.",
+  "homeMoodBubbleHeavyDay": "Sounds like a heavy day. Take it one small step at a time.",
+  "homeMoodLabel": "Mood",
+  "homeMoodLegend": "1 Rough — 5 Great",
+  "homeEnergyLabel": "Energy",
+  "homeEnergyLegend": "1 Drained — 5 Full",
+  "homeMentalLoadToggle": "Add: Mental Load (optional)",
+  "homeMentalLoadLabel": "Mental Load",
+  "homeMentalLoadLegend": "1 Light — 5 Overloaded",
+  "homeTodayOverviewTitle": "What's ahead today",
+  "homePlannerButton": "Planner",
+  "homePriorityLearning": "Learning & Knowledge",
+  "homePriorityMentalHealth": "Mental Health",
+  "homeMoreTasksNote": "And {count} more in Planner. Not all of them are mandatory.",
+  "@homeMoreTasksNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNoTasksCalm": "Nothing planned yet. Nobody gets judged for a calm day.",
+  "homeCompletedSessionsToday": "{count} focus sessions completed today",
+  "@homeCompletedSessionsToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNearestDeadline": "Nearest deadline: {title} ({days}d left)",
+  "@homeNearestDeadline": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStartFocusButton": "Start Focus Session",
+  "homeTalkToNevoButton": "Talk to Nevo",
+  "homeFeaturedRecHeader": "One pick for you",
+  "homeDemoChip": "Demo",
+  "homeRecWhyPrefix": "Why:",
+  "homeRecEvidencePrefix": "From sessions:",
+  "homeRecBenefitPrefix": "Benefit:",
+  "homeRecHowPrefix": "How:",
+  "homeRecSaveLibrary": "Save to Library",
+  "homeRecHelpful": "Helpful",
+  "homeRecNotSuitable": "Not for me",
+  "homeRecMyAreas": "My Areas",
+  "homeRecSavedFeedback": "Saved to your Library.",
+  "homeRecHelpfulFeedback": "Thanks! We'll remember this helped.",
+  "homeRecSkippedFeedback": "Got it, switched to another suggestion.",
+  "homeDurationMinutes": "{minutes}m",
+  "@homeDurationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStudySectionTitle": "Study & Productivity",
+  "homeShowButton": "Show",
+  "homeHideButton": "Hide",
+  "homeStudyCollapsedSubtitle": "Productivity estimate, stats, and analytics. Optional for now.",
+  "homeProductivityHeroTitle": "Today's productivity estimate",
+  "homeExperimentalChip": "Experimental",
+  "homeProductivityHigh": "High productivity",
+  "homeProductivityMedium": "Moderate productivity",
+  "homeProductivityLow": "Low productivity",
+  "homeMetricSleep": "Sleep {hours}h",
+  "@homeMetricSleep": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMetricStudy": "Planned {hours}h",
+  "@homeMetricStudy": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMetricPhone": "Phone yest. {hours}h",
+  "@homeMetricPhone": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMetricStress": "Stress {level}/5",
+  "@homeMetricStress": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "homeProductivityDisclaimer": "This estimate is experimental and combines your check-in with session trends.",
+  "homeEditCheckInButton": "Edit check-in",
+  "homeCheckInEmptyDescription": "Answer 5 quick questions about sleep, stress, focus, and today's plan for an experimental estimate.",
+  "homeStartCheckInButton": "Start daily check-in",
+  "homeReadyToStudyTitle": "Ready to study?",
+  "homeReadyToStudySubtitle": "Zero distractions during your session — Nevo waits until you finish.",
+  "homeReadyToStudyBubble": "Pick a topic or task and I'll track your focus rhythm.",
+  "homeStartNewSessionButton": "Start New Session",
+  "homeTodayRecsTitle": "Suggested for today",
+  "homeNewChip": "New",
+  "homeTodayRecsSubtitle": "Small actions tailored to your state and recent sessions.",
+  "homeAllRecsButton": "All recommendations",
+  "homeWeeklySessionsLabel": "Weekly sessions",
+  "homeStudyTimeLabel": "Study time",
+  "homeGoalsAchievedLabel": "Goals achieved",
+  "homeGoalsRatio": "{done} of {total}",
+  "@homeGoalsRatio": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAvgFocusLabel": "Avg focus",
+  "homeFocusRatio": "{avg} / 5",
+  "@homeFocusRatio": {
+    "placeholders": {
+      "avg": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHoursMinutes": "{hours}h {minutes}m",
+  "@homeHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWeeklyChartTitle": "Your last 7 days",
+  "homeWeeklyChartSubtitle": "In minutes",
+  "homeAnalyticsTitle": "Personal focus patterns",
+  "homeAnalyticsViewFullButton": "View full analysis",
+  "homeAnalyticsLockedText": "Complete {remaining} more sessions to unlock your focus patterns ({current} of {target}).",
+  "@homeAnalyticsLockedText": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAnalyticsViewDetailsButton": "View details",
+  "homeRecentSessionsTitle": "Recent sessions",
+  "homeAllHistoryButton": "Full history",
+  "homeSessionDetailsButton": "Details",
+  "homeSessionMockChip": "Mock",
+  "homeSessionEmptyBubble": "No sessions logged yet today. Your first session starts the log!",
+  "homeSessionDisclaimer": "Sessions marked Mock are sample preview entries.",
+  "checkInTitle": "Daily Check-in",
+  "checkInSubtitle": "Once a day. You can edit it later and your estimate updates.",
+  "checkInBubbleDefault": "Every number here helps me understand your day better.",
+  "checkInBubbleLowSleep": "Low sleep today. Keep sessions shorter and take more breaks.",
+  "checkInBubbleHighStress": "Stress feels high — start with an easy win to build momentum.",
+  "checkInBubbleLowStress": "Calm and steady! Great time to tackle an important task.",
+  "checkInSleepQuestion": "How many hours did you sleep?",
+  "checkInStudyQuestion": "Total study hours planned today?",
+  "checkInPhoneQuestion": "Phone screen time yesterday?",
+  "checkInStressQuestion": "Current stress level (1 calm — 5 very stressed)",
+  "checkInHoursUnit": "{hours}h",
+  "@checkInHoursUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInCalculateButton": "Calculate Experimental Estimate",
+  "checkInBackButton": "Back",
+  "checkInUpdatedSnackbar": "Estimate updated",
+  "focusSetupTitle": "Session Setup",
+  "focusSetupSubtitle": "Set your goal and focus duration so Nevo can pace with you.",
+  "focusEstimateWithout": "No estimate",
+  "focusEstimateChip": "Experimental {score}/100",
+  "@focusEstimateChip": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "focusSetupBubbleDefault": "Pick your task type and duration, and I'll stay quietly by your side.",
+  "focusSetupBubbleHighStress": "Stress feels high — 25 minutes is enough for a calm start.",
+  "focusSetupBubblePhoneNearby": "Since your phone is nearby, try flipping it face-down or moving it away.",
+  "focusSetupBubbleReadyLong": "Great energy and phone away! A deep focus session awaits.",
+  "focusSetupBubbleWithGoal": "Clear goal: {goal}",
+  "@focusSetupBubbleWithGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "focusConfigSectionTitle": "The Session",
+  "focusGoalLabel": "Session goal (optional)",
+  "focusGoalHint": "e.g. Solve 10 problems",
+  "focusTaskTypeLabel": "Task Type",
+  "focusTaskProblems": "Problem Solving",
+  "focusTaskReview": "Review",
+  "focusTaskSummary": "Summarizing",
+  "focusTaskReading": "Reading",
+  "focusDurationLabel": "Duration (minutes)",
+  "focusStateSectionTitle": "Your State Right Now",
+  "focusStressLabel": "Stress",
+  "focusStressLegend": "1 Calm — 5 Very stressed",
+  "focusEnergyLabel": "Energy",
+  "focusEnergyLegend": "1 Drained — 5 Full",
+  "focusPhoneLabel": "Phone Location",
+  "focusPhoneNearby": "Nearby",
+  "focusPhoneAway": "Away from me",
+  "focusCaffeineLabel": "Caffeine",
+  "focusCaffeineYes": "Had some",
+  "focusCaffeineNo": "No",
+  "focusHungerLabel": "Hunger",
+  "focusHungerHungry": "Hungry",
+  "focusHungerFull": "Full",
+  "focusPreRecTitle": "Before You Start",
+  "focusPreRecChip": "Suggestion",
+  "focusStartButton": "Start Focus Session",
+  "focusBackButton": "Back",
+  "focusInProgressTopBar": "Session in progress",
+  "focusRemainingLabel": "Remaining",
+  "focusSpeedDemoBadge": "Fast Demo: 1s = 1m",
+  "focusCheer1": "Going steady… one step at a time.",
+  "focusCheer2": "Present focus matters more than speed.",
+  "focusCheer3": "Keep the phone aside and stay in flow.",
+  "focusCheer4": "You're doing great, keep going!",
+  "focusCheer5": "Small focused minutes add up fast.",
+  "focusCheer6": "I'm staying quiet, cheering you on!",
+  "focusFinishEarlyButton": "Finished Early",
+  "focusAbandonButton": "Stop Session",
+  "focusSpeedToggleNormal": "Speed Up Demo (60x)",
+  "focusSpeedToggleFast": "Normal Speed (1x)",
+  "focusAbandonConfirmTitle": "Stop session now?",
+  "focusAbandonConfirmDesc": "You can log the time studied as abandoned or discard it.",
+  "focusAbandonConfirmYes": "Stop Session",
+  "focusAbandonTitle": "Session Stopped",
+  "focusAbandonDurationLabel": "Actual time: {duration}",
+  "@focusAbandonDurationLabel": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "focusAbandonBubble": "Totally okay. Sometimes pausing early is the smartest move.",
+  "focusAbandonNote": "Logging stopped sessions helps Nevo learn what interrupts your focus without judgment.",
+  "focusLogAbandonedButton": "Log as Abandoned",
+  "focusDiscardSessionButton": "Discard",
+  "focusCompletedFullTitle": "Completed full duration!",
+  "focusCompletedEarlyTitle": "Session Finished",
+  "focusActualVsPlanned": "Actual: {actual} of {planned}",
+  "@focusActualVsPlanned": {
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "planned": {
+        "type": "String"
+      }
+    }
+  },
+  "focusReflectionTitle": "Tell me how the session went",
+  "focusBreaksLabel": "Breaks Taken",
+  "focusBreaks0": "0",
+  "focusBreaks1": "1",
+  "focusBreaks2": "2",
+  "focusBreaks3Plus": "3+",
+  "focusDistractionsLabel": "Distractions",
+  "focusDistractions0": "0",
+  "focusDistractions1To2": "1–2",
+  "focusDistractions3To5": "3–5",
+  "focusDistractions6Plus": "6+",
+  "focusGoalOutcomeLabel": "Goal Outcome",
+  "focusOutcomeMet": "Goal Met",
+  "focusOutcomePartial": "Partially Met",
+  "focusOutcomeMissed": "Not Finished",
+  "focusRatingLabel": "Focus Rating",
+  "focusDifficultyLabel": "Task Difficulty (optional)",
+  "focusSaveButton": "Save Session",
+  "focusSavedSnackbar": "Session saved",
+  "focusSummaryTitle": "Session Summary",
+  "focusAbandonedChip": "Abandoned",
+  "focusSummaryDurationStat": "Actual Duration",
+  "focusSummaryBreaksStat": "Breaks",
+  "focusSummaryDistractionsStat": "Distractions",
+  "focusSummaryFocusStat": "Recorded Focus",
+  "focusComparisonHigh": "Your actual focus beat today's estimate! Keep this rhythm going.",
+  "focusComparisonMatched": "Your session lined up closely with today's estimate.",
+  "focusComparisonLow": "Distractions or fatigue had an impact — try a shorter block next time.",
+  "focusBeforeCardTitle": "Before — Today's Estimate",
+  "focusBeforeEmptyNote": "No daily check-in recorded today for comparison.",
+  "focusAfterCardTitle": "After — Focus & Goal Outcome",
+  "focusAfterAbandonedNote": "Logged as abandoned and excluded from goal completion.",
+  "focusConditionsTitle": "Your State During Session",
+  "focusNextStepTitle": "Next Step",
+  "focusHomeAction": "Home",
+  "focusNewSessionAction": "New Session",
+  "focusHistoryAction": "History",
+  "focusHistoryTitle": "Session History",
+  "focusHistoryEmpty": "No sessions logged yet. Start your first focus session!",
+  "focusMinutesShort": "{count}m",
+  "@focusMinutesShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focusSecondsShort": "{count}s",
+  "@focusSecondsShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellTabProfile": "Profile",
+  "profileTitle": "Profile & Settings",
+  "profileDefaultEmail": "ahmed.focus@nivo.app",
+  "profileEditButton": "Edit Profile",
+  "profileEditSheetTitle": "Edit Name",
+  "profileEditSheetSubtitle": "This name appears in your daily Nivo greeting.",
+  "profileEditNameLabel": "Display Name",
+  "profileEditNameHint": "Enter your name",
+  "profileEditSaveButton": "Save Changes",
+  "profileEditUpdatedSnackbar": "Profile name updated",
+  "profileStatSessions": "{count} sessions",
+  "@profileStatSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileStatStreak": "{days}d streak",
+  "@profileStatStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "profileStatPriorities": "{count} priorities",
+  "@profileStatPriorities": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileAppearanceTitle": "Appearance",
+  "profileAppearanceSubtitle": "Choose the visual mode that fits your focus.",
+  "profileThemeDark": "Dark",
+  "profileThemeLight": "Light",
+  "profileLanguageTitle": "Language",
+  "profileLanguageSubtitle": "Updates app language and RTL/LTR layout live.",
+  "profileLangArabic": "العربية (AR)",
+  "profileLangEnglish": "English (EN)",
+  "profileLangUpdatedSnackbar": "Language switched to English",
+  "profilePreferencesTitle": "App Preferences",
+  "profileReduceAnimationsTitle": "Reduce Animations",
+  "profileReduceAnimationsSubtitle": "Minimize motion and spring transitions.",
+  "profileDailyReminderTitle": "Daily Check-in Reminder",
+  "profileDailyReminderSubtitle": "Gentle morning nudge before studying.",
+  "profilePrioritiesRowTitle": "My Priorities & Areas",
+  "profilePrioritiesRowSubtitle": "Manage your focus and personal growth areas.",
+  "profileAccountTitle": "Account & Data",
+  "profileResetDemoTitle": "Reset Demo Data",
+  "profileResetDemoSubtitle": "Restore Home dashboard preview defaults.",
+  "profileLogoutButton": "Logout",
+  "profileAppVersion": "NVIO v1.0.0",
+  "nevoTitle": "Nevo",
+  "nevoRuleBadge": "Rule-based sim, not AI",
+  "nevoSubtitle": "Write freely — I listen first.",
+  "nevoActivePrioritiesPrefix": "Your priorities: {priorities}.",
+  "@nevoActivePrioritiesPrefix": {
+    "placeholders": {
+      "priorities": {
+        "type": "String"
+      }
+    }
+  },
+  "nevoWelcomeMessage": "I'm here. Want to talk, reflect together, or organize your day?",
+  "nevoGroupTalkLabel": "Talk & Listen",
+  "nevoPromptLost": "I feel a bit lost",
+  "nevoPromptVent": "I just want to vent",
+  "nevoGroupPlannerLabel": "Planner (natural commands)",
+  "nevoPromptFridayStudy": "I want to study Friday from 5 to 7",
+  "nevoPromptOrganize": "Organize my day",
+  "nevoPromptLighten": "Lighten the plan",
+  "nevoGroupResourcesLabel": "Resources",
+  "nevoPromptAtomicHabits": "Explain Atomic Habits",
+  "nevoInputHint": "Write your message or a planner command...",
+  "nevoSendButton": "Send",
+  "nevoModePrefix": "Mode: {mode}",
+  "@nevoModePrefix": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "nevoModeAuto": "Auto",
+  "nevoModeListen": "Just listen",
+  "nevoModeReflect": "Reflect",
+  "nevoModeGuide": "Guide",
+  "nevoModeOrganize": "Organize",
+  "nevoModeResources": "Resources",
+  "nevoResetChatButton": "Start over",
+  "nevoDisclaimer": "Planner commands use rule-based NLU and always wait for your approval. Chat isn't saved, and Nevo is a reflection companion, not a therapist.",
+  "nevoActionAddToPlan": "Add to plan",
+  "nevoActionChoosePriorities": "Choose priorities",
+  "nevoActionSaveLibrary": "Save to Library",
+  "nevoNluBadge": "Rule NLU",
+  "nevoStatusPending": "Needs approval",
+  "nevoStatusExecuted": "Executed",
+  "nevoStatusCancelled": "Cancelled",
+  "nevoProposalAddTitle": "Add activity to Planner",
+  "nevoProposalMoveTitle": "Reschedule activity",
+  "nevoProposalDelTitle": "Remove activity from plan",
+  "nevoProposalPrioTitle": "Mark activity important",
+  "nevoProposalAreaTitle": "Update your priorities",
+  "nevoProposalLightTitle": "Lighten today's plan",
+  "nevoProposalOrgTitle": "Organize today's plan",
+  "nevoFieldActivity": "Activity",
+  "nevoFieldDate": "Date",
+  "nevoFieldStartTime": "Start",
+  "nevoFieldEndTime": "End",
+  "nevoFieldDuration": "Duration (min)",
+  "nevoFieldImportant": "Important",
+  "nevoFieldTarget": "Target activity",
+  "nevoFieldArea": "Life area",
+  "nevoFieldCurrentPriorities": "Current priorities",
+  "nevoFieldWillReplace": "Will replace",
+  "nevoDateToday": "Today",
+  "nevoDateTomorrow": "Tomorrow",
+  "nevoDateUnscheduled": "No date",
+  "nevoTimeAm": "AM",
+  "nevoTimePm": "PM",
+  "nevoMissingDateLabel": "Pick a day:",
+  "nevoMissingAmPmLabel": "Morning or evening?",
+  "nevoMissingTaskLabel": "Which activity did you mean?",
+  "nevoReplacePriorityLabel": "Limit (2) reached — pick one to replace:",
+  "nevoAssumptionsPrefix": "Assumptions: {text}",
+  "@nevoAssumptionsPrefix": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "nevoFooterApprovalNote": "Nothing changes until you confirm.",
+  "nevoExecuteButton": "Execute",
+  "nevoCancelButton": "Cancel",
+  "nevoExecutedSnackbar": "Executed with your approval",
+  "nevoSavedLibrarySnackbar": "Saved to your Library",
+  "nevoEmptyGreeting": "I'm here. Want to talk or organize your day?",
+  "nevoModeSheetTitle": "Nevo Mode",
+  "nevoInfoSheetTitle": "About Nevo",
+  "nevoEditProposalButton": "Edit",
+  "nevoHideEditButton": "Done",
+  "checkInFocusQuestion": "Current Focus Level (1 Very Distracted — 5 Deeply Focused)",
+  "checkInBubbleLowFocus": "Focus feels low today? That's okay, start with something light.",
+  "checkInBubbleHighFocus": "Your focus is sharp today — great chance for a deep session!",
+  "homeMetricFocus": "Focus {level}/5",
+  "@homeMetricFocus": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "growthTitle": "My Growth",
+  "growthSubtitle": "Pick what matters to you — you never need all of them.",
+  "growthEditAreasButton": "Edit Areas",
+  "growthTabMyAreas": "My Areas",
+  "growthTabMoodReflections": "Mood & Reflections",
+  "growthManageSheetTitle": "Choose Areas & Priorities",
+  "growthManageSheetSubtitle": "Toggle what matters to you and star up to 2 priorities.",
+  "growthPriorityLimitSnackbar": "Up to 2 priorities only, so things stay calm",
+  "growthSpiOptionalNote": "You decide what to track — no guilt if you skip anything.",
+  "growthDoneButton": "Done",
+  "areaWellTitle": "Mental Health",
+  "areaMindTitle": "Self-Awareness & Mindset",
+  "areaHabTitle": "Habits & Discipline",
+  "areaLearnTitle": "Learning & Knowledge",
+  "areaRelTitle": "Communication & Relationships",
+  "areaFitTitle": "Health & Fitness",
+  "areaSpiTitle": "Spirituality (Optional)",
+  "areaWellDesc": "A calm space to check in on your peace of mind and ease daily pressure.",
+  "areaMindDesc": "Understand how you think calmly, without harsh self-judgment.",
+  "areaHabDesc": "Building steady tiny steps matters far more than perfection.",
+  "areaLearnDesc": "Grow your understanding and skills at your own pace and energy.",
+  "areaRelDesc": "Warm connection and healthy boundaries with people around you.",
+  "areaFitDesc": "Gentle care for your body and movement to support focus.",
+  "areaSpiDesc": "Quiet moments of meaning and reflection in your own way.",
+  "areaWellMicroStep": "4-7-8 slow breathing",
+  "areaMindMicroStep": "One gentle check-in question",
+  "areaHabMicroStep": "Smallest version of the habit",
+  "areaLearnMicroStep": "Summarize one key idea",
+  "areaRelMicroStep": "Send a quick check-in note",
+  "areaFitMicroStep": "Light walk away from screens",
+  "areaSpiMicroStep": "3 quiet minutes of gratitude",
+  "growthPrioritiesSectionTitle": "Current Priorities",
+  "growthNoPrioritiesTitle": "No priorities starred yet",
+  "growthNoPrioritiesSubtitle": "Tap Edit Areas and star 1 or 2 areas so they appear here.",
+  "growthNoActiveAreasSubtitle": "Enable at least one area inside Edit Areas to begin.",
+  "growthPriorityChip": "Priority",
+  "growthMicroStepBadge": "Micro-step: {step} · {minutes}m",
+  "@growthMicroStepBadge": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "growthSevenDayProgress": "Logged {count} times in the last 7 days",
+  "@growthSevenDayProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "growthIDidItButton": "I Did It",
+  "growthIDidItSnackbar": "Logged. Nobody is judging you.",
+  "growthLibraryButton": "Library ({count})",
+  "@growthLibraryButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "growthOtherAreasToggle": "Other areas ({count})",
+  "@growthOtherAreasToggle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "growthRecsTitle": "Suggested for You",
+  "growthRecsEmpty": "No active suggestions right now — enable more areas or check back later.",
+  "growthRecsAllButton": "All Recommendations",
+  "growthRecsAnalyticsButton": "Personal Analytics",
+  "growthRecAlreadySavedSnackbar": "Already saved in your Library",
+  "growthRecKindHabit": "Habit",
+  "growthRecKindTechnique": "Technique",
+  "growthMoodChartTitle": "Mood Over Days",
+  "growthMoodFromLogsChip": "From your logs",
+  "growthMoodNotEnoughLogs": "Log your mood on Home for at least 3 days to reveal a gentle summary here.",
+  "growthMoodSummary": "Last 7 days: high stress on {stressDays} days, low energy on {lowEnergyDays} days, and high mental load on {highLoadDays} days.",
+  "@growthMoodSummary": {
+    "placeholders": {
+      "stressDays": {
+        "type": "int"
+      },
+      "lowEnergyDays": {
+        "type": "int"
+      },
+      "highLoadDays": {
+        "type": "int"
+      }
+    }
+  },
+  "growthReflectionTitle": "Personal Reflection",
+  "growthReflectionLocalChip": "Stored locally only",
+  "growthReflectionHint": "Write what's on your mind (optional)",
+  "growthReflectionSaveButton": "Save",
+  "growthReflectionSavedSnackbar": "Reflection saved locally",
+  "growthReflectionDeletedSnackbar": "Note deleted",
+  "growthReflectionEmpty": "No reflections yet — a quiet space just for you.",
+  "libraryTitle": "My Library",
+  "librarySubtitle": "Save and come back later. Saving never creates a task.",
+  "libraryAddButton": "+ Add",
+  "libraryFilterAll": "All",
+  "libraryStatusToExplore": "To Explore",
+  "libraryStatusInProgress": "In Progress",
+  "libraryStatusDone": "Done",
+  "libraryTypeBook": "Book",
+  "libraryTypeArticle": "Article",
+  "libraryTypeVideo": "Video",
+  "libraryTypeCourse": "Course",
+  "libraryTypeTool": "Tool",
+  "libraryTypeNote": "Note",
+  "librarySampleChip": "Sample",
+  "libraryAreaFilterPrefix": "Area: {area}",
+  "@libraryAreaFilterPrefix": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryClearAreaButton": "All",
+  "libraryEmptyBubble": "Nothing here with this filter. You can save something new anytime.",
+  "libraryResetFiltersButton": "Show All",
+  "libraryLinkLaunchError": "Could not open this link on your device",
+  "libraryDeletedSnackbar": "Deleted \"{title}\"",
+  "@libraryDeletedSnackbar": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryUndoAction": "Undo",
+  "libraryAddSheetTitle": "Add to Library",
+  "libraryTitleLabel": "Title",
+  "libraryTitleHint": "e.g., Atomic Habits",
+  "libraryTitleRequiredError": "Please enter a title",
+  "libraryLinkLabel": "Link (optional)",
+  "libraryLinkHint": "https://example.com",
+  "libraryTagsLabel": "Tags (comma-separated)",
+  "libraryTagsHint": "focus, python, habits",
+  "libraryNoteLabel": "Note (optional)",
+  "libraryNoteHint": "Quick note or reason for saving...",
+  "libraryTypeLabel": "Type",
+  "libraryAreaLabel": "Life Area (optional)",
+  "librarySaveButton": "Save",
+  "librarySavedSnackbar": "Saved. No task was added",
+  "plannerTitle": "Planner",
+  "plannerSubtitle": "A realistic plan, not a crowded schedule.",
+  "plannerTalkToNevo": "Ask Nevo",
+  "plannerAddButton": "+ Add",
+  "plannerCapacityTitle": "Your Time Today",
+  "plannerHourUnit": "{hours}h",
+  "@plannerHourUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerCapacityProgress": "{used} of {cap}m",
+  "@plannerCapacityProgress": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerCapacityOkChip": "Within limit",
+  "plannerCapacityOverChip": "Over limit",
+  "plannerNoPrioritiesLink": "Not picked yet (from My Growth)",
+  "plannerOverCapacityNote": "Your plan exceeds today's capacity. Remove an item or increase hours.",
+  "plannerLightenBubble": "Energy is low and stress is high. I suggest lightening your plan to priorities only. Sound good?",
+  "plannerLightenAcceptButton": "Lighten Plan",
+  "plannerLightenDismissButton": "Keep as is",
+  "plannerLightenedSnackbar": "Plan lightened",
+  "plannerTabMyPlan": "My Plan",
+  "plannerTabDeadlines": "Deadlines",
+  "plannerTodayTitle": "Today's Plan",
+  "plannerCompletedSessionTitle": "Study session: {title}",
+  "@plannerCompletedSessionTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerCompletedSessionMeta": "Logged · {minutes}m",
+  "@plannerCompletedSessionMeta": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerCompletedChip": "Done",
+  "plannerTaskPersonal": "Personal",
+  "plannerTaskOverdue": "Overdue",
+  "plannerTaskDuePrefix": "Due {due}",
+  "@plannerTaskDuePrefix": {
+    "placeholders": {
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerTaskImportant": "⭐ Important",
+  "plannerTaskDoneLabel": "Done",
+  "plannerTaskCheckHint": "Done?",
+  "plannerTaskRemoveTooltip": "Remove",
+  "plannerEmptyTitle": "Empty. And that's a valid choice.",
+  "plannerEmptyAddButton": "Add a small step",
+  "plannerUpcomingTitle": "Upcoming Days",
+  "plannerStudyCardTitle": "Study Sessions",
+  "plannerStudyCardNote": "Completed focus sessions appear here in your Plan and on Home.",
+  "plannerStartSessionButton": "Start Session",
+  "plannerHistoryButton": "History",
+  "plannerAnalyticsButton": "Analytics",
+  "plannerDeadlineToday": "Today!",
+  "plannerDeadlineTomorrow": "Tomorrow",
+  "plannerDeadlineDaysLeft": "{days}d left",
+  "@plannerDeadlineDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerDeadlineOverdue": "{days}d ago",
+  "@plannerDeadlineOverdue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerDeadlinesEmpty": "No deadlines yet. Add an exam or submission if you have one.",
+  "plannerDeadlinesAddButton": "Add Deadline",
+  "plannerSheetSuggestionsTitle": "Quick ideas from your areas (optional)",
+  "plannerSheetQuickAdd": "+ Add",
+  "plannerSheetAddedSuggestionSnackbar": "Added to your plan with your approval",
+  "plannerSheetWriteOwnTitle": "Or write your own",
+  "plannerSheetActivityLabel": "Activity",
+  "plannerSheetActivityHint": "e.g., Review Chapter 1",
+  "plannerSheetActivityError": "Please enter an activity name",
+  "plannerSheetMinutesLabel": "Minutes (5 to 240)",
+  "plannerSheetDateLabel": "Date (optional)",
+  "plannerSheetTodayDefault": "Today (default)",
+  "plannerSheetAddSubmit": "Add",
+  "plannerDeadlineSheetTitle": "Add Important Deadline",
+  "plannerDeadlineTitleLabel": "Title",
+  "plannerDeadlineTitleHint": "Exam, submission...",
+  "plannerDeadlineTitleError": "Please enter a deadline title",
+  "plannerDeadlineDateLabel": "Date",
+  "plannerDeadlineSubmit": "Add Deadline",
+  "plannerDeadlineAddedSnackbar": "Deadline added",
+  "analyticsTitle": "Personal Analytics",
+  "analyticsInfoTooltip": "How it works",
+  "analyticsMethodTitle": "How is this calculated?",
+  "analyticsMethodBody": "These insights are computed locally from your logged focus sessions.\n• The moving average line smooths day-to-day variance to reveal steady trends.\n• Time blocks with fewer than 5 sessions appear dimmed until enough samples accumulate.\n• We unlock full pattern cards once you reach 20 logged sessions.",
+  "analyticsDemoUnlocked": "Preview: 42 sessions",
+  "analyticsDemoLocked": "Preview: 14 sessions",
+  "analyticsLockedBadge": "Not enough data",
+  "analyticsLockedProgress": "{current} of {target} sessions logged",
+  "@analyticsLockedProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "target": { "type": "int" }
+    }
+  },
+  "analyticsLockedBody": "Log a few more sessions at your own pace and we'll uncover your true peak windows and focus rhythms without guesswork.",
+  "analyticsLockedPreviewTitle": "What you'll unlock",
+  "analyticsPreviewTrendTitle": "Trend",
+  "analyticsPreviewTrendDesc": "How your focus evolves over recent sessions vs earlier",
+  "analyticsPreviewTimeTitle": "Time of Day",
+  "analyticsPreviewTimeDesc": "Peak hours where you concentrate and finish goals best",
+  "analyticsPreviewDurTitle": "Duration",
+  "analyticsPreviewDurDesc": "Ideal session length & planned vs actual adherence",
+  "analyticsPreviewFacTitle": "Focus & Distractions",
+  "analyticsPreviewFacDesc": "How phone distance, energy, stress & caffeine shape focus",
+  "analyticsDataGoodChip": "Solid Data",
+  "analyticsDataStarterChip": "Early Patterns",
+  "analyticsDataCountSubtitle": "{count} logged sessions · since {since}",
+  "@analyticsDataCountSubtitle": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "since": { "type": "String" }
+    }
+  },
+  "analyticsAccuracyNote": "As your log grows toward 40 sessions, these patterns grow noticeably clearer.",
+  "analyticsTopInsightsTitle": "Top Insights",
+  "analyticsTabTrend": "Trend",
+  "analyticsTabTime": "Time",
+  "analyticsTabDuration": "Duration",
+  "analyticsTabFocus": "Focus",
+  "analyticsTrendChartTitle": "Focus Trend Across Sessions",
+  "analyticsTrendImprovingChip": "Improving",
+  "analyticsLegendSession": "Session",
+  "analyticsLegendAvg": "Moving avg",
+  "analyticsRecentComparisonTitle": "Last 10 vs Earlier",
+  "analyticsRecentSubtitle": "Earlier ← Last 10",
+  "analyticsCompFocus": "Focus",
+  "analyticsCompGoals": "Goals",
+  "analyticsCompDuration": "Duration",
+  "analyticsWeeklySessionsTitle": "Weekly Sessions",
+  "analyticsTimeOfDayTitle": "Performance by Time of Day",
+  "analyticsBestPeriodChip": "Your Peak",
+  "analyticsLowSampleHint": "< 5 sessions",
+  "analyticsGoalLabel": "Goals {pct}%",
+  "@analyticsGoalLabel": {
+    "placeholders": {
+      "pct": { "type": "int" }
+    }
+  },
+  "analyticsSessionsShort": "{count} sessions",
+  "@analyticsSessionsShort": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "analyticsPlannedVsActualTitle": "Planned vs Actual Duration",
+  "analyticsPlannedLabel": "{mins}m planned",
+  "@analyticsPlannedLabel": {
+    "placeholders": {
+      "mins": { "type": "int" }
+    }
+  },
+  "analyticsActualLabel": "{mins}m actual",
+  "@analyticsActualLabel": {
+    "placeholders": {
+      "mins": { "type": "String" }
+    }
+  },
+  "analyticsDurationBucketsTitle": "Focus & Goal Rate by Length",
+  "analyticsFactorsTitle": "Top Focus Factors",
+  "analyticsConditionsTitle": "Session Conditions Comparison",
+  "analyticsToRecsTitle": "From Analysis to Recommendations",
+  "analyticsSeeRecsButton": "See Recommendations",
+  "recsTitle": "Recommendations",
+  "recsInterestsPill": "Interests",
+  "recsHowTitle": "How matching works",
+  "recsHowBody": "Recommendations match locally against your session patterns, daily check-in, and chosen interests — zero external tracking.\n• Personal Actions reduce friction and stress.\n• Study Methods tune focus.\n• Educational Content pairs with your topics and level.",
+  "recsDataGoodChip": "Solid Data",
+  "recsDataStarterChip": "Starter",
+  "recsDataNoSessionsChip": "No Sessions Yet",
+  "recsTodayEstimateLabel": "Today's Estimate",
+  "recsStartCheckInCta": "Start Check-in",
+  "recsDetailsToggle": "Profile Details",
+  "recsTopInterestsTitle": "Top Interests",
+  "recsCurrentNeedsTitle": "Current Needs",
+  "recsFilterAll": "All",
+  "recsFilterPersonalAction": "Personal Actions",
+  "recsFilterStudyMethod": "Study Methods",
+  "recsFilterEducational": "Content",
+  "recsFilterGrowth": "From My Growth",
+  "recsFormatVideo": "Video",
+  "recsFormatArticle": "Article",
+  "recsFormatExercise": "Exercise",
+  "recsFormatGuide": "Guide",
+  "recsFormatCourse": "Course",
+  "recsLevelBeginner": "Beginner",
+  "recsLevelIntermediate": "Intermediate",
+  "recsLevelAdvanced": "Advanced",
+  "recsMatchBadge": "{pct}% match",
+  "@recsMatchBadge": {
+    "placeholders": {
+      "pct": { "type": "int" }
+    }
+  },
+  "recsDurationMinuteLabel": "{mins} min",
+  "@recsDurationMinuteLabel": {
+    "placeholders": {
+      "mins": { "type": "int" }
+    }
+  },
+  "recsWhyBoxTitle": "Why was this suggested?",
+  "recsActionLike": "Like",
+  "recsActionDone": "Tried It",
+  "recsActionSave": "Save",
+  "recsActionSkip": "Not Interested",
+  "recsShowMoreButton": "Show More ({count})",
+  "@recsShowMoreButton": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "recsInterestsSheetTitle": "Interests & Level",
+  "recsInterestsTopicsLabel": "Pick topics you care about",
+  "recsInterestsLevelLabel": "General Level (optional)",
+  "recsInteractedPill": "Your Interactions ({count})",
+  "@recsInteractedPill": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "recsInteractedSheetTitle": "Interaction History",
+  "recsResetAllButton": "Reset All",
+  "recsEmptyTitle": "You've reviewed everything in this category.",
+  "recsEmptyResetHint": "You can undo items anytime from your interactions list or switch filters.",
+  "recsReactionSnackbarLiked": "Marked as liked",
+  "recsReactionSnackbarDone": "Nice! Marked as tried",
+  "recsReactionSnackbarSaved": "Saved to your library",
+  "recsReactionSnackbarSkipped": "Removed from suggestions",
+  "recsFooterAnalytics": "Personal Analytics",
+  "recsFooterGrowth": "My Growth",
+  "apiErrorTimeout": "Server took too long to respond. Please try again.",
+  "apiErrorNoInternet": "No internet connection. Please check your network.",
+  "apiErrorUnauthorized": "API authorization failed.",
+  "apiErrorValidation": "Input values could not be validated.",
+  "apiErrorServer": "Server encountered a temporary issue. Please try again.",
+  "apiErrorUnknown": "Unexpected network error occurred.",
+  "firestoreSyncError": "Could not sync changes to cloud. Check your connection."
+}
+
+
+
+
