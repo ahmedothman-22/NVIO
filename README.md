@@ -1,6 +1,6 @@
 <div align="center">
-
-<img width="100%" alt="NVIO banner: Personal Growth Intelligence Platform" src="https://github.com/user-attachments/assets/46c7c121-6a05-4667-8b36-05f2837bb794" />
+  
+<img width="100%" alt="NVIO banner: Personal Growth Intelligence Platform" src="./assets/nvio_banner.png" />
 
 # NVIO
 ### **Personal Growth Intelligence Platform**
@@ -56,7 +56,7 @@ NVIO connects personal growth into one continuous loop governed by **Consent-Fir
 | **NVIO Assistant AI** | Abstracted LLM Service (Custom / Self-Hosted LLM R&D) | Planned (Phase 3) |
 
 <p align="center">
-  <img width="100%" alt="" src="https://github.com/user-attachments/assets/0704dd52-569f-4603-823c-5a83257d446e" />
+  <img width="100%" alt="nvio divider" src="./assets/nvio_divider.svg" />  
 </p>
 
 ## Repository Structure
